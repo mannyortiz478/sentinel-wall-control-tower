@@ -1,0 +1,27 @@
+{
+    "name": "sentinel-wall-control-tower",
+    "version": "1.0.0",
+    "description": "Sentinel-Wall: MNPI AI Control Tower (x_2086130_aict) - ServiceNow scoped app defined as Infrastructure-as-Code with the Now SDK and Fluent.",
+    "license": "UNLICENSED",
+    "private": true,
+    "imports": {
+        "#now:*": "./@types/servicenow/fluent/*/index.js"
+    },
+    "scripts": {
+        "build": "now-sdk build",
+        "build:ci": "now-sdk build --frozenKeys",
+        "deploy": "now-sdk install",
+        "transform": "now-sdk transform",
+        "types": "now-sdk dependencies",
+        "clean": "now-sdk clean"
+    },
+    "engines": {
+        "node": ">=20.18.0"
+    },
+    "devDependencies": {
+        "@servicenow/glide": "27.0.5",
+        "@servicenow/sdk": "4.14.2",
+        "ajv": "8.20.0",
+        "typescript": "5.5.4"
+    }
+}

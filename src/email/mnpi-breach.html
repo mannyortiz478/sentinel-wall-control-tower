@@ -1,0 +1,11 @@
+<p>An AI interaction breached the MNPI information barrier and was <b>${decision}</b>.</p>
+<table cellpadding="4">
+<tr><td>Audit entry</td><td>${number}</td></tr>
+<tr><td>When</td><td>${sys_created_on}</td></tr>
+<tr><td>AI agent</td><td>${agent.name} (${agent_identifier})</td></tr>
+<tr><td>On behalf of</td><td>${user.name} - ${user_wall_side} side</td></tr>
+<tr><td>Direction</td><td>${direction}</td></tr>
+<tr><td>Violation</td><td>${violation_type}</td></tr>
+<tr><td>Detection</td><td>${match_method}, confidence ${match_confidence}</td></tr>
+</table>
+<p>Matched terms and the redacted excerpt are deliberately not included in this email. Review them on the record: ${URI_REF}</p>

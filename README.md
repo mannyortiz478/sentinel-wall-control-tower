@@ -1,0 +1,166 @@
+# Sentinel-Wall: MNPI AI Control Tower (`x_2086130_aict`)
+
+Scoped ServiceNow application, defined entirely as code with the Now SDK (4.14.2) and
+Fluent. It intercepts AI agent traffic, enforces the private-side / public-side
+information barrier (SEC Rule 10b-5, FINRA information-barrier controls), writes an
+immutable audit trail, meters token spend and quarantines misbehaving agents.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `src/fluent/roles.now.ts` | `admin`, `compliance_officer`, `agent_executor` (no role contains another) |
+| `src/fluent/tables.now.ts` | AI Agent, Restricted List Entity, Wall Clearance, AI Audit Log |
+| `src/fluent/acls.now.ts` | 23 table and field ACLs |
+| `src/fluent/notifications.now.ts` | Two recipient groups and four event-driven email notifications (bodies in `src/email/*.html`) |
+| `src/fluent/integrations.now.ts` | REST Message for the semantic classifier endpoint |
+| `src/fluent/events.now.ts` | `mnpi.breach`, `agent.quarantined`, `agent.released`, `budget.exceeded` |
+| `src/fluent/business-rules.now.ts` | Audit immutability, breach breaker (sync), token budget monitor (async), agent status guard/events, restricted list normalisation |
+| `src/fluent/navigation.now.ts` | "Sentinel-Wall" application menu and its modules, role-gated to match the table ACLs |
+| `src/fluent/forms.now.ts` | Form and list layouts for all four tables, plus UI policies (wall-crossing fields, quarantine details, detection fields) |
+| `src/fluent/tests.now.ts` | ATF regression suite "Sentinel-Wall Regression" (5 server-side tests) |
+| `src/fluent/script-includes.now.ts` | Script include bindings, system properties, cross-scope privilege, seed fix script |
+| `src/fluent/generated/keys.ts` | Now.ID to sys_id registry. Generated, **must stay committed** |
+| `src/server/*.js` | `AIControlTowerBroker`, `MNPIWallValidator`, `MNPISemanticClassifier`, `SeedDemoData` |
+| `.github/workflows/servicenow-cicd.yml` | Build, deploy to TEST, optional ATF gate, App Repo publish |
+
+## Getting started
+
+```bash
+npm ci
+npx now-sdk auth --add https://<dev-instance>.service-now.com   # once, local only
+npm run build        # compiles Fluent to dist/app
+npm run deploy       # installs on the authenticated instance
+```
+
+Then, on a non-production instance, run the fix script **Sentinel-Wall - Seed Demo Data**
+(System Definition > Fix Scripts) to load fictional deals, agents and clearances and
+replay 16 sample interactions through the broker.
+
+## Calling the broker
+
+```javascript
+var verdict = new x_2086130_aict.AIControlTowerBroker().evaluate({
+    agentId: 'EQ-RESEARCH-ASSIST',
+    userId: gs.getUserID(),
+    direction: 'prompt',          // prompt | response | tool_call
+    text: promptText,
+    promptTokens: 812,
+    completionTokens: 0
+});
+if (!verdict.allowed) {
+    // decision is 'blocked' or 'redacted'; for 'redacted' forward verdict.sanitizedText
+}
+```
+
+Call it three times per LLM round trip: on the prompt, on every retrieved RAG chunk
+(`tool_call`), and on the model response. Other scopes need an approved cross-scope
+access request, because the script include uses caller restriction.
+
+## Policy
+
+| Agent side | User side | Restricted-list hit |
+|---|---|---|
+| Public | any | Block (redact on responses) |
+| Private | Private / Above the wall | Allow |
+| Private | Public, wall-crossed for that deal, not expired | Allow |
+| Private | Public otherwise, or no clearance on file | Block |
+
+A not-permitted hit blocks only when its match confidence reaches
+`x_2086130_aict.match.block_threshold` (default 70). Below that it is allowed and
+flagged `possible_mnpi`. Watch-list hits are allowed and flagged. Unregistered or quarantined agents, exhausted
+token budgets and engine errors all block (fail closed).
+
+## Matching
+
+| Method | Confidence | Example caught |
+|---|---|---|
+| `literal` | 100 | `Project Falcon`, `$HLCN` |
+| `normalised` | 90 | `Pr0ject F-a-l-c-o-n`, `ProjectFalcon`, `Halcyón Robotics`, `H L C N` |
+| `descriptor_context` | 80 | `the robotics target` within 15 words of deal language (`bid`, `tender offer`, ...) |
+| `fuzzy` | 75 | `Projct Falcon`, `Halcyon Robtics` (1 edit under 10 characters, 2 from 10) |
+| `descriptor` | 55 | `the robotics target` with no deal language nearby |
+| `semantic` | model's score, capped at 95 | rewording nobody anticipated, judged by an LLM against each deal's Semantic profile (off by default) |
+
+Descriptors are the comma-separated paraphrases Compliance enters on each restricted
+entity. The deal-language list is the property `x_2086130_aict.match.deal_lexicon`;
+typo matching can be switched off with `x_2086130_aict.match.fuzzy_enabled`. Tickers
+are never fuzzy-matched.
+
+## Semantic layer (optional, off by default)
+
+`MNPISemanticClassifier` asks an LLM whether the text refers to a restricted deal by
+paraphrase or implication. It runs only when the lexical layers have not already
+blocked, and only for deals the user/agent pair is not cleared for.
+
+**Trust boundary.** Each call sends the screened text and the *Semantic profile* of the
+candidate deals to the model. Both can be MNPI. The endpoint must be a bank-tenant or
+self-hosted deployment with no provider retention, reached through the firm's LLM
+gateway. Code names, issuers, tickers, aliases and notes are never sent.
+
+To enable on an instance:
+
+1. Write a Semantic profile (no names or tickers) on each restricted entity to be covered.
+2. On the REST Message **Sentinel-Wall Semantic Classifier**, set the endpoint (or the
+   property `x_2086130_aict.semantic.endpoint`), authentication and, if needed, a MID Server.
+   The endpoint must accept an OpenAI-compatible chat-completions request.
+3. Set `x_2086130_aict.semantic.model` if the endpoint needs a model name.
+4. Set `x_2086130_aict.semantic.enabled` to `true`.
+
+| Property | Default | Effect |
+|---|---|---|
+| `semantic.mode` | `gated` | `gated` calls the model only when the text contains deal language or a low-confidence lexical hit; `always` screens every eligible interaction |
+| `semantic.fail_mode` | `closed` | On timeout, HTTP error or malformed model output: `closed` blocks, `open` falls back to lexical screening |
+| `semantic.timeout_ms` | `8000` | HTTP timeout |
+| `semantic.max_candidates` | `40` | Deal profiles per call, ranked by word overlap with the text when more qualify |
+| `semantic.max_chars` | `6000` | Characters of text sent |
+
+A semantic hit has no span to redact, so a matching model response is blocked whole
+rather than redacted. The audit log records `semantic_checked` on every row the model saw.
+
+## Notifications
+
+| Event | Recipients |
+|---|---|
+| `mnpi.breach` | Sentinel-Wall Control Room |
+| `agent.quarantined` | Control Room, AI Operations, agent owner |
+| `agent.released` | Control Room, AI Operations, agent owner |
+| `budget.exceeded` | AI Operations, agent owner |
+
+Both groups ship empty: add members after install. Emails carry the audit number,
+agent and detection metadata plus a link, never matched terms or excerpts.
+
+## Navigation
+
+After install, the navigator has a **Sentinel-Wall** menu (admin and compliance roles):
+AI Audit Log, Blocked and Redacted, Flagged for Review, All Agents, Quarantined Agents,
+Restricted and Watch List (compliance only) and Wall Clearances.
+
+## Automated tests
+
+The ATF suite **Sentinel-Wall Regression** runs five server-side tests. Each test creates
+its own user with the relevant role, inserts its own fictional fixtures and is rolled back
+by ATF, so it does not depend on the demo seed data:
+
+| Test | Covers |
+|---|---|
+| Information barrier policy | Agent side x user clearance, active and expired wall-crossings, watch list |
+| Detection layers and confidence | literal 100, normalised 90, descriptor in context 80, fuzzy 75, descriptor only 55, ticker redaction, no fuzzy tickers |
+| Fail-closed gates and circuit breakers | Unregistered agent, barrier breaker at threshold, quarantined agent rejected, budget gate, budget breaker |
+| Audit trail integrity | SHA-256 stored, raw prompt not stored, redacted excerpt, update and delete aborted |
+| Only Compliance can release | App admin cannot release; compliance officer can and is recorded |
+
+Run it from **Automated Test Framework > Test Suites**, or from the command line:
+
+```bash
+npx now-sdk cicd testsuite run --auth pdi --test-suite-name "Sentinel-Wall Regression"
+```
+
+New PDIs have suite execution switched off: set the system property
+`sn_atf.schedule.enabled` to `true` first (and `sn_atf.runner.enabled` to `true` if it exists and is false).
+
+## CI/CD secrets
+
+`SN_TEST_INSTANCE_URL`, `SN_TEST_OAUTH_CLIENT_ID`, `SN_TEST_OAUTH_CLIENT_SECRET`
+(OAuth client-credentials application on the TEST instance), optional variable
+`SN_ATF_SUITE_NAME` (set it to `Sentinel-Wall Regression` to gate the deploy on the ATF suite), and a GitHub environment named `servicenow-test`.

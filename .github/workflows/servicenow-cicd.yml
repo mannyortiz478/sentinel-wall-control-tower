@@ -1,0 +1,145 @@
+name: Sentinel-Wall CI/CD
+
+# Pipeline
+#   pull_request -> build-validate                       (compile Fluent, verify keys.ts is committed)
+#   push to main -> build-validate -> deploy-test        (install to the TEST instance, optional ATF gate)
+#   manual       -> build-validate -> deploy-test -> publish-app-repo (opt-in)
+#
+# Production is never installed from CI with `now-sdk install`. Promote the
+# version published to the Application Repository through change management.
+#
+# Required repository configuration
+#   Secrets  : SN_TEST_INSTANCE_URL, SN_TEST_OAUTH_CLIENT_ID, SN_TEST_OAUTH_CLIENT_SECRET
+#   Variables: SN_ATF_SUITE_NAME (optional - name of the ATF suite that gates the deploy)
+#   Environment "servicenow-test" (add required reviewers there if you want an approval gate)
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish the validated version to the Application Repository'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sentinel-wall-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  build-validate:
+    name: Build & validate metadata
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint server scripts for ES syntax errors
+        run: |
+          for f in src/server/*.js; do node --check "$f"; done
+
+      # Fails when a Now.ID was added without committing src/fluent/generated/keys.ts,
+      # which would otherwise mint different sys_ids on every machine.
+      - name: Build (frozen keys)
+        run: npx now-sdk build --frozenKeys
+
+      - name: Pack installable artifact
+        run: npx now-sdk pack
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sentinel-wall-${{ github.sha }}
+          path: |
+            dist/app
+            target
+          if-no-files-found: error
+          retention-days: 30
+
+  deploy-test:
+    name: Deploy to TEST instance
+    needs: build-validate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: servicenow-test
+    concurrency:
+      group: servicenow-test-instance
+      cancel-in-progress: false
+    env:
+      SN_SDK_NODE_ENV: SN_SDK_CI_INSTALL
+      SN_SDK_AUTH_TYPE: oauth
+      SN_SDK_INSTANCE_URL: ${{ secrets.SN_TEST_INSTANCE_URL }}
+      SN_SDK_OAUTH_CLIENT_ID: ${{ secrets.SN_TEST_OAUTH_CLIENT_ID }}
+      SN_SDK_OAUTH_CLIENT_SECRET: ${{ secrets.SN_TEST_OAUTH_CLIENT_SECRET }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build (frozen keys)
+        run: npx now-sdk build --frozenKeys
+
+      - name: Install application on TEST
+        run: npx now-sdk install --demoData=false
+
+      - name: Run ATF regression suite
+        if: vars.SN_ATF_SUITE_NAME != ''
+        run: npx now-sdk cicd testsuite run --test-suite-name "${{ vars.SN_ATF_SUITE_NAME }}" -o json
+
+  publish-app-repo:
+    name: Publish to Application Repository
+    needs: deploy-test
+    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: servicenow-test
+    env:
+      SN_SDK_NODE_ENV: SN_SDK_CI_INSTALL
+      SN_SDK_AUTH_TYPE: oauth
+      SN_SDK_INSTANCE_URL: ${{ secrets.SN_TEST_INSTANCE_URL }}
+      SN_SDK_OAUTH_CLIENT_ID: ${{ secrets.SN_TEST_OAUTH_CLIENT_ID }}
+      SN_SDK_OAUTH_CLIENT_SECRET: ${{ secrets.SN_TEST_OAUTH_CLIENT_SECRET }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Publishes the version that was just installed and tested on TEST.
+      - name: Publish validated version
+        run: npx now-sdk cicd publish -o json

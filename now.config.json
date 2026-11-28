@@ -1,0 +1,13 @@
+{
+    "scope": "x_2086130_aict",
+    "scopeId": "5785c6c0ec4946b3b88451a8be8b3efc",
+    "name": "Sentinel-Wall: MNPI AI Control Tower",
+    "description": "Real-time AI policy interceptor enforcing SEC 10b-5 / FINRA information barriers between private-side and public-side personnel for enterprise AI agents.",
+    "fluentDir": "src/fluent",
+    "serverModulesDir": "src/server",
+    "serverModulesExcludePatterns": [
+        "**/*.js",
+        "**/*.test.ts",
+        "**/*.d.ts"
+    ]
+}
