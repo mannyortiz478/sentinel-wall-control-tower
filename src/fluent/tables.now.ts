@@ -189,7 +189,7 @@ export const x_2086130_aict_audit_log = Table({
     allowWebServiceAccess: true,
     autoNumber: { prefix: 'SWA', number: 1000, numberOfDigits: 9 },
     schema: {
-        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true }),
+        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
         request_id: StringColumn({ label: 'Request ID', maxLength: 64 }),
         agent: ReferenceColumn({ label: 'AI agent', referenceTable: 'x_2086130_aict_agent' }),
         agent_identifier: StringColumn({
@@ -311,7 +311,7 @@ export const x_2086130_aict_wall_crossing = Table({
     allowWebServiceAccess: false,
     autoNumber: { prefix: 'SWX', number: 1000, numberOfDigits: 7 },
     schema: {
-        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true }),
+        number: StringColumn({ label: 'Number', maxLength: 40, readOnly: true, default: 'javascript:global.getNextObjNumberPadded();' }),
         user: ReferenceColumn({
             label: 'Person to bring over the wall',
             referenceTable: 'sys_user',

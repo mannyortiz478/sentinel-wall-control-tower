@@ -556,7 +556,7 @@ export const wallCrossingsTest = Test(
     unknown.setValue('duration_days', 5);
     r = svc.prepareRequest(unknown);
     check('Unknown code name / accepted like any other (no oracle)', r.ok, true);
-    check('Unknown code name / no deal attached', unknown.getValue('deal'), '');
+    check('Unknown code name / no deal attached', !!unknown.getValue('deal'), false);
     check('Unknown code name / cannot be activated', svc.activate(unknown).ok, false);
 
     // --- Activation is time-boxed
@@ -645,7 +645,7 @@ export const breachCasesTest = Test(
     check('First breach / case linked', !!c1, true);
     check('Repeat breach, same deal / same case', c2, c1);
     check('Breach on another deal / new case', !!c3 && c3 !== c1, true);
-    check('Watch-list flag / no case', auditCase(v4.auditId), '');
+    check('Watch-list flag / no case', !!auditCase(v4.auditId), false); // getValue returns null for an empty reference
 
     var cs = new GlideRecord('x_2086130_aict_breach_case');
     cs.get(c1);
@@ -738,8 +738,10 @@ export const caseTriageTest = Test(
     function days(n) { var d = new GlideDateTime(); d.addDaysUTC(n); return d.getValue(); }
     var mgr = new BreachCaseManager();
     var agentId = ins('x_2086130_aict_agent', { agent_id: 'ATF-TRIAGE-AGENT-2', name: 'ATF Triage Agent 2', wall_side: 'public', status: 'active' });
+    var dealSeq = 0; // GUID prefixes repeat within one transaction, so use a counter for unique names
     function newCase(method, confidence) {
-        var e = ins('x_2086130_aict_restricted_entity', { deal_code_name: 'ATF Deal ' + gs.generateGUID().substring(0, 8), issuer_name: 'ATF Issuer', list_type: 'restricted', active: true });
+        dealSeq++;
+        var e = ins('x_2086130_aict_restricted_entity', { deal_code_name: 'ATF Triage Deal ' + dealSeq, issuer_name: 'ATF Issuer ' + dealSeq, list_type: 'restricted', active: true });
         var id = mgr.recordBreach({ agentSysId: agentId, agentName: 'ATF Triage Agent 2', entityId: e, violationType: 'mnpi_wall_breach', matchMethod: method, matchConfidence: confidence, direction: 'prompt' });
         var gr = new GlideRecord('x_2086130_aict_breach_case');
         gr.get(id);
