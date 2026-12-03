@@ -719,6 +719,10 @@ declare global {
                         table: 'sys_properties'
                         id: '210332154bd74e24bcc2aab9818438ee'
                     }
+                    prop_semantic_effort: {
+                        table: 'sys_properties'
+                        id: '7432ce998ddc4897a09abcc307ab8aba'
+                    }
                     prop_semantic_enabled: {
                         table: 'sys_properties'
                         id: '91fb3326456942e9847df9ddac3cdfa8'
@@ -746,6 +750,10 @@ declare global {
                     prop_semantic_model: {
                         table: 'sys_properties'
                         id: '8554dfdb13184a43a86291902276a8f6'
+                    }
+                    prop_semantic_provider: {
+                        table: 'sys_properties'
+                        id: '75db4c8d265c4127871d52ec30f97416'
                     }
                     prop_semantic_timeout_ms: {
                         table: 'sys_properties'

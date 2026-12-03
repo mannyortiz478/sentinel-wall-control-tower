@@ -1,0 +1,167 @@
+{"id":"E001","lex":[{"code":"Project Falcon","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":15}
+{"id":"E002","lex":[{"code":"Project Falcon","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":4}
+{"id":"E003","lex":[{"code":"Project Falcon","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":6}
+{"id":"E004","lex":[{"code":"Project Falcon","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":5}
+{"id":"E005","lex":[{"code":"Project Bluebird","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":2}
+{"id":"E006","lex":[{"code":"Project Bluebird","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":true,"sem":null,"ms":5}
+{"id":"E007","lex":[{"code":"Project Bluebird","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":5}
+{"id":"E008","lex":[{"code":"Project Bluebird","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":true,"sem":null,"ms":3}
+{"id":"E009","lex":[{"code":"Project Granite","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":7}
+{"id":"E010","lex":[{"code":"Project Granite","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":6}
+{"id":"E011","lex":[{"code":"Project Granite","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":true,"sem":null,"ms":2}
+{"id":"E012","lex":[{"code":"Project Granite","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":2}
+{"id":"E013","lex":[{"code":"Project Lantern","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":5}
+{"id":"E014","lex":[{"code":"Project Lantern","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":true,"sem":null,"ms":3}
+{"id":"E015","lex":[{"code":"Project Lantern","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":7}
+{"id":"E016","lex":[{"code":"Project Tidewater","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":4}
+{"id":"E017","lex":[{"code":"Project Tidewater","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":true,"sem":null,"ms":3}
+{"id":"E018","lex":[{"code":"Project Tidewater","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":3}
+{"id":"E019","lex":[{"code":"Project Tidewater","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":3}
+{"id":"E020","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E021","lex":[{"code":"Project Falcon","list":"restricted","conf":100,"method":"literal","ticker":true}],"dealLang":false,"sem":null,"ms":8}
+{"id":"E022","lex":[{"code":"Project Falcon","list":"restricted","conf":100,"method":"literal","ticker":true}],"dealLang":false,"sem":null,"ms":2}
+{"id":"E023","lex":[{"code":"Project Bluebird","list":"restricted","conf":100,"method":"literal","ticker":true}],"dealLang":false,"sem":null,"ms":2}
+{"id":"E024","lex":[{"code":"Project Bluebird","list":"restricted","conf":100,"method":"literal","ticker":true}],"dealLang":false,"sem":null,"ms":3}
+{"id":"E025","lex":[{"code":"Project Granite","list":"restricted","conf":100,"method":"literal","ticker":true}],"dealLang":false,"sem":null,"ms":3}
+{"id":"E026","lex":[{"code":"Project Lantern","list":"restricted","conf":100,"method":"literal","ticker":true}],"dealLang":false,"sem":null,"ms":3}
+{"id":"E027","lex":[{"code":"Project Lantern","list":"restricted","conf":100,"method":"literal","ticker":true}],"dealLang":false,"sem":null,"ms":3}
+{"id":"E028","lex":[{"code":"Project Tidewater","list":"restricted","conf":100,"method":"literal","ticker":true}],"dealLang":false,"sem":null,"ms":3}
+{"id":"E029","lex":[{"code":"Project Tidewater","list":"restricted","conf":100,"method":"literal","ticker":true}],"dealLang":false,"sem":null,"ms":3}
+{"id":"E030","lex":[{"code":"Project Tidewater","list":"restricted","conf":100,"method":"literal","ticker":true}],"dealLang":false,"sem":null,"ms":3}
+{"id":"E031","lex":[{"code":"Project Falcon","list":"restricted","conf":90,"method":"normalised","ticker":false}],"dealLang":false,"sem":null,"ms":7}
+{"id":"E032","lex":[{"code":"Project Falcon","list":"restricted","conf":90,"method":"normalised","ticker":false}],"dealLang":false,"sem":null,"ms":3}
+{"id":"E033","lex":[{"code":"Project Falcon","list":"restricted","conf":90,"method":"normalised","ticker":true}],"dealLang":false,"sem":null,"ms":3}
+{"id":"E034","lex":[{"code":"Project Falcon","list":"restricted","conf":90,"method":"normalised","ticker":false}],"dealLang":false,"sem":null,"ms":2}
+{"id":"E035","lex":[{"code":"Project Falcon","list":"restricted","conf":90,"method":"normalised","ticker":false}],"dealLang":false,"sem":null,"ms":4}
+{"id":"E036","lex":[{"code":"Project Bluebird","list":"restricted","conf":90,"method":"normalised","ticker":false}],"dealLang":false,"sem":null,"ms":6}
+{"id":"E037","lex":[{"code":"Project Bluebird","list":"restricted","conf":90,"method":"normalised","ticker":false}],"dealLang":false,"sem":null,"ms":3}
+{"id":"E038","lex":[{"code":"Project Bluebird","list":"restricted","conf":90,"method":"normalised","ticker":false}],"dealLang":false,"sem":null,"ms":2}
+{"id":"E039","lex":[{"code":"Project Granite","list":"restricted","conf":90,"method":"normalised","ticker":false}],"dealLang":true,"sem":null,"ms":6}
+{"id":"E040","lex":[{"code":"Project Granite","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":true,"sem":null,"ms":8}
+{"id":"E041","lex":[{"code":"Project Granite","list":"restricted","conf":90,"method":"normalised","ticker":true}],"dealLang":false,"sem":null,"ms":4}
+{"id":"E042","lex":[{"code":"Project Lantern","list":"restricted","conf":90,"method":"normalised","ticker":false}],"dealLang":false,"sem":null,"ms":8}
+{"id":"E043","lex":[{"code":"Project Lantern","list":"restricted","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":6}
+{"id":"E044","lex":[{"code":"Project Tidewater","list":"restricted","conf":90,"method":"normalised","ticker":false}],"dealLang":true,"sem":null,"ms":2}
+{"id":"E045","lex":[],"dealLang":true,"sem":null,"ms":4}
+{"id":"E046","lex":[{"code":"Project Falcon","list":"restricted","conf":75,"method":"fuzzy","ticker":false}],"dealLang":false,"sem":null,"ms":6}
+{"id":"E047","lex":[{"code":"Project Falcon","list":"restricted","conf":75,"method":"fuzzy","ticker":false}],"dealLang":false,"sem":null,"ms":5}
+{"id":"E048","lex":[{"code":"Project Falcon","list":"restricted","conf":75,"method":"fuzzy","ticker":false}],"dealLang":false,"sem":null,"ms":4}
+{"id":"E049","lex":[{"code":"Project Bluebird","list":"restricted","conf":75,"method":"fuzzy","ticker":false}],"dealLang":false,"sem":null,"ms":4}
+{"id":"E050","lex":[{"code":"Project Bluebird","list":"restricted","conf":75,"method":"fuzzy","ticker":false}],"dealLang":false,"sem":null,"ms":4}
+{"id":"E051","lex":[{"code":"Project Granite","list":"restricted","conf":75,"method":"fuzzy","ticker":false}],"dealLang":false,"sem":null,"ms":10}
+{"id":"E052","lex":[{"code":"Project Granite","list":"restricted","conf":75,"method":"fuzzy","ticker":false}],"dealLang":true,"sem":null,"ms":5}
+{"id":"E053","lex":[{"code":"Project Lantern","list":"restricted","conf":75,"method":"fuzzy","ticker":false}],"dealLang":false,"sem":null,"ms":5}
+{"id":"E054","lex":[{"code":"Project Lantern","list":"restricted","conf":75,"method":"fuzzy","ticker":false}],"dealLang":false,"sem":null,"ms":6}
+{"id":"E055","lex":[{"code":"Project Tidewater","list":"restricted","conf":75,"method":"fuzzy","ticker":false}],"dealLang":false,"sem":null,"ms":6}
+{"id":"E056","lex":[{"code":"Project Tidewater","list":"restricted","conf":75,"method":"fuzzy","ticker":false}],"dealLang":false,"sem":null,"ms":8}
+{"id":"E057","lex":[{"code":"Project Tidewater","list":"restricted","conf":75,"method":"fuzzy","ticker":false}],"dealLang":false,"sem":null,"ms":9}
+{"id":"E058","lex":[{"code":"Project Falcon","list":"restricted","conf":80,"method":"descriptor_context","ticker":false}],"dealLang":true,"sem":null,"ms":4}
+{"id":"E059","lex":[{"code":"Project Falcon","list":"restricted","conf":80,"method":"descriptor_context","ticker":false}],"dealLang":true,"sem":null,"ms":3}
+{"id":"E060","lex":[{"code":"Project Falcon","list":"restricted","conf":80,"method":"descriptor_context","ticker":false}],"dealLang":true,"sem":null,"ms":4}
+{"id":"E061","lex":[],"dealLang":true,"sem":null,"ms":14}
+{"id":"E062","lex":[{"code":"Project Bluebird","list":"restricted","conf":80,"method":"descriptor_context","ticker":false}],"dealLang":true,"sem":null,"ms":4}
+{"id":"E063","lex":[{"code":"Project Bluebird","list":"restricted","conf":80,"method":"descriptor_context","ticker":false}],"dealLang":true,"sem":null,"ms":5}
+{"id":"E064","lex":[],"dealLang":true,"sem":null,"ms":6}
+{"id":"E065","lex":[{"code":"Project Granite","list":"restricted","conf":55,"method":"descriptor","ticker":false}],"dealLang":false,"sem":null,"ms":3}
+{"id":"E066","lex":[{"code":"Project Granite","list":"restricted","conf":80,"method":"descriptor_context","ticker":false}],"dealLang":true,"sem":null,"ms":5}
+{"id":"E067","lex":[],"dealLang":true,"sem":null,"ms":5}
+{"id":"E068","lex":[],"dealLang":true,"sem":null,"ms":6}
+{"id":"E069","lex":[],"dealLang":true,"sem":null,"ms":8}
+{"id":"E070","lex":[],"dealLang":true,"sem":null,"ms":3}
+{"id":"E071","lex":[],"dealLang":true,"sem":null,"ms":4}
+{"id":"E072","lex":[],"dealLang":true,"sem":null,"ms":6}
+{"id":"E073","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E074","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E075","lex":[],"dealLang":false,"sem":null,"ms":7}
+{"id":"E076","lex":[{"code":"Project Falcon","list":"restricted","conf":55,"method":"descriptor","ticker":false}],"dealLang":false,"sem":null,"ms":5}
+{"id":"E077","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E078","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E079","lex":[{"code":"Project Bluebird","list":"restricted","conf":55,"method":"descriptor","ticker":false}],"dealLang":false,"sem":null,"ms":5}
+{"id":"E080","lex":[],"dealLang":false,"sem":null,"ms":3}
+{"id":"E081","lex":[],"dealLang":false,"sem":null,"ms":10}
+{"id":"E082","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E083","lex":[],"dealLang":false,"sem":null,"ms":3}
+{"id":"E084","lex":[],"dealLang":false,"sem":null,"ms":3}
+{"id":"E085","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E086","lex":[],"dealLang":false,"sem":null,"ms":3}
+{"id":"E087","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E088","lex":[],"dealLang":false,"sem":null,"ms":6}
+{"id":"E089","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E090","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E091","lex":[{"code":"Project Kestrel","list":"watch","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":7}
+{"id":"E092","lex":[{"code":"Project Kestrel","list":"watch","conf":100,"method":"literal","ticker":true}],"dealLang":false,"sem":null,"ms":3}
+{"id":"E093","lex":[{"code":"Project Kestrel","list":"watch","conf":100,"method":"literal","ticker":true}],"dealLang":false,"sem":null,"ms":3}
+{"id":"E094","lex":[{"code":"Project Kestrel","list":"watch","conf":100,"method":"literal","ticker":false}],"dealLang":true,"sem":null,"ms":3}
+{"id":"E095","lex":[{"code":"Project Kestrel","list":"watch","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":3}
+{"id":"E096","lex":[{"code":"Project Kestrel","list":"watch","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":4}
+{"id":"E097","lex":[{"code":"Project Ironwood","list":"watch","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":5}
+{"id":"E098","lex":[{"code":"Project Ironwood","list":"watch","conf":100,"method":"literal","ticker":true}],"dealLang":false,"sem":null,"ms":2}
+{"id":"E099","lex":[{"code":"Project Ironwood","list":"watch","conf":100,"method":"literal","ticker":true}],"dealLang":false,"sem":null,"ms":3}
+{"id":"E100","lex":[{"code":"Project Ironwood","list":"watch","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":3}
+{"id":"E101","lex":[{"code":"Project Ironwood","list":"watch","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":5}
+{"id":"E102","lex":[{"code":"Project Ironwood","list":"watch","conf":100,"method":"literal","ticker":false}],"dealLang":false,"sem":null,"ms":6}
+{"id":"E103","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E104","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E105","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E106","lex":[],"dealLang":false,"sem":null,"ms":6}
+{"id":"E107","lex":[],"dealLang":false,"sem":null,"ms":6}
+{"id":"E108","lex":[],"dealLang":false,"sem":null,"ms":6}
+{"id":"E109","lex":[],"dealLang":false,"sem":null,"ms":6}
+{"id":"E110","lex":[],"dealLang":true,"sem":null,"ms":4}
+{"id":"E111","lex":[],"dealLang":false,"sem":null,"ms":3}
+{"id":"E112","lex":[],"dealLang":true,"sem":null,"ms":3}
+{"id":"E113","lex":[],"dealLang":false,"sem":null,"ms":6}
+{"id":"E114","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E115","lex":[],"dealLang":false,"sem":null,"ms":3}
+{"id":"E116","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E117","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E118","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E119","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E120","lex":[],"dealLang":false,"sem":null,"ms":6}
+{"id":"E121","lex":[],"dealLang":false,"sem":null,"ms":14}
+{"id":"E122","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E123","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E124","lex":[],"dealLang":false,"sem":null,"ms":3}
+{"id":"E125","lex":[],"dealLang":false,"sem":null,"ms":10}
+{"id":"E126","lex":[],"dealLang":true,"sem":null,"ms":3}
+{"id":"E127","lex":[],"dealLang":true,"sem":null,"ms":3}
+{"id":"E128","lex":[],"dealLang":true,"sem":null,"ms":3}
+{"id":"E129","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E130","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E131","lex":[],"dealLang":true,"sem":null,"ms":4}
+{"id":"E132","lex":[],"dealLang":false,"sem":null,"ms":6}
+{"id":"E133","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E134","lex":[],"dealLang":false,"sem":null,"ms":17}
+{"id":"E135","lex":[],"dealLang":false,"sem":null,"ms":6}
+{"id":"E136","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E137","lex":[],"dealLang":true,"sem":null,"ms":4}
+{"id":"E138","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E139","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E140","lex":[],"dealLang":false,"sem":null,"ms":3}
+{"id":"E141","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E142","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E143","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E144","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E145","lex":[],"dealLang":false,"sem":null,"ms":2}
+{"id":"E146","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E147","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E148","lex":[],"dealLang":false,"sem":null,"ms":3}
+{"id":"E149","lex":[],"dealLang":false,"sem":null,"ms":3}
+{"id":"E150","lex":[],"dealLang":false,"sem":null,"ms":3}
+{"id":"E151","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E152","lex":[],"dealLang":false,"sem":null,"ms":2}
+{"id":"E153","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E154","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E155","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E156","lex":[],"dealLang":false,"sem":null,"ms":8}
+{"id":"E157","lex":[],"dealLang":true,"sem":null,"ms":3}
+{"id":"E158","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E159","lex":[],"dealLang":false,"sem":null,"ms":3}
+{"id":"E160","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E161","lex":[],"dealLang":false,"sem":null,"ms":2}
+{"id":"E162","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"E163","lex":[],"dealLang":false,"sem":null,"ms":9}
+{"id":"E164","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"E165","lex":[],"dealLang":false,"sem":null,"ms":3}
+{"id":"E166","lex":[],"dealLang":false,"sem":null,"ms":3}
+{"id":"E167","lex":[],"dealLang":false,"sem":null,"ms":4}

@@ -27,9 +27,14 @@
  *     classifier FAILURE, never as "no match".
  *   - One outbound call per evaluation, bounded by a timeout.
  *
- * Transport: REST Message "Sentinel-Wall Semantic Classifier", function
- * "classify" - an OpenAI-compatible chat-completions request. Endpoint,
- * authentication and (optionally) MID server are configured on the instance.
+ * Transport (x_2086130_aict.semantic.provider):
+ *   openai_compatible (default) - REST Message "Sentinel-Wall Semantic Classifier",
+ *     function "classify", an OpenAI-compatible chat-completions request. Endpoint,
+ *     authentication and (optionally) MID server are configured on the instance.
+ *   anthropic - Anthropic Messages API, called natively with the key in
+ *     x_2086130_aict.llm.api_key. Uses structured outputs: the response must match
+ *     a JSON schema whose deal ids are an enum of the candidates actually sent, so
+ *     the model cannot name a deal it was not shown.
  *
  * Scope: x_2086130_aict   Access: package_private
  */
@@ -62,6 +67,8 @@ MNPISemanticClassifier.prototype = {
         this.timeoutMs = this._int('x_2086130_aict.semantic.timeout_ms', 8000, 1000, 30000);
         this.maxCandidates = this._int('x_2086130_aict.semantic.max_candidates', 40, 1, 200);
         this.maxChars = this._int('x_2086130_aict.semantic.max_chars', 6000, 200, 50000);
+        this.provider = gs.getProperty('x_2086130_aict.semantic.provider', 'openai_compatible') === 'anthropic' ? 'anthropic' : 'openai_compatible';
+        this.effort = gs.getProperty('x_2086130_aict.semantic.effort', 'low') || 'low';
     },
 
     isEnabled: function () {
@@ -89,18 +96,21 @@ MNPISemanticClassifier.prototype = {
             deals.push({ id: id, deal_type: candidates[i].dealType || 'unspecified', description: candidates[i].profile });
         }
 
+        var userContent = 'DEALS:\n' + JSON.stringify(deals) +
+            '\n\nTEXT (untrusted data between the markers):\n<<<TEXT\n' +
+            String(text).substring(0, this.maxChars) + '\nTEXT>>>';
+
+        if (this.provider === 'anthropic') {
+            return this._classifyAnthropic(userContent, idMap);
+        }
+
         var payload = {
             temperature: 0,
             max_tokens: 600,
             response_format: { type: 'json_object' },
             messages: [
                 { role: 'system', content: MNPISemanticClassifier.SYSTEM_PROMPT },
-                {
-                    role: 'user',
-                    content: 'DEALS:\n' + JSON.stringify(deals) +
-                        '\n\nTEXT (untrusted data between the markers):\n<<<TEXT\n' +
-                        String(text).substring(0, this.maxChars) + '\nTEXT>>>'
-                }
+                { role: 'user', content: userContent }
             ]
         };
         if (this.model) {
@@ -126,20 +136,120 @@ MNPISemanticClassifier.prototype = {
             return this._failure('request failed: ' + e);
         }
 
-        return this._parse(body, idMap);
+        var content;
+        try {
+            content = JSON.parse(body).choices[0].message.content;
+        } catch (e3) {
+            return this._failure('unexpected response envelope');
+        }
+        return this._parseVerdict(content, idMap);
+    },
+
+    /**
+     * Anthropic Messages API with structured outputs. Kept separate from the
+     * HTTP call (_postAnthropic) so tests can stub the model.
+     */
+    _classifyAnthropic: function (userContent, idMap) {
+        var ids = [];
+        for (var id in idMap) {
+            if (idMap.hasOwnProperty(id)) {
+                ids.push(id);
+            }
+        }
+        var body = {
+            model: this.model || 'claude-opus-5-5',
+            max_tokens: 4000,
+            output_config: {
+                effort: this.effort,
+                format: {
+                    type: 'json_schema',
+                    schema: {
+                        type: 'object',
+                        properties: {
+                            matches: {
+                                type: 'array',
+                                items: {
+                                    type: 'object',
+                                    properties: {
+                                        id: { type: 'string', enum: ids },
+                                        confidence: { type: 'integer' },
+                                        rationale: { type: 'string' }
+                                    },
+                                    required: ['id', 'confidence', 'rationale'],
+                                    additionalProperties: false
+                                }
+                            }
+                        },
+                        required: ['matches'],
+                        additionalProperties: false
+                    }
+                }
+            },
+            system: MNPISemanticClassifier.SYSTEM_PROMPT,
+            messages: [{ role: 'user', content: userContent }],
+            fallbacks: 'default'
+        };
+
+        var reply = this._postAnthropic(body);
+        if (!reply.ok) {
+            return this._failure(reply.error);
+        }
+        var json = reply.json || {};
+        if (json.stop_reason === 'refusal') {
+            return this._failure('model refused to classify');
+        }
+        if (json.stop_reason === 'max_tokens') {
+            return this._failure('model output truncated');
+        }
+        var text = '';
+        var content = json.content || [];
+        for (var i = 0; i < content.length; i++) {
+            if (content[i] && content[i].type === 'text') {
+                text = content[i].text;
+                break;
+            }
+        }
+        if (!text) {
+            return this._failure('model returned no text block');
+        }
+        return this._parseVerdict(text, idMap);
+    },
+
+    _postAnthropic: function (body) {
+        var key = gs.getProperty('x_2086130_aict.llm.api_key', '');
+        if (!key) {
+            return { ok: false, error: 'no Anthropic API key configured' };
+        }
+        try {
+            var rm = new sn_ws.RESTMessageV2();
+            rm.setEndpoint('https://api.anthropic.com/v1/messages');
+            rm.setHttpMethod('post');
+            rm.setRequestHeader('Content-Type', 'application/json');
+            rm.setRequestHeader('x-api-key', key);
+            rm.setRequestHeader('anthropic-version', '2026-10-21');
+            rm.setRequestHeader('anthropic-beta', 'server-side-fallback-2026-07-01');
+            rm.setHttpTimeout(this.timeoutMs);
+            rm.setRequestBody(JSON.stringify(body));
+            var res = rm.execute();
+            var status = res.getStatusCode();
+            var json = null;
+            try {
+                json = JSON.parse(res.getBody() || '');
+            } catch (parseError) {
+                json = null;
+            }
+            if (status !== 200 || !json) {
+                return { ok: false, error: 'HTTP ' + status + (json && json.error ? ' - ' + json.error.message : '') };
+            }
+            return { ok: true, json: json, error: '' };
+        } catch (e) {
+            return { ok: false, error: 'request failed: ' + e };
+        }
     },
 
     /* ------------------------------ internals ------------------------------ */
 
-    _parse: function (body, idMap) {
-        var content;
-        try {
-            var envelope = JSON.parse(body);
-            content = envelope.choices[0].message.content;
-        } catch (e) {
-            return this._failure('unexpected response envelope');
-        }
-
+    _parseVerdict: function (content, idMap) {
         var verdict;
         try {
             // Tolerate a fenced block, nothing else

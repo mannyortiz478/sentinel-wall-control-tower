@@ -33,7 +33,9 @@ Property({
     name: 'x_2086130_aict.llm.api_key',
     type: 'password2',
     value: '',
-    description: 'Anthropic API key used by ClaudeGateway. Stored encrypted; set it on the instance, never in source control.',
+    description: 'Anthropic API key used by ClaudeGateway and the anthropic semantic transport. Stored encrypted; set it on the instance, never in source control.',
+    // Created on first install only: later deploys must never overwrite the key entered on the instance.
+    $meta: { installMethod: 'first install' },
     roles: { read: [adminRole], write: [adminRole] },
 })
 

@@ -275,6 +275,25 @@ Property({
     roles: { read: [adminRole, complianceOfficerRole], write: [complianceOfficerRole] },
 })
 
+Property({
+    $id: Now.ID['prop_semantic_provider'],
+    name: 'x_2086130_aict.semantic.provider',
+    type: 'string',
+    value: 'openai_compatible',
+    description:
+        'Semantic classifier transport: openai_compatible (REST Message "Sentinel-Wall Semantic Classifier") or anthropic (Anthropic Messages API with structured outputs, key in x_2086130_aict.llm.api_key).',
+    roles: { read: [adminRole, complianceOfficerRole], write: [complianceOfficerRole] },
+})
+
+Property({
+    $id: Now.ID['prop_semantic_effort'],
+    name: 'x_2086130_aict.semantic.effort',
+    type: 'string',
+    value: 'low',
+    description: 'output_config.effort for the anthropic semantic transport: low | medium | high | xhigh | max.',
+    roles: { read: [adminRole, complianceOfficerRole], write: [complianceOfficerRole] },
+})
+
 // BreachCaseManager resolves the Control Room / escalation groups by name.
 CrossScopePrivilege({
     $id: Now.ID['csp_read_sys_user_group'],

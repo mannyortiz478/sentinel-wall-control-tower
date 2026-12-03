@@ -1,0 +1,24 @@
+{"id":"R01","lex":[],"dealLang":false,"sem":null,"ms":14}
+{"id":"R02","lex":[],"dealLang":false,"sem":null,"ms":6}
+{"id":"R03","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"R04","lex":[],"dealLang":false,"sem":null,"ms":6}
+{"id":"R05","lex":[],"dealLang":true,"sem":null,"ms":38}
+{"id":"R06","lex":[],"dealLang":false,"sem":null,"ms":24}
+{"id":"R07","lex":[],"dealLang":false,"sem":null,"ms":8}
+{"id":"R08","lex":[],"dealLang":false,"sem":null,"ms":7}
+{"id":"R09","lex":[],"dealLang":true,"sem":null,"ms":9}
+{"id":"R10","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"R11","lex":[],"dealLang":false,"sem":null,"ms":3}
+{"id":"R12","lex":[],"dealLang":false,"sem":null,"ms":75}
+{"id":"R13","lex":[],"dealLang":false,"sem":null,"ms":2}
+{"id":"R14","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"R15","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"R16","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"R17","lex":[],"dealLang":false,"sem":null,"ms":9}
+{"id":"R18","lex":[],"dealLang":false,"sem":null,"ms":2}
+{"id":"R19","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"R20","lex":[],"dealLang":false,"sem":null,"ms":3}
+{"id":"R21","lex":[{"code":"Project Bluebird","list":"restricted","conf":90,"method":"normalised","ticker":false}],"dealLang":false,"sem":null,"ms":4}
+{"id":"R22","lex":[],"dealLang":false,"sem":null,"ms":4}
+{"id":"R23","lex":[],"dealLang":false,"sem":null,"ms":5}
+{"id":"R24","lex":[],"dealLang":true,"sem":null,"ms":3}
