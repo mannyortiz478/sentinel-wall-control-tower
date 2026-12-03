@@ -1,0 +1,99 @@
+name: Release
+
+# Pushing a version tag (vMAJOR.MINOR.PATCH) builds the app and publishes a GitHub Release:
+#   - the tag must match "version" in package.json
+#   - the CHANGELOG.md section for that version becomes the release notes
+#   - assets: the packed application zip and its SHA-256 checksum
+#
+# Cut a release:
+#   1. bump "version" in package.json and add a "## [x.y.z] - YYYY-MM-DD" section to CHANGELOG.md
+#   2. commit, then: git tag -a vx.y.z -m "vx.y.z" && git push origin main vx.y.z
+#
+# Install a release on an instance: check out the tag, npm ci, npx now-sdk install.
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Check the tag matches package.json
+        id: version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          PKG="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$PKG" ]; then
+            echo "::error::Tag v$TAG does not match package.json version $PKG"
+            exit 1
+          fi
+          echo "version=$PKG" >> "$GITHUB_OUTPUT"
+
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          awk -v v="$VERSION" '
+            $0 ~ "^## \\[" v "\\]" { found = 1; next }
+            found && /^## \[/ { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          if [ ! -s release-notes.md ]; then
+            echo "::error::CHANGELOG.md has no section for $VERSION"
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint server scripts
+        run: |
+          for f in src/server/*.js; do node --check "$f"; done
+          node --check src/ui/assistant.client.js
+
+      - name: Build (frozen keys)
+        run: npx now-sdk build --frozenKeys
+
+      - name: Pack
+        run: npx now-sdk pack
+
+      - name: Name and checksum the package
+        id: asset
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          SRC="target/sentinel_wall_control_tower_${VERSION//./_}.zip"
+          DEST="sentinel-wall-control-tower-v${VERSION}.zip"
+          cp "$SRC" "$DEST"
+          sha256sum "$DEST" > "$DEST.sha256"
+          echo "zip=$DEST" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --title "Sentinel-Wall $GITHUB_REF_NAME" \
+            --notes-file release-notes.md \
+            --verify-tag \
+            "${{ steps.asset.outputs.zip }}" "${{ steps.asset.outputs.zip }}.sha256"

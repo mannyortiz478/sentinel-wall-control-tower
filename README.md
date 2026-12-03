@@ -29,7 +29,9 @@ immutable audit trail, meters token spend and quarantines misbehaving agents.
 | `src/fluent/generated/keys.ts` | Now.ID to sys_id registry. Generated, **must stay committed** |
 | `src/server/*.js` | `ClaudeGateway`, `AIControlTowerBroker`, `MNPIWallValidator`, `MNPISemanticClassifier`, `BreachCaseManager`, `WallCrossingService`, `RestrictedListSync`, `SeedDemoData` |
 | `samples/restricted-list-sample.csv` | Fictional feed file for trying the import |
-| `.github/workflows/servicenow-cicd.yml` | Build, deploy to TEST, optional ATF gate, App Repo publish |
+| `.github/workflows/servicenow-cicd.yml` | Build, deploy to TEST, optional ATF gate, App Repo publish (company instances only) |
+| `.github/workflows/release.yml` | Versioned GitHub Releases from `v*` tags |
+| `CHANGELOG.md` | Release notes per version |
 
 ## Getting started
 
@@ -289,6 +291,37 @@ npx now-sdk cicd testsuite run --auth pdi --test-suite-name "Sentinel-Wall Regre
 
 New PDIs have suite execution switched off: set the system property
 `sn_atf.schedule.enabled` to `true` first (and `sn_atf.runner.enabled` to `true` if it exists and is false).
+
+## Releases
+
+Versions follow semantic versioning and are published as **GitHub Releases** by
+`.github/workflows/release.yml` whenever a `vMAJOR.MINOR.PATCH` tag is pushed. Each release
+carries the `CHANGELOG.md` section for that version as its notes, the packed application
+(`sentinel-wall-control-tower-vX.Y.Z.zip`) and its SHA-256 checksum. The workflow refuses a
+tag that does not match `version` in `package.json`, or a version with no changelog section.
+
+Cut a release:
+
+```bash
+# 1. bump "version" in package.json, add "## [x.y.z] - YYYY-MM-DD" to CHANGELOG.md
+git commit -am "Release x.y.z"
+git tag -a vx.y.z -m "vx.y.z"
+git push origin main vx.y.z
+```
+
+Install a specific release on an instance:
+
+```bash
+git checkout vx.y.z
+npm ci
+npx now-sdk auth --add https://<instance>.service-now.com --type basic --alias target
+npx now-sdk install --auth target
+```
+
+The ServiceNow Application Repository is not used: a personal developer instance cannot
+publish to it (`SNC apps must be registered before upload to AppRepo`). The
+`publish-app-repo` job in the CI workflow works only from a company instance entitled to
+the repository.
 
 ## CI/CD secrets
 

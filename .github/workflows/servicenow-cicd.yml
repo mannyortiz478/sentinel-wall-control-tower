@@ -4,6 +4,8 @@ name: Sentinel-Wall CI/CD
 #   pull_request -> build-validate                       (compile Fluent, verify keys.ts is committed)
 #   push to main -> build-validate -> deploy-test        (install to the TEST instance, optional ATF gate)
 #   manual       -> build-validate -> deploy-test -> publish-app-repo (opt-in)
+#                   (App Repo publish needs a company instance; a PDI refuses it - releases
+#                    are published as GitHub Releases by release.yml instead)
 #
 # Production is never installed from CI with `now-sdk install`. Promote the
 # version published to the Application Repository through change management.
