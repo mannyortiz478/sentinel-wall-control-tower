@@ -35,6 +35,16 @@ export const aiOperationsGroup = Record({
     },
 })
 
+export const escalationGroup = Record({
+    $id: Now.ID['group_compliance_escalations'],
+    table: 'sys_user_group',
+    data: {
+        name: 'Sentinel-Wall Compliance Escalations',
+        description: 'Senior Compliance / Legal reviewers who receive escalated breach cases.',
+        active: true,
+    },
+})
+
 /* ------------------------------ MNPI breach ------------------------------- */
 
 export const mnpiBreachNotification = EmailNotification({
@@ -134,5 +144,82 @@ export const budgetExceededNotification = EmailNotification({
         contentType: 'text/html',
         subject: '[Sentinel-Wall] Token budget exceeded - ${name}',
         messageHtml: Now.include('../email/budget-exceeded.html'),
+    },
+})
+
+/* ------------------------------ case escalated ----------------------------- */
+
+export const caseEscalatedNotification = EmailNotification({
+    $id: Now.ID['notif_case_escalated'],
+    table: 'x_2086130_aict_breach_case',
+    name: 'Sentinel-Wall - Breach case escalated',
+    description: 'Tells senior Compliance that a breach case needs their decision.',
+    active: true,
+    triggerConditions: {
+        generationType: 'event',
+        eventName: 'x_2086130_aict.case.escalated',
+    },
+    recipientDetails: {
+        recipientGroups: [escalationGroup],
+        sendToCreator: false,
+        excludeDelegates: true,
+    },
+    emailContent: {
+        contentType: 'text/html',
+        importance: 'high',
+        subject: '[Sentinel-Wall] Breach case ${number} escalated',
+        messageHtml: Now.include('../email/case-escalated.html'),
+    },
+})
+
+/* --------------------------- wall-crossing decided -------------------------- */
+
+export const crossingDecidedNotification = EmailNotification({
+    $id: Now.ID['notif_crossing_decided'],
+    table: 'x_2086130_aict_wall_crossing',
+    name: 'Sentinel-Wall - Wall-crossing decided',
+    description: 'Tells the person on the request when their wall-crossing becomes active, is rejected, revoked or expires.',
+    active: true,
+    triggerConditions: {
+        generationType: 'engine',
+        onRecordUpdate: true,
+        condition: 'stateVALCHANGES^stateINactive,rejected,revoked,expired^EQ',
+    },
+    recipientDetails: {
+        recipientFields: ['user'],
+        sendToCreator: true,
+        excludeDelegates: true,
+    },
+    emailContent: {
+        contentType: 'text/html',
+        subject: '[Sentinel-Wall] Wall-crossing ${number}: ${state}',
+        messageHtml: Now.include('../email/crossing-decided.html'),
+    },
+})
+
+/* ---------------------------- list sync anomaly ---------------------------- */
+
+export const listSyncAnomalyNotification = EmailNotification({
+    $id: Now.ID['notif_list_sync_anomaly'],
+    table: 'sys_import_set',
+    name: 'Sentinel-Wall - Restricted-list sync held',
+    description: 'Alerts the Control Room when a restricted-list import looks truncated and its removals are held.',
+    active: true,
+    mandatory: true,
+    triggerConditions: {
+        generationType: 'event',
+        eventName: 'x_2086130_aict.list.sync_anomaly',
+    },
+    recipientDetails: {
+        recipientGroups: [controlRoomGroup],
+        sendToCreator: false,
+        excludeDelegates: true,
+    },
+    emailContent: {
+        contentType: 'text/html',
+        importance: 'high',
+        forceDelivery: true,
+        subject: '[Sentinel-Wall] Restricted-list import held - check the feed',
+        messageHtml: Now.include('../email/list-sync-anomaly.html'),
     },
 })

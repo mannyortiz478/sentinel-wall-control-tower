@@ -66,3 +66,31 @@ export const budgetExceededEvent = Record({
         priority: 50,
     },
 })
+
+/** parm1 = escalating user sys_id, parm2 = escalation notes. Record = breach case. */
+export const caseEscalatedEvent = Record({
+    $id: Now.ID['event_case_escalated'],
+    table: 'sysevent_register',
+    data: {
+        suffix: 'case.escalated',
+        event_name: 'x_2086130_aict.case.escalated',
+        description: 'A Control Room breach case was escalated to senior Compliance',
+        table: 'x_2086130_aict_breach_case',
+        fired_by: 'BreachCaseManager.escalate (UI action Escalate)',
+        priority: 10,
+    },
+})
+
+/** parm1 = what was held and why, parm2 = number of entries the run would have removed. Record = import set run. */
+export const listSyncAnomalyEvent = Record({
+    $id: Now.ID['event_list_sync_anomaly'],
+    table: 'sysevent_register',
+    data: {
+        suffix: 'list.sync_anomaly',
+        event_name: 'x_2086130_aict.list.sync_anomaly',
+        description: 'A restricted-list import looked wrong (empty, or too many removals); removals were held',
+        table: 'sys_import_set',
+        fired_by: 'RestrictedListSync.reconcile (transform onComplete)',
+        priority: 10,
+    },
+})

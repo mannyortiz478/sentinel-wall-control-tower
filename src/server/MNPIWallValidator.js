@@ -32,6 +32,7 @@
  *
  * Query budget per evaluate() call - constant, never inside a loop:
  *   1 x wall clearance lookup   (unique index on user, setLimit(1))
+ *   0-1 x wall-crossing lookup  (public-side users only; index on user+state)
  *   1 x restricted list load    (index on active+list_type, setLimit(max))
  *   0-1 x outbound model call   (semantic layer, bounded by a timeout)
  * The text is tokenised once and indexed in memory; all matching is hash lookups
@@ -47,6 +48,8 @@ var MNPIWallValidator = Class.create();
 
 MNPIWallValidator.TABLE_CLEARANCE = 'x_2086130_aict_wall_clearance';
 MNPIWallValidator.TABLE_RESTRICTED = 'x_2086130_aict_restricted_entity';
+MNPIWallValidator.TABLE_CROSSING = 'x_2086130_aict_wall_crossing';
+MNPIWallValidator.MAX_CROSSINGS = 200;   // per user; far above any realistic number of live crossings
 MNPIWallValidator.REDACTION_TOKEN = '[REDACTED-MNPI]';
 
 MNPIWallValidator.SIDE = {
@@ -98,18 +101,24 @@ MNPIWallValidator.prototype = {
     /* ====================================================================== */
 
     /**
-     * Resolve which side of the wall a user sits on.
+     * Resolve which side of the wall a user sits on, and which deals a public-side
+     * user is currently wall-crossed for.
      * A user with no active clearance record is treated as PUBLIC (least privilege).
+     * A public-side user may hold several crossings at once (one row per deal in
+     * x_2086130_aict_wall_crossing). Only rows in state "active" whose expiry is
+     * still in the future count: crossings must be approved and time-boxed.
+     *
+     * Queries: 1 (clearance) + at most 1 (crossings, public side only).
      *
      * @param {string} userId sys_user.sys_id
-     * @returns {{found: boolean, wallSide: string, wallCrossDeal: string, wallCrossActive: boolean}}
+     * @returns {{found: boolean, wallSide: string, crossedDeals: Object<string, boolean>, crossingCount: number}}
      */
     getUserClearance: function (userId) {
         var clearance = {
             found: false,
             wallSide: MNPIWallValidator.SIDE.PUBLIC,
-            wallCrossDeal: '',
-            wallCrossActive: false
+            crossedDeals: {},
+            crossingCount: 0
         };
         if (!userId) {
             return clearance;
@@ -120,19 +129,25 @@ MNPIWallValidator.prototype = {
         gr.addQuery('active', true);
         gr.setLimit(1);
         gr.query();
-        if (!gr.next()) {
-            return clearance;
+        if (gr.next()) {
+            clearance.found = true;
+            clearance.wallSide = gr.getValue('wall_side') || MNPIWallValidator.SIDE.PUBLIC;
         }
 
-        clearance.found = true;
-        clearance.wallSide = gr.getValue('wall_side') || MNPIWallValidator.SIDE.PUBLIC;
-        clearance.wallCrossDeal = gr.getValue('wall_cross_deal') || '';
-
-        if (clearance.wallCrossDeal) {
-            var expires = gr.getValue('wall_cross_expires');
-            // No expiry = not a valid wall-crossing; crossings must be time-boxed.
-            clearance.wallCrossActive = !!expires &&
-                new GlideDateTime(expires).getNumericValue() > new GlideDateTime().getNumericValue();
+        if (clearance.wallSide === MNPIWallValidator.SIDE.PUBLIC) {
+            var crossing = new GlideRecord(MNPIWallValidator.TABLE_CROSSING);
+            crossing.addQuery('user', userId);
+            crossing.addQuery('state', 'active');
+            crossing.addQuery('expires', '>', new GlideDateTime().getValue());
+            crossing.setLimit(MNPIWallValidator.MAX_CROSSINGS);
+            crossing.query();
+            while (crossing.next()) {
+                var deal = crossing.getValue('deal');
+                if (deal && !clearance.crossedDeals[deal]) {
+                    clearance.crossedDeals[deal] = true;
+                    clearance.crossingCount++;
+                }
+            }
         }
         return clearance;
     },
@@ -400,7 +415,7 @@ MNPIWallValidator.prototype = {
         if (clearance.wallSide === SIDE.ABOVE_WALL || clearance.wallSide === SIDE.PRIVATE) {
             return true;
         }
-        return clearance.wallCrossActive && clearance.wallCrossDeal === entity.sysId;
+        return clearance.crossedDeals[entity.sysId] === true;
     },
 
     /** Sort hits into violations / suspected / watch according to the policy matrix. */

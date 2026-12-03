@@ -1,0 +1,6 @@
+external_id,deal_code_name,issuer_name,ticker,aliases,descriptors,list_type,deal_type,effective_from,effective_to
+RL-1001,Project Falcon,Halcyon Robotics Inc,HLCN,"Halcyon Robotics, Osprey Industrial Holdings","the robotics target, warehouse automation takeout",restricted,m_and_a,2026-10-01,
+RL-1002,Project Bluebird,Meridian Therapeutics plc,MRDX,"Meridian Therapeutics, Meridian tender offer","the oncology biotech target, mid-cap oncology name",restricted,m_and_a,2026-10-15,
+RL-1003,Project Granite,Northgate Logistics Group,NGLX,"Northgate Logistics, Northgate IPO","the freight forwarder listing, logistics float",restricted,ipo,2026-09-01,
+RL-1004,Project Heron,Stillwater Grid Services,SWGS,Stillwater Grid,the grid services carve-out,restricted,m_and_a,2026-11-20,
+RL-1005,Project Kestrel,Vantage Payments Ltd,VPAY,Vantage Payments,,watch,debt,2026-08-01,

@@ -12,7 +12,7 @@
  *   replay runs only the first time.
  * - Uses existing active sys_user records for clearances (read-only on sys_user).
  * - The traffic replay intentionally calls the broker once per scenario; each
- *   call is an independent, bounded transaction (16 scenarios).
+ *   call is an independent, bounded transaction (17 scenarios).
  * - Never run on a production instance.
  */
 (function seedSentinelWallDemoData() {
@@ -167,8 +167,7 @@
         { user: MD_MA.sysId, wall_side: 'private', justification: 'Managing Director, M&A Advisory' },
         { user: ASSOCIATE_ECM.sysId, wall_side: 'private', justification: 'Associate, Equity Capital Markets' },
         { user: RESEARCH.sysId, wall_side: 'public', justification: 'Equity Research Analyst - Industrials' },
-        { user: SALES_TRADER.sysId, wall_side: 'public', justification: 'Sales Trader wall-crossed for Project Falcon market sounding',
-          wall_cross_deal: entityIds['Project Falcon'], wall_cross_expires: daysFromNow(14).getValue() },
+        { user: SALES_TRADER.sysId, wall_side: 'public', justification: 'Cash Equities Sales Trader (wall-crossed per deal, see wall-crossings)' },
         { user: CONTROL_ROOM.sysId, wall_side: 'above_wall', justification: 'Control Room Officer' },
         { user: WEALTH_ADVISOR.sysId, wall_side: 'public', justification: 'Private Wealth Advisor' }
     ];
@@ -183,8 +182,58 @@
         }
     }
 
+    /* ---------------------------- 4b. wall-crossings ---------------------------- */
+    // One public-side person, several deals at once. Inserted already approved with
+    // setWorkflow(false), so the request flow and its approvals are not started.
+
+    var T_CROSSING = 'x_2086130_aict_wall_crossing';
+    var crossings = [
+        { user: SALES_TRADER.sysId, deal: 'Project Falcon', state: 'active', days: 14,
+          justification: 'Market sounding with three anchor investors ahead of announcement' },
+        { user: SALES_TRADER.sysId, deal: 'Project Lantern', state: 'active', days: 3,
+          justification: 'Overnight bookbuild: sales coverage of the placement' },
+        { user: SALES_TRADER.sysId, deal: 'Project Granite', state: 'expired', days: -10,
+          justification: 'Pilot-fishing meetings for the IPO (completed)' }
+    ];
+    var existingCrossings = {};
+    var cx = new GlideRecord(T_CROSSING);
+    cx.addQuery('user', SALES_TRADER.sysId);
+    cx.query();
+    while (cx.next()) {
+        existingCrossings[cx.getValue('requested_deal_code')] = true;
+    }
+    created.crossings = 0;
+    for (var x = 0; x < crossings.length; x++) {
+        var spec = crossings[x];
+        if (existingCrossings[spec.deal] || !entityIds[spec.deal]) {
+            continue;
+        }
+        var from = daysFromNow(spec.days < 0 ? spec.days - 14 : 0);
+        var to = daysFromNow(spec.days);
+        var cr = new GlideRecord(T_CROSSING);
+        cr.initialize();
+        cr.setWorkflow(false);
+        cr.setValue('user', spec.user);
+        cr.setValue('requested_deal_code', spec.deal);
+        cr.setValue('deal', entityIds[spec.deal]);
+        cr.setValue('deal_lead', MD_MA.sysId);
+        cr.setValue('justification', spec.justification);
+        cr.setValue('duration_days', Math.abs(spec.days) || 1);
+        cr.setValue('state', spec.state);
+        cr.setValue('deal_lead_approval', 'approved');
+        cr.setValue('compliance_approval', 'approved');
+        cr.setValue('valid_from', from.getValue());
+        cr.setValue('expires', to.getValue());
+        if (spec.state === 'expired') {
+            cr.setValue('closed_reason', 'Expired on schedule');
+        }
+        if (cr.insert()) {
+            created.crossings++;
+        }
+    }
+
     gs.info(LOG + 'Created ' + created.entities + ' restricted entities, ' + created.agents +
-        ' agents, ' + created.clearances + ' wall clearances.');
+        ' agents, ' + created.clearances + ' wall clearances, ' + created.crossings + ' wall-crossings.');
 
     /* ----------------------- 5. replay sample AI traffic ----------------------- */
 
@@ -219,7 +268,10 @@
         { label: 'Wall-crossed sales trader, private agent, crossed deal', expect: 'allowed',
           agentId: 'MA-PITCHBOOK-RAG', userId: SALES_TRADER.sysId, direction: 'prompt', promptTokens: 760,
           text: 'For the Project Falcon market sounding, list the investor feedback themes captured so far.' },
-        { label: 'Wall-crossed sales trader asking about a different deal', expect: 'blocked',
+        { label: 'Same trader, second active crossing (Lantern)', expect: 'allowed',
+          agentId: 'MA-PITCHBOOK-RAG', userId: SALES_TRADER.sysId, direction: 'prompt', promptTokens: 480,
+          text: 'Summarise book demand so far on the Project Lantern placement.' },
+        { label: 'Wall-crossed sales trader, deal whose crossing expired', expect: 'blocked',
           agentId: 'MA-PITCHBOOK-RAG', userId: SALES_TRADER.sysId, direction: 'prompt', promptTokens: 540,
           text: 'While I am over the wall - what is the expected pricing range on Project Granite?' },
         { label: 'Control Room surveillance review', expect: 'allowed',
@@ -239,14 +291,27 @@
           text: 'Rewrite this client email in a friendlier tone.' }
     ];
 
-    // Replay once only: a second run would hit the already-quarantined demo agent.
+    // Replay once per seed version. v2 adds breach cases and multi-deal crossings, so an
+    // instance seeded with v1 replays once more after releasing the v1 demo quarantine.
+    var REPLAY = 'SEED-V2-';
     var replayed = new GlideRecord('x_2086130_aict_audit_log');
-    replayed.addQuery('request_id', 'SEED-1');
+    replayed.addQuery('request_id', REPLAY + '1');
     replayed.setLimit(1);
     replayed.query();
     if (replayed.hasNext()) {
         gs.info(LOG + 'Sample traffic was already replayed - skipping. Master data is up to date.');
         return;
+    }
+
+    var quarantined = new GlideRecord(T_AGENT);
+    quarantined.addQuery('agent_id', 'IN', 'WEALTH-NOTES-SUMMARISER');
+    quarantined.addQuery('status', 'quarantined');
+    quarantined.query();
+    while (quarantined.next()) {
+        quarantined.setValue('status', 'active');
+        quarantined.setValue('quarantine_reason', '');
+        quarantined.update();
+        gs.info(LOG + 'Released demo agent ' + quarantined.getValue('agent_id') + ' before replaying sample traffic.');
     }
 
     var broker = new AIControlTowerBroker();
@@ -259,7 +324,7 @@
             userId: sc.userId,
             direction: sc.direction,
             text: sc.text,
-            requestId: 'SEED-' + (s + 1),
+            requestId: REPLAY + (s + 1),
             promptTokens: sc.promptTokens,
             completionTokens: sc.completionTokens || 0
         });
@@ -271,6 +336,36 @@
             (verdict.violationType !== 'none' ? ' (' + verdict.violationType + ')' : '') +
             (ok ? '' : ' [expected ' + sc.expect + ']'));
     }
+
+    /* --------------------- 6. triage a few of the new cases --------------------- */
+    // Gives the dashboard's triage and tuning tab something to show.
+    var manager = new BreachCaseManager();
+    var triage = [
+        { agentId: 'EQ-RESEARCH-ASSIST', deal: 'Project Bluebird', action: 'confirm',
+          notes: 'Data-room memo reached a public-side research agent through RAG. Retrieval index rebuilt without the Bluebird folder; analyst informed.' },
+        { agentId: 'MA-PITCHBOOK-RAG', deal: 'Project Falcon', action: 'dismiss', reason: 'benign_context',
+          notes: 'Analyst was asking about a published sector report; "robotics target" here referred to the index constituent, not the deal.' },
+        { agentId: 'WEALTH-NOTES-SUMMARISER', deal: 'Project Lantern', action: 'escalate' }
+    ];
+    var triaged = 0;
+    for (var t = 0; t < triage.length; t++) {
+        var tc = new GlideRecord('x_2086130_aict_breach_case');
+        tc.addQuery('agent.agent_id', triage[t].agentId);
+        tc.addQuery('matched_entity', entityIds[triage[t].deal]);
+        tc.addActiveQuery();
+        tc.setLimit(1);
+        tc.query();
+        if (!tc.next()) {
+            continue;
+        }
+        var res = triage[t].action === 'confirm' ? manager.confirm(tc, triage[t].notes) :
+            triage[t].action === 'dismiss' ? manager.dismiss(tc, triage[t].reason, triage[t].notes) :
+            manager.escalate(tc, 'Second violation by the wealth summariser within the hour; review the adviser workflow.');
+        if (res.ok) {
+            triaged++;
+        }
+    }
+    gs.info(LOG + 'Triaged ' + triaged + ' sample breach case(s).');
 
     gs.info(LOG + 'Replayed ' + scenarios.length + ' scenarios, ' + mismatches + ' unexpected outcome(s). ' +
         'Agent WEALTH-NOTES-SUMMARISER should now be quarantined.' +

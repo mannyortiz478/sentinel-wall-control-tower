@@ -204,76 +204,13 @@ Form({
                 },
             ],
         },
-        {
-            caption: 'Wall-crossing',
-            content: [
-                {
-                    layout: 'one-column',
-                    elements: [
-                        {
-                            type: 'annotation',
-                            annotationId: Now.ID['annotation_wall_cross'],
-                            text: 'Brings a public-side user over the wall for one deal. A crossing without an expiry is not honoured.',
-                            isPlainText: true,
-                            annotationType: AnnotationType.Info_Box_Blue,
-                        },
-                        { field: 'wall_cross_deal', type: 'table_field' },
-                        { field: 'wall_cross_expires', type: 'table_field' },
-                    ],
-                },
-            ],
-        },
     ],
 })
 
 List({
     table: 'x_2086130_aict_wall_clearance',
     view: default_view,
-    columns: ['user', 'wall_side', 'active', 'wall_cross_deal', 'wall_cross_expires', 'approved_by'],
-})
-
-// Private-side and above-the-wall users are already cleared: a crossing means nothing for them.
-UiPolicy({
-    $id: Now.ID['uip_clearance_wall_cross_public_only'],
-    table: 'x_2086130_aict_wall_clearance',
-    shortDescription: 'Wall-crossing applies to public-side users only',
-    conditions: 'wall_side=public^EQ',
-    onLoad: true,
-    reverseIfFalse: true,
-    global: true,
-    active: true,
-    order: 100,
-    actions: [
-        { field: 'wall_cross_deal', visible: true },
-        { field: 'wall_cross_expires', visible: true },
-    ],
-})
-
-// The validator ignores a crossing with no expiry, so demand one as soon as a deal is chosen.
-UiPolicy({
-    $id: Now.ID['uip_clearance_wall_cross_expiry'],
-    table: 'x_2086130_aict_wall_clearance',
-    shortDescription: 'A wall-crossing must have an expiry',
-    conditions: 'wall_side=public^wall_cross_dealISNOTEMPTY^EQ',
-    onLoad: true,
-    reverseIfFalse: true,
-    global: true,
-    active: true,
-    order: 200,
-    actions: [{ field: 'wall_cross_expires', visible: true, mandatory: true }],
-})
-
-UiPolicy({
-    $id: Now.ID['uip_clearance_hide_expiry_without_deal'],
-    table: 'x_2086130_aict_wall_clearance',
-    shortDescription: 'Hide the expiry until a deal is selected',
-    conditions: 'wall_cross_dealISEMPTY^EQ',
-    onLoad: true,
-    reverseIfFalse: false,
-    global: true,
-    active: true,
-    order: 300,
-    actions: [{ field: 'wall_cross_expires', visible: false, mandatory: false }],
+    columns: ['user', 'wall_side', 'active', 'approved_by', 'justification'],
 })
 
 /* ========================================================================== */
@@ -385,5 +322,262 @@ UiPolicy({
         { field: 'matched_entity', visible: false },
         { field: 'matched_terms', visible: false },
         { field: 'redacted_excerpt', visible: false },
+    ],
+})
+
+/* ========================================================================== */
+/* Breach Case (extends task)                                                 */
+/* ========================================================================== */
+
+Form({
+    table: 'x_2086130_aict_breach_case',
+    view: default_view,
+    sections: [
+        {
+            caption: 'Case',
+            content: [
+                {
+                    layout: 'two-column',
+                    leftElements: [
+                        { field: 'number', type: 'table_field' },
+                        { field: 'agent', type: 'table_field' },
+                        { field: 'matched_entity', type: 'table_field' },
+                        { field: 'violation_type', type: 'table_field' },
+                        { field: 'breach_count', type: 'table_field' },
+                    ],
+                    rightElements: [
+                        { field: 'state', type: 'table_field' },
+                        { field: 'priority', type: 'table_field' },
+                        { field: 'assignment_group', type: 'table_field' },
+                        { field: 'assigned_to', type: 'table_field' },
+                        { field: 'triage_outcome', type: 'table_field' },
+                    ],
+                },
+                {
+                    layout: 'one-column',
+                    elements: [
+                        { field: 'short_description', type: 'table_field' },
+                        { field: 'description', type: 'table_field' },
+                    ],
+                },
+            ],
+        },
+        {
+            caption: 'Detection',
+            content: [
+                {
+                    layout: 'two-column',
+                    leftElements: [
+                        { field: 'match_method', type: 'table_field' },
+                        { field: 'match_confidence', type: 'table_field' },
+                    ],
+                    rightElements: [
+                        { field: 'first_breach', type: 'table_field' },
+                        { field: 'last_breach', type: 'table_field' },
+                    ],
+                },
+            ],
+        },
+        {
+            caption: 'Triage',
+            content: [
+                {
+                    layout: 'one-column',
+                    elements: [
+                        {
+                            type: 'annotation',
+                            annotationId: Now.ID['annotation_case_triage'],
+                            text: 'Review the audit entries below, then use the buttons: Confirm breach (close notes required), Dismiss as false positive (reason and close notes required) or Escalate. Dismissal reasons feed the tuning tab of the Control Room dashboard.',
+                            isPlainText: true,
+                            annotationType: AnnotationType.Info_Box_Blue,
+                        },
+                    ],
+                },
+                {
+                    layout: 'two-column',
+                    leftElements: [{ field: 'dismissal_reason', type: 'table_field' }],
+                    rightElements: [
+                        { field: 'triaged_by', type: 'table_field' },
+                        { field: 'triaged_at', type: 'table_field' },
+                    ],
+                },
+                {
+                    layout: 'one-column',
+                    elements: [
+                        { field: 'close_notes', type: 'table_field' },
+                        { field: 'work_notes', type: 'table_field' },
+                        { type: 'formatter', formatterRef: 'Activities_Filtered' },
+                    ],
+                },
+            ],
+        },
+        {
+            caption: 'Audit entries',
+            content: [
+                {
+                    layout: 'one-column',
+                    elements: [{ type: 'list', listType: '12M', listRef: 'x_2086130_aict_audit_log.breach_case' }],
+                },
+            ],
+        },
+    ],
+})
+
+List({
+    table: 'x_2086130_aict_breach_case',
+    view: default_view,
+    columns: ['number', 'priority', 'state', 'triage_outcome', 'agent', 'violation_type', 'match_method', 'breach_count', 'last_breach', 'assigned_to'],
+})
+
+// Audit entries shown on the case form
+List({
+    table: 'x_2086130_aict_audit_log',
+    view: default_view,
+    parent: 'x_2086130_aict_breach_case',
+    columns: ['number', 'sys_created_on', 'user', 'direction', 'decision', 'match_method', 'match_confidence', 'matched_terms'],
+})
+
+UiPolicy({
+    $id: Now.ID['uip_case_dismissal_reason'],
+    table: 'x_2086130_aict_breach_case',
+    shortDescription: 'Show the dismissal reason while a case is open or once it was dismissed',
+    conditions: 'stateIN1,2^ORtriage_outcome=false_positive^EQ',
+    onLoad: true,
+    reverseIfFalse: true,
+    global: true,
+    active: true,
+    actions: [{ field: 'dismissal_reason', visible: true }],
+})
+
+UiPolicy({
+    $id: Now.ID['uip_case_closed_read_only'],
+    table: 'x_2086130_aict_breach_case',
+    shortDescription: 'Closed cases are read-only',
+    conditions: 'active=false^EQ',
+    onLoad: true,
+    reverseIfFalse: true,
+    global: true,
+    active: true,
+    actions: [
+        { field: 'dismissal_reason', readOnly: true },
+        { field: 'close_notes', readOnly: true },
+        { field: 'assigned_to', readOnly: true },
+        { field: 'assignment_group', readOnly: true },
+        { field: 'priority', readOnly: true },
+    ],
+})
+
+/* ========================================================================== */
+/* Wall-Crossing                                                              */
+/* ========================================================================== */
+
+Form({
+    table: 'x_2086130_aict_wall_crossing',
+    view: default_view,
+    sections: [
+        {
+            caption: 'Request',
+            content: [
+                {
+                    layout: 'one-column',
+                    elements: [
+                        {
+                            type: 'annotation',
+                            annotationId: Now.ID['annotation_crossing_request'],
+                            text: 'Ask to be brought over the wall for one deal. Enter the code name the deal team gave you; the deal lead and then the Control Room approve. While the crossing is active you are an insider for that deal only.',
+                            isPlainText: true,
+                            annotationType: AnnotationType.Info_Box_Blue,
+                        },
+                    ],
+                },
+                {
+                    layout: 'two-column',
+                    leftElements: [
+                        { field: 'number', type: 'table_field' },
+                        { field: 'user', type: 'table_field' },
+                        { field: 'requested_deal_code', type: 'table_field' },
+                        { field: 'duration_days', type: 'table_field' },
+                    ],
+                    rightElements: [
+                        { field: 'state', type: 'table_field' },
+                        { field: 'valid_from', type: 'table_field' },
+                        { field: 'expires', type: 'table_field' },
+                    ],
+                },
+                {
+                    layout: 'one-column',
+                    elements: [{ field: 'justification', type: 'table_field' }],
+                },
+            ],
+        },
+        {
+            caption: 'Approval',
+            content: [
+                {
+                    layout: 'two-column',
+                    leftElements: [
+                        { field: 'deal', type: 'table_field' },
+                        { field: 'deal_lead', type: 'table_field' },
+                    ],
+                    rightElements: [
+                        { field: 'deal_lead_approval', type: 'table_field' },
+                        { field: 'compliance_approval', type: 'table_field' },
+                    ],
+                },
+                {
+                    layout: 'one-column',
+                    elements: [
+                        { field: 'closed_reason', type: 'table_field' },
+                        { type: 'list', listType: '12M', listRef: 'sysapproval_approver.document_id' },
+                    ],
+                },
+            ],
+        },
+    ],
+})
+
+List({
+    table: 'x_2086130_aict_wall_crossing',
+    view: default_view,
+    columns: ['number', 'user', 'requested_deal_code', 'state', 'valid_from', 'expires', 'sys_created_on'],
+})
+
+// On a new request only the requester's own fields are shown.
+UiPolicy({
+    $id: Now.ID['uip_crossing_new_request'],
+    table: 'x_2086130_aict_wall_crossing',
+    shortDescription: 'Hide workflow fields on a new request',
+    conditions: 'sys_created_onISEMPTY^EQ',
+    onLoad: true,
+    reverseIfFalse: true,
+    global: true,
+    active: true,
+    actions: [
+        { field: 'state', visible: false },
+        { field: 'valid_from', visible: false },
+        { field: 'expires', visible: false },
+        { field: 'deal', visible: false },
+        { field: 'deal_lead', visible: false },
+        { field: 'deal_lead_approval', visible: false },
+        { field: 'compliance_approval', visible: false },
+        { field: 'closed_reason', visible: false },
+    ],
+})
+
+// Once submitted, the request itself is fixed.
+UiPolicy({
+    $id: Now.ID['uip_crossing_submitted_read_only'],
+    table: 'x_2086130_aict_wall_crossing',
+    shortDescription: 'Submitted requests are read-only',
+    conditions: 'sys_created_onISNOTEMPTY^EQ',
+    onLoad: true,
+    reverseIfFalse: true,
+    global: true,
+    active: true,
+    actions: [
+        { field: 'user', readOnly: true },
+        { field: 'requested_deal_code', readOnly: true },
+        { field: 'duration_days', readOnly: true },
+        { field: 'justification', readOnly: true },
     ],
 })

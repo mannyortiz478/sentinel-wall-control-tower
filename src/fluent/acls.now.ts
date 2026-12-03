@@ -10,6 +10,8 @@ import { adminRole, complianceOfficerRole, agentExecutorRole } from './roles.now
  *  Restricted List    | -            | CRUD               | -
  *  Wall Clearance     | R            | CRUD               | -
  *  AI Audit Log       | R (no MNPI)  | R                  | C
+ *  Breach Case        | -            | CRU                | - (broker writes in system context)
+ *  Wall-Crossing      | any signed-in user: C, R own; deal lead: R; compliance: R / W
  *
  *  * admin cannot change Status / Quarantine reason (field ACLs) - only Compliance can.
  *
@@ -210,19 +212,6 @@ export const clearanceDelete = Acl({
     description: 'Compliance revokes wall clearances',
 })
 
-export const clearanceWallCrossDealRead = Acl({
-    $id: Now.ID['acl_clearance_wall_cross_deal_read'],
-    type: 'record',
-    table: 'x_2086130_aict_wall_clearance',
-    field: 'wall_cross_deal',
-    operation: 'read',
-    decisionType: 'allow',
-    roles: [complianceOfficerRole],
-    adminOverrides: false,
-    active: true,
-    description: 'Wall-cross deal reveals a deal code name: Compliance only',
-})
-
 /* --------------------------------- AI audit log ------------------------------- */
 
 export const auditRead = Acl({
@@ -310,4 +299,127 @@ export const auditMatchedEntityRead = Acl({
     adminOverrides: false,
     active: true,
     description: 'Matched entity reveals a deal code name: Compliance only',
+})
+
+/* ------------------------------- Wall-crossings ------------------------------- */
+/* Anyone signed in may ask to be brought over the wall. They see their own        */
+/* requests; the deal lead sees requests for their deal; Compliance sees all.      */
+/* Only Compliance and the deal lead can see which deal a request resolved to.     */
+
+export const crossingCreate = Acl({
+    $id: Now.ID['acl_crossing_create'],
+    type: 'record',
+    table: 'x_2086130_aict_wall_crossing',
+    operation: 'create',
+    decisionType: 'allow',
+    securityAttribute: 'user_is_authenticated',
+    adminOverrides: true,
+    active: true,
+    description: 'Any signed-in user can request a wall-crossing for themselves',
+})
+
+export const crossingRead = Acl({
+    $id: Now.ID['acl_crossing_read'],
+    type: 'record',
+    table: 'x_2086130_aict_wall_crossing',
+    operation: 'read',
+    decisionType: 'allow',
+    securityAttribute: 'user_is_authenticated',
+    script: `answer = gs.hasRole('x_2086130_aict.compliance_officer') ||
+    current.user == gs.getUserID() ||
+    current.sys_created_by == gs.getUserName() ||
+    current.deal_lead == gs.getUserID();`,
+    adminOverrides: false,
+    active: true,
+    description: 'Requester, the person crossed, the deal lead and Compliance can read a crossing',
+})
+
+export const crossingWrite = Acl({
+    $id: Now.ID['acl_crossing_write'],
+    type: 'record',
+    table: 'x_2086130_aict_wall_crossing',
+    operation: 'write',
+    decisionType: 'allow',
+    roles: [complianceOfficerRole],
+    adminOverrides: false,
+    active: true,
+    description: 'After submission only Compliance edits a crossing (state is driven by the approval flow)',
+})
+
+export const crossingDealRead = Acl({
+    $id: Now.ID['acl_crossing_deal_read'],
+    type: 'record',
+    table: 'x_2086130_aict_wall_crossing',
+    field: 'deal',
+    operation: 'read',
+    decisionType: 'allow',
+    securityAttribute: 'user_is_authenticated',
+    script: `answer = gs.hasRole('x_2086130_aict.compliance_officer') || current.deal_lead == gs.getUserID();`,
+    adminOverrides: false,
+    active: true,
+    description: 'Which deal a code name resolved to is MNPI: Compliance and the deal lead only',
+})
+
+export const crossingDealLeadRead = Acl({
+    $id: Now.ID['acl_crossing_deal_lead_read'],
+    type: 'record',
+    table: 'x_2086130_aict_wall_crossing',
+    field: 'deal_lead',
+    operation: 'read',
+    decisionType: 'allow',
+    securityAttribute: 'user_is_authenticated',
+    script: `answer = gs.hasRole('x_2086130_aict.compliance_officer') || current.deal_lead == gs.getUserID();`,
+    adminOverrides: false,
+    active: true,
+    description: 'Showing the deal lead would confirm the code name exists: Compliance and the lead only',
+})
+
+/* -------------------------------- Breach cases -------------------------------- */
+
+export const caseRead = Acl({
+    $id: Now.ID['acl_case_read'],
+    type: 'record',
+    table: 'x_2086130_aict_breach_case',
+    operation: 'read',
+    decisionType: 'allow',
+    roles: [complianceOfficerRole],
+    adminOverrides: false,
+    active: true,
+    description: 'Breach cases are Control Room work: Compliance only',
+})
+
+export const caseWrite = Acl({
+    $id: Now.ID['acl_case_write'],
+    type: 'record',
+    table: 'x_2086130_aict_breach_case',
+    operation: 'write',
+    decisionType: 'allow',
+    roles: [complianceOfficerRole],
+    adminOverrides: false,
+    active: true,
+    description: 'Compliance triages cases',
+})
+
+export const caseCreate = Acl({
+    $id: Now.ID['acl_case_create'],
+    type: 'record',
+    table: 'x_2086130_aict_breach_case',
+    operation: 'create',
+    decisionType: 'allow',
+    roles: [complianceOfficerRole],
+    adminOverrides: false,
+    active: true,
+    description: 'Cases are opened by the broker in system context; Compliance may also open one by hand',
+})
+
+export const caseDelete = Acl({
+    $id: Now.ID['acl_case_delete'],
+    type: 'record',
+    table: 'x_2086130_aict_breach_case',
+    operation: 'delete',
+    decisionType: 'allow',
+    script: `answer = false;`,
+    adminOverrides: false,
+    active: true,
+    description: 'Breach cases are records of supervision: nobody deletes them',
 })

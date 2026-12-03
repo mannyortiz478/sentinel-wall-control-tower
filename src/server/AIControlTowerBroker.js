@@ -21,11 +21,15 @@
  *   - Fail closed: any engine error returns allowed = false.
  *   - Raw prompts/responses are never persisted - only a SHA-256 and, for
  *     violations, a redacted excerpt.
+ *   - Every barrier violation lands on a Control Room breach case (BreachCaseManager);
+ *     repeat breaches by one agent on one deal share the open case.
  *   - Matching is layered (literal, obfuscation, typo, curated paraphrase and an
  *     optional LLM semantic classifier) - see MNPIWallValidator. Low-confidence hits are allowed but flagged
  *     'possible_mnpi' for Control Room review; they do not count towards the breaker.
  *   - Constant query count per evaluate(): agent (1) + budget SUM (1) +
- *     clearance (1) + restricted list (1) + audit insert (1). No query in a loop.
+ *     clearance (1) + wall-crossings (0-1) + restricted list (1) + audit insert (1).
+ *     Barrier violations add the breach case lookup and write (2, +1 when a case
+ *     opens). No query in a loop.
  *     Plus at most one outbound model call when the semantic layer is enabled.
  *
  * Circuit breakers
@@ -334,6 +338,7 @@ AIControlTowerBroker.prototype = {
         }
         return {
             sysId: gr.getUniqueValue(),
+            name: gr.getValue('name') || '',
             status: gr.getValue('status'),
             wallSide: gr.getValue('wall_side'),
             model: gr.getValue('llm_model') || '',
@@ -391,6 +396,14 @@ AIControlTowerBroker.prototype = {
             gr.setValue('matched_entity', outcome.matchedEntityId);
         }
         gr.setValue('matched_terms', outcome.matchedTerms.join(', ').substring(0, 1000));
+        if (ctx.agent && AIControlTowerBroker.BARRIER_VIOLATIONS.indexOf(outcome.violationType) > -1 &&
+                (outcome.decision === AIControlTowerBroker.DECISION.BLOCKED ||
+                 outcome.decision === AIControlTowerBroker.DECISION.REDACTED)) {
+            var caseId = this._recordBreachCase(ctx, outcome);
+            if (caseId) {
+                gr.setValue('breach_case', caseId);
+            }
+        }
         gr.setValue('match_method', outcome.matchMethod);
         gr.setValue('match_confidence', outcome.matchConfidence);
         gr.setValue('semantic_checked', outcome.semanticChecked);
@@ -421,7 +434,28 @@ AIControlTowerBroker.prototype = {
         return { sysId: sysId, number: gr.getValue('number') || '' };
     },
 
-    _toInt: function (value) {
+    /**
+     * Open or update the Control Room case for a barrier violation. Never throws:
+     * a case-management failure must not cost the audit row or change the decision.
+     */
+    _recordBreachCase: function (ctx, outcome) {
+        try {
+            return new BreachCaseManager().recordBreach({
+                agentSysId: ctx.agent.sysId,
+                agentName: ctx.agent.name,
+                entityId: outcome.matchedEntityId,
+                violationType: outcome.violationType,
+                matchMethod: outcome.matchMethod,
+                matchConfidence: outcome.matchConfidence,
+                direction: ctx.direction
+            });
+        } catch (e) {
+            gs.error('[Sentinel-Wall] Breach case could not be recorded for request ' + ctx.requestId + ': ' + e);
+            return '';
+        }
+    },
+
+        _toInt: function (value) {
         var n = parseInt(value, 10);
         return (isNaN(n) || n < 0) ? 0 : n;
     },

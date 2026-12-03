@@ -44,6 +44,42 @@ export const mnpiSemanticClassifier = ScriptInclude({
     script: Now.include('../server/MNPISemanticClassifier.js'),
 })
 
+export const breachCaseManager = ScriptInclude({
+    $id: Now.ID['si_breach_case_manager'],
+    name: 'BreachCaseManager',
+    apiName: 'x_2086130_aict.BreachCaseManager',
+    description:
+        'Opens and groups Control Room breach cases for barrier violations, and implements case triage (review, confirm, dismiss as false positive, escalate).',
+    active: true,
+    accessibleFrom: 'package_private',
+    clientCallable: false,
+    script: Now.include('../server/BreachCaseManager.js'),
+})
+
+export const wallCrossingService = ScriptInclude({
+    $id: Now.ID['si_wall_crossing_service'],
+    name: 'WallCrossingService',
+    apiName: 'x_2086130_aict.WallCrossingService',
+    description:
+        'Wall-crossing lifecycle: resolves requested code names without revealing the restricted list, activates approved crossings with an expiry, expires, revokes and cancels them.',
+    active: true,
+    accessibleFrom: 'package_private',
+    clientCallable: false,
+    script: Now.include('../server/WallCrossingService.js'),
+})
+
+export const restrictedListSync = ScriptInclude({
+    $id: Now.ID['si_restricted_list_sync'],
+    name: 'RestrictedListSync',
+    apiName: 'x_2086130_aict.RestrictedListSync',
+    description:
+        'Validates restricted-list feed rows and reconciles feed-owned entries after each import, with a removal limit so a truncated feed cannot empty the list.',
+    active: true,
+    accessibleFrom: 'package_private',
+    clientCallable: false,
+    script: Now.include('../server/RestrictedListSync.js'),
+})
+
 /* -------------------------------------------------------------------------- */
 /* System properties read by the server scripts                                */
 /* -------------------------------------------------------------------------- */
@@ -198,6 +234,63 @@ CrossScopePrivilege({
     operation: 'read',
     status: 'allowed',
     targetName: 'sys_user',
+    targetScope: 'global',
+    targetType: 'sys_db_object',
+})
+
+Property({
+    $id: Now.ID['prop_crossing_max_days'],
+    name: 'x_2086130_aict.crossing.max_days',
+    type: 'integer',
+    value: 30,
+    description: 'Longest wall-crossing (days) that can be requested; longer requests are capped.',
+    roles: { read: [adminRole, complianceOfficerRole], write: [complianceOfficerRole] },
+})
+
+Property({
+    $id: Now.ID['prop_case_assignment_group'],
+    name: 'x_2086130_aict.case.assignment_group',
+    type: 'string',
+    value: 'Sentinel-Wall Control Room',
+    description: 'Name of the group new breach cases are assigned to.',
+    roles: { read: [adminRole, complianceOfficerRole], write: [complianceOfficerRole] },
+})
+
+Property({
+    $id: Now.ID['prop_case_escalation_group'],
+    name: 'x_2086130_aict.case.escalation_group',
+    type: 'string',
+    value: 'Sentinel-Wall Compliance Escalations',
+    description: 'Name of the group escalated breach cases are reassigned to.',
+    roles: { read: [adminRole, complianceOfficerRole], write: [complianceOfficerRole] },
+})
+
+Property({
+    $id: Now.ID['prop_import_max_removal_pct'],
+    name: 'x_2086130_aict.import.max_removal_pct',
+    type: 'integer',
+    value: 20,
+    description:
+        'Largest share (%) of active feed entries one import may deactivate. Above it nothing is removed and the Control Room is alerted, so a truncated feed cannot empty the restricted list.',
+    roles: { read: [adminRole, complianceOfficerRole], write: [complianceOfficerRole] },
+})
+
+// BreachCaseManager resolves the Control Room / escalation groups by name.
+CrossScopePrivilege({
+    $id: Now.ID['csp_read_sys_user_group'],
+    operation: 'read',
+    status: 'allowed',
+    targetName: 'sys_user_group',
+    targetScope: 'global',
+    targetType: 'sys_db_object',
+})
+
+// RestrictedListSync raises its anomaly event against the import run.
+CrossScopePrivilege({
+    $id: Now.ID['csp_read_sys_import_set'],
+    operation: 'read',
+    status: 'allowed',
+    targetName: 'sys_import_set',
     targetScope: 'global',
     targetType: 'sys_db_object',
 })

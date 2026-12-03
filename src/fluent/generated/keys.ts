@@ -61,6 +61,22 @@ declare global {
                         table: 'sys_security_acl'
                         id: '0ed01511ba7a4a0b8d8b06734a8dbab8'
                     }
+                    acl_case_create: {
+                        table: 'sys_security_acl'
+                        id: '430f71f7e2be484aa7d0c1d6c1b9ad65'
+                    }
+                    acl_case_delete: {
+                        table: 'sys_security_acl'
+                        id: 'd74aca0092114512a8fd0e8ac9c9b3a4'
+                    }
+                    acl_case_read: {
+                        table: 'sys_security_acl'
+                        id: '904979762b6d4a208b42f1d39162f94e'
+                    }
+                    acl_case_write: {
+                        table: 'sys_security_acl'
+                        id: '00c3d7f942614caf9e26a5f73db19fad'
+                    }
                     acl_clearance_create: {
                         table: 'sys_security_acl'
                         id: 'b4acb45c681542dab5786b33af00d739'
@@ -76,10 +92,31 @@ declare global {
                     acl_clearance_wall_cross_deal_read: {
                         table: 'sys_security_acl'
                         id: 'f7bac5b2992c4fc8ae1c6d09fa18a3cd'
+                        deleted: true
                     }
                     acl_clearance_write: {
                         table: 'sys_security_acl'
                         id: '1ec34917c6ff474f9903dc10c49f68ed'
+                    }
+                    acl_crossing_create: {
+                        table: 'sys_security_acl'
+                        id: '4996b9df171849798087e93dd30e4869'
+                    }
+                    acl_crossing_deal_lead_read: {
+                        table: 'sys_security_acl'
+                        id: 'db7e2d74280f4d29a555cc914bb13145'
+                    }
+                    acl_crossing_deal_read: {
+                        table: 'sys_security_acl'
+                        id: '1d11b8587cde454d982f869e53df77c0'
+                    }
+                    acl_crossing_read: {
+                        table: 'sys_security_acl'
+                        id: '6c2ec8ce25554c9fbb7d988e5801016a'
+                    }
+                    acl_crossing_write: {
+                        table: 'sys_security_acl'
+                        id: 'ce0c1f3b355e44c5a191382d7cf28809'
                     }
                     acl_restricted_create: {
                         table: 'sys_security_acl'
@@ -101,6 +138,14 @@ declare global {
                         table: 'sys_ui_annotation'
                         id: '6cb4a09f4f544cf88e7e547bfb383178'
                     }
+                    annotation_case_triage: {
+                        table: 'sys_ui_annotation'
+                        id: '819b71c634674a20a1b526292f5962a7'
+                    }
+                    annotation_crossing_request: {
+                        table: 'sys_ui_annotation'
+                        id: '89ee19f7550240dfb77e219fb6200e37'
+                    }
                     annotation_entity_terms: {
                         table: 'sys_ui_annotation'
                         id: 'a9d1b787f7364176ab933d4e88c8a275'
@@ -108,6 +153,7 @@ declare global {
                     annotation_wall_cross: {
                         table: 'sys_ui_annotation'
                         id: 'b3d2420859f34a51b353133e76a6c820'
+                        deleted: true
                     }
                     atf_audit_integrity: {
                         table: 'sys_atf_test'
@@ -133,6 +179,38 @@ declare global {
                         table: 'sys_atf_step'
                         id: '1ddf5e46e2e640a399fcca8d25bbcb9d'
                     }
+                    atf_breach_cases: {
+                        table: 'sys_atf_test'
+                        id: '3cf8986efe124379a68b35faf8a13554'
+                    }
+                    atf_breach_cases_script: {
+                        table: 'sys_atf_step'
+                        id: 'a11ca34cc5894f25895627ef2cda78c0'
+                    }
+                    atf_breach_cases_user: {
+                        table: 'sys_atf_step'
+                        id: 'ccbc605cd4c944a4b63535cae4de23ae'
+                    }
+                    atf_case_triage: {
+                        table: 'sys_atf_test'
+                        id: 'f9d2f07b668743d688cc671850c64579'
+                    }
+                    atf_case_triage_admin_script: {
+                        table: 'sys_atf_step'
+                        id: 'f0ffcba29ecf4f4b9a88b5d42723072a'
+                    }
+                    atf_case_triage_admin_user: {
+                        table: 'sys_atf_step'
+                        id: '1d5cf83ecee14096a0055dad3b26d4c9'
+                    }
+                    atf_case_triage_compliance_script: {
+                        table: 'sys_atf_step'
+                        id: '895233326c274abcbc6ea424fad98f75'
+                    }
+                    atf_case_triage_compliance_user: {
+                        table: 'sys_atf_step'
+                        id: 'a43ecb423cca40eda9f9c6c685aba28e'
+                    }
                     atf_circuit_breakers: {
                         table: 'sys_atf_test'
                         id: '2e73afdce6e5431aa8b451d7f81efd79'
@@ -156,6 +234,18 @@ declare global {
                     atf_detection_layers_user: {
                         table: 'sys_atf_step'
                         id: '8b65c12e31054a4fb6b6d7ec25f494f2'
+                    }
+                    atf_list_sync: {
+                        table: 'sys_atf_test'
+                        id: 'ec9bb18fd99e46e6beb0d4ad5cc05766'
+                    }
+                    atf_list_sync_script: {
+                        table: 'sys_atf_step'
+                        id: 'a344b3e8eaa44f6eb1b39c76fe4f7099'
+                    }
+                    atf_list_sync_user: {
+                        table: 'sys_atf_step'
+                        id: '5436490501ea4c3885a00deaa8e3fae0'
                     }
                     atf_release_admin_script: {
                         table: 'sys_atf_step'
@@ -181,6 +271,18 @@ declare global {
                         table: 'sys_atf_test_suite'
                         id: 'e074f8d25f944972b1a1331ce32b9ce1'
                     }
+                    atf_wall_crossings: {
+                        table: 'sys_atf_test'
+                        id: '224f32eafe87484fa2a40881d87e97e3'
+                    }
+                    atf_wall_crossings_script: {
+                        table: 'sys_atf_step'
+                        id: 'e22a6da0a2bc48aa91cbdeb2b06e41b5'
+                    }
+                    atf_wall_crossings_user: {
+                        table: 'sys_atf_step'
+                        id: '3662c3fac446489fbd04f7c4d884182e'
+                    }
                     bom_json: {
                         table: 'sys_module'
                         id: '263cc31fb019488790b10892b520dc8f'
@@ -201,6 +303,18 @@ declare global {
                         table: 'sys_script'
                         id: 'd3f2048ec29c4bf2ae921ba099db8ca9'
                     }
+                    br_crossing_activate: {
+                        table: 'sys_script'
+                        id: 'c681c66cb08448b082d16a6a0b797a36'
+                    }
+                    br_crossing_prepare: {
+                        table: 'sys_script'
+                        id: '41ddbf23725d489da12aa02c7a551123'
+                    }
+                    br_crossing_state_guard: {
+                        table: 'sys_script'
+                        id: 'b8ce685c933d462094269ba64c1bf840'
+                    }
                     br_restricted_entity_normalise: {
                         table: 'sys_script'
                         id: '56ca34b2375545c79c4894e5a6613fba'
@@ -209,9 +323,97 @@ declare global {
                         table: 'sys_script'
                         id: 'e40edbdb24df4b37923dac63a4d8f129'
                     }
+                    csp_read_sys_import_set: {
+                        table: 'sys_scope_privilege'
+                        id: '02bf487662c343aab71a4f9b2c6308cc'
+                    }
                     csp_read_sys_user: {
                         table: 'sys_scope_privilege'
                         id: '133a262d578e498a9a549d616a42bf75'
+                    }
+                    csp_read_sys_user_group: {
+                        table: 'sys_scope_privilege'
+                        id: '88dfb35828384f40b3b69ea276a833f2'
+                    }
+                    dashboard_control_room: {
+                        table: 'par_dashboard'
+                        id: '656b4fce8d9945f19187a4fbc5fa55af'
+                    }
+                    dashboard_tab_overview: {
+                        table: 'par_dashboard_tab'
+                        id: 'dd5f1a04978e4be4a8b6c107db8ffbcd'
+                    }
+                    dashboard_tab_tuning: {
+                        table: 'par_dashboard_tab'
+                        id: 'a0592135e82a4fe0aa61cd1207193081'
+                    }
+                    ds_restricted_list_feed: {
+                        table: 'sys_data_source'
+                        id: 'e8b9459890e7454c97dc4ed3a25e01e5'
+                    }
+                    ds_restricted_list_upload: {
+                        table: 'sys_data_source'
+                        id: '5eb610011d734a36a4b7847e899f8c88'
+                    }
+                    dw_breaches_7d: {
+                        table: 'par_dashboard_widget'
+                        id: '0b85a30cb67243a4b137157370865535'
+                    }
+                    dw_breaches_over_time: {
+                        table: 'par_dashboard_widget'
+                        id: 'dec805e697c9418aa6492a4d099a12e1'
+                    }
+                    dw_confirmed_30d: {
+                        table: 'par_dashboard_widget'
+                        id: '714337d5cf444819bc6bd045175b51e5'
+                    }
+                    dw_crossings_by_state: {
+                        table: 'par_dashboard_widget'
+                        id: '1495889e599f44579f696b01a4dc1ace'
+                    }
+                    dw_detection_methods: {
+                        table: 'par_dashboard_widget'
+                        id: 'ed29391b3eb94b9da86160bbfbd13c9e'
+                    }
+                    dw_dismissal_reasons: {
+                        table: 'par_dashboard_widget'
+                        id: '51c2a4046c264648b2d5ae0251e4cfff'
+                    }
+                    dw_escalated: {
+                        table: 'par_dashboard_widget'
+                        id: 'd1a41f1553a54973b2b670e3c741b910'
+                    }
+                    dw_false_positives_30d: {
+                        table: 'par_dashboard_widget'
+                        id: '08bd930e8fce4d56973279993c73b150'
+                    }
+                    dw_open_cases: {
+                        table: 'par_dashboard_widget'
+                        id: '591a3dc7e6024418847463f7b832ec7c'
+                    }
+                    dw_outcome_by_method: {
+                        table: 'par_dashboard_widget'
+                        id: 'af353209dcaf440faa3f6d805802fe95'
+                    }
+                    dw_pending_triage: {
+                        table: 'par_dashboard_widget'
+                        id: 'dad4fb2c793541dab6a7d4cb6c9325fe'
+                    }
+                    dw_quarantined_agents: {
+                        table: 'par_dashboard_widget'
+                        id: '04079f25063b4133ad8f448c07715790'
+                    }
+                    dw_token_spend: {
+                        table: 'par_dashboard_widget'
+                        id: '18fc75278c954dadaeb4a256c21bd716'
+                    }
+                    dw_tokens_today: {
+                        table: 'par_dashboard_widget'
+                        id: '5791ccc0814f4c00a36d1ed514e9a9fa'
+                    }
+                    dw_top_offenders: {
+                        table: 'par_dashboard_widget'
+                        id: '84a5e1e6b6b54d9c9ebfcfcfab22efaa'
                     }
                     event_agent_quarantined: {
                         table: 'sysevent_register'
@@ -225,6 +427,14 @@ declare global {
                         table: 'sysevent_register'
                         id: '8fe30436df014d3fac83c646e09ab654'
                     }
+                    event_case_escalated: {
+                        table: 'sysevent_register'
+                        id: 'ea83101170cc4650a7b02e747d66b7db'
+                    }
+                    event_list_sync_anomaly: {
+                        table: 'sysevent_register'
+                        id: 'c85d7a171551437c9e927d727d3dd219'
+                    }
                     event_mnpi_breach: {
                         table: 'sysevent_register'
                         id: 'd220cd63c6a74a24a19f04107dfa2b39'
@@ -233,13 +443,77 @@ declare global {
                         table: 'sys_script_fix'
                         id: 'df7282b8242042779b70a81d3b92df80'
                     }
+                    flow_wall_crossing: {
+                        table: 'sys_hub_flow'
+                        id: '5b45113ba709437d832dac73ae289170'
+                    }
+                    flow_wall_crossing_trigger: {
+                        table: 'sys_hub_trigger_instance_v2'
+                        id: 'eaaa08c8c8a64da99c3b367db408f61a'
+                    }
+                    flow_wx_activate: {
+                        table: 'sys_hub_action_instance_v2'
+                        id: 'f4fb94d700834e41a2ae19ea4b5cf470'
+                    }
+                    flow_wx_compliance_approval: {
+                        table: 'sys_hub_action_instance_v2'
+                        id: '00538265136a4fbdb0b450a8eb16ea6b'
+                    }
+                    flow_wx_deal_lead_approval: {
+                        table: 'sys_hub_action_instance_v2'
+                        id: '09ede39aee5444adbf2955414856e06e'
+                    }
+                    flow_wx_else_compliance_rejected: {
+                        table: 'sys_hub_flow_logic_instance_v2'
+                        id: '76beac114e2c407e8447183f4a41758c'
+                    }
+                    flow_wx_end_after_lead: {
+                        table: 'sys_hub_flow_logic_instance_v2'
+                        id: '876a3977fe2046b2b078e19416128e07'
+                    }
+                    flow_wx_if_compliance_approved: {
+                        table: 'sys_hub_flow_logic_instance_v2'
+                        id: '21da5cd939aa4fad8624a219ed796aa2'
+                    }
+                    flow_wx_if_deal_lead: {
+                        table: 'sys_hub_flow_logic_instance_v2'
+                        id: 'c9a7c204ba444158857542d82899f829'
+                    }
+                    flow_wx_if_lead_not_approved: {
+                        table: 'sys_hub_flow_logic_instance_v2'
+                        id: '75adc513dd99437784af202826c52a35'
+                    }
+                    flow_wx_reject_by_compliance: {
+                        table: 'sys_hub_action_instance_v2'
+                        id: '65f5a58b08d84a8787391df4ded53dd8'
+                    }
+                    flow_wx_reject_by_lead: {
+                        table: 'sys_hub_action_instance_v2'
+                        id: 'afa67ccd74d6485d9e97f13688242cf4'
+                    }
+                    flow_wx_set_pending_compliance: {
+                        table: 'sys_hub_action_instance_v2'
+                        id: 'dba59b2ec1b34456a1d5c0680fa06fc6'
+                    }
+                    flow_wx_set_pending_lead: {
+                        table: 'sys_hub_action_instance_v2'
+                        id: '9e52bd74f1414becb66b7d10aed17aaa'
+                    }
                     group_ai_operations: {
                         table: 'sys_user_group'
                         id: '7c7035aa05fb4065b2b2c9192ad45aff'
                     }
+                    group_compliance_escalations: {
+                        table: 'sys_user_group'
+                        id: 'd3c2a91ab0d346f1ba0e514080579261'
+                    }
                     group_control_room: {
                         table: 'sys_user_group'
                         id: '85c3ee505b4e42098788d48f9fdcbc51'
+                    }
+                    job_expire_wall_crossings: {
+                        table: 'sysauto_script'
+                        id: '114ff30ff2a84a4588087751bbd993c0'
                     }
                     menu_sentinel_wall: {
                         table: 'sys_app_application'
@@ -265,6 +539,42 @@ declare global {
                         table: 'sys_app_module'
                         id: '5b61dc50fcbb4f438cac408c07276439'
                     }
+                    module_cases_all: {
+                        table: 'sys_app_module'
+                        id: 'd07e4838dbf54614a9f290c5205b87c9'
+                    }
+                    module_cases_false_positives: {
+                        table: 'sys_app_module'
+                        id: '75c14e9362674b809d9d6de20ee73699'
+                    }
+                    module_cases_mine: {
+                        table: 'sys_app_module'
+                        id: '023f05ac11e74a4488e5bea0e433012e'
+                    }
+                    module_cases_open: {
+                        table: 'sys_app_module'
+                        id: 'a6fa2a23aef44e6c9009a08b9f3b7a84'
+                    }
+                    module_crossing_active: {
+                        table: 'sys_app_module'
+                        id: '6be2acb31b4044e88135ddf19d3cd272'
+                    }
+                    module_crossing_all: {
+                        table: 'sys_app_module'
+                        id: 'a4c9457c3f304ef6842ce9485ec7e6e7'
+                    }
+                    module_crossing_mine: {
+                        table: 'sys_app_module'
+                        id: '45ad2794c5e44e4ba45c305a46029719'
+                    }
+                    module_crossing_request: {
+                        table: 'sys_app_module'
+                        id: 'd0e1eb8a90394a96b505617f4c4be232'
+                    }
+                    module_import_sources: {
+                        table: 'sys_app_module'
+                        id: '0eb3612271f94b31820a1006f6ead0dd'
+                    }
                     module_restricted_list: {
                         table: 'sys_app_module'
                         id: 'fbc723da7010409ca3011fa7640d3732'
@@ -276,6 +586,14 @@ declare global {
                     module_sep_barrier: {
                         table: 'sys_app_module'
                         id: '38754e5e4c7f4b0cb9a8c9d358a38452'
+                    }
+                    module_sep_cases: {
+                        table: 'sys_app_module'
+                        id: 'f7b4d0078c9441d892cc488005016469'
+                    }
+                    module_sep_crossings: {
+                        table: 'sys_app_module'
+                        id: '29b55b475cd84456809d90f0f0bd601d'
                     }
                     module_sep_monitoring: {
                         table: 'sys_app_module'
@@ -297,6 +615,18 @@ declare global {
                         table: 'sysevent_email_action'
                         id: '720933f92e2b4aaba16d62317fea1e29'
                     }
+                    notif_case_escalated: {
+                        table: 'sysevent_email_action'
+                        id: '0fbe03a5e1fd4560b87793b7233ecba5'
+                    }
+                    notif_crossing_decided: {
+                        table: 'sysevent_email_action'
+                        id: '14557b33607649dfa6ca6d54069a09ab'
+                    }
+                    notif_list_sync_anomaly: {
+                        table: 'sysevent_email_action'
+                        id: '7997d2c57fe9455db6ebdb3412c9a573'
+                    }
                     notif_mnpi_breach: {
                         table: 'sysevent_email_action'
                         id: 'fa906617ec4a4edda6410c47255626c4'
@@ -309,9 +639,25 @@ declare global {
                         table: 'sys_properties'
                         id: 'f10ee37705a44f7fb51a89ec717b7afa'
                     }
+                    prop_case_assignment_group: {
+                        table: 'sys_properties'
+                        id: 'd7248744ebd246ed96b509af16d5b049'
+                    }
+                    prop_case_escalation_group: {
+                        table: 'sys_properties'
+                        id: '27be3a0e8aef4c5ba18044b3c0348c38'
+                    }
                     prop_cost_per_1k_tokens: {
                         table: 'sys_properties'
                         id: 'bca92eff9f5e4adc9dfdfed983a1e211'
+                    }
+                    prop_crossing_max_days: {
+                        table: 'sys_properties'
+                        id: 'dc88d5f851014437b3715f2968ac89b7'
+                    }
+                    prop_import_max_removal_pct: {
+                        table: 'sys_properties'
+                        id: 'ba84332634484d968eae1a259a11941c'
                     }
                     prop_match_block_threshold: {
                         table: 'sys_properties'
@@ -373,9 +719,17 @@ declare global {
                         table: 'sys_rest_message_headers'
                         id: '2ab2a18837604ce5b67207c611e37d56'
                     }
+                    sched_restricted_list_import: {
+                        table: 'scheduled_import_set'
+                        id: '149da1d9c2324e6489172216bb236f85'
+                    }
                     si_ai_control_tower_broker: {
                         table: 'sys_script_include'
                         id: 'fe08ed6c33ab4e7abf4ccbe48d0769df'
+                    }
+                    si_breach_case_manager: {
+                        table: 'sys_script_include'
+                        id: 'ab1372eef05544e8aa78c3e64ffb92e8'
                     }
                     si_mnpi_semantic_classifier: {
                         table: 'sys_script_include'
@@ -385,8 +739,61 @@ declare global {
                         table: 'sys_script_include'
                         id: 'd7c0708a5203407c89225947d7801cb7'
                     }
+                    si_restricted_list_sync: {
+                        table: 'sys_script_include'
+                        id: 'cb8819b27b89445ca1a3ed720b95f106'
+                    }
+                    si_wall_crossing_service: {
+                        table: 'sys_script_include'
+                        id: '48fe3f0e0484440aab8ca0d854a4addc'
+                    }
+                    transform_restricted_list: {
+                        table: 'sys_transform_map'
+                        id: '30e508b5e5264f86b6c9f6e671dbe6bd'
+                    }
+                    transform_restricted_list_before: {
+                        table: 'sys_transform_script'
+                        id: 'a81c5c06905f47dc9c0d4bf727dc49a4'
+                    }
+                    transform_restricted_list_complete: {
+                        table: 'sys_transform_script'
+                        id: '5c1687d1c2d041c795daa21ffd06d4e3'
+                    }
+                    ua_case_confirm: {
+                        table: 'sys_ui_action'
+                        id: '123ba8ec9e7b4e6d9388a205a6087e25'
+                    }
+                    ua_case_dismiss: {
+                        table: 'sys_ui_action'
+                        id: 'd3a262fef5be4d888e2483d35a594c6d'
+                    }
+                    ua_case_escalate: {
+                        table: 'sys_ui_action'
+                        id: '4d69f6a4de094246830c3bfdfa82fbfb'
+                    }
+                    ua_case_start_review: {
+                        table: 'sys_ui_action'
+                        id: 'dfa6c3fea73a4258b03e2250631bceaa'
+                    }
+                    ua_crossing_cancel: {
+                        table: 'sys_ui_action'
+                        id: 'a8629a525a444794940da8bd356a0755'
+                    }
+                    ua_crossing_revoke: {
+                        table: 'sys_ui_action'
+                        id: '34f0412feb764eca9930f2b1f0965fed'
+                    }
                 }
                 composite: [
+                    {
+                        table: 'sys_documentation'
+                        id: '0021450c9a9c4f2bb307bc0669cb98d1'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'triage_outcome'
+                            language: 'en'
+                        }
+                    },
                     {
                         table: 'sys_ui_section'
                         id: '0095eda7531348018fe02e21600e148e'
@@ -425,6 +832,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_transform_entry'
+                        id: '01539529d14c45e78a1b55fff298f3b0'
+                        key: {
+                            map: '30e508b5e5264f86b6c9f6e671dbe6bd'
+                            target_field: 'external_id'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '027f0cc502cf42fc843c7c9d1f282da5'
                         key: {
@@ -442,11 +857,39 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: '030f0b0c7d0c4125beaacbc2425168db'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'state'
+                            value: 'cancelled'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '03d9687efde046d2849748e26d56231e'
                         key: {
                             name: 'x_2086130_aict_audit_log'
                             element: 'estimated_cost'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '044ce7dc061b495d80fde04b3864a5e1'
+                        key: {
+                            document_key: 'f0ffcba29ecf4f4b9a88b5d42723072a'
+                            variable: '42f2564b73031300440211d8faf6a777'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '045b31e99df0427fb4334867b59769fa'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'NULL'
                             language: 'en'
                         }
                     },
@@ -459,11 +902,40 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_atf_test_suite_test'
+                        id: '04d94b7c52964f3184f69884f484d788'
+                        key: {
+                            test_suite: 'e074f8d25f944972b1a1331ce32b9ce1'
+                            test: '224f32eafe87484fa2a40881d87e97e3'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '04f0c0ad153340678b90054032ebed06'
                         key: {
                             document_key: '40e63a8f63634954b373ff198dbc00ef'
                             variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: '05ce64337e6b4b6d8b4fecef7b9cd4f3'
+                        key: {
+                            ui_policy: {
+                                id: '1bdd5c2d6ae248ebb05c64804c8c1bee'
+                                key: {
+                                    table: 'x_2086130_aict_wall_crossing'
+                                    short_description: 'Hide workflow fields on a new request'
+                                }
+                            }
+                            field: 'deal_lead_approval'
+                        }
+                    },
+                    {
+                        table: 'sys_db_object'
+                        id: '05e630603543470193f57a4b2b5aede6'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
                         }
                     },
                     {
@@ -486,6 +958,14 @@ declare global {
                                     name: 'x_2086130_aict.compliance_officer'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '06e017d6e4814c818d6c89150602f1cc'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'justification'
                         }
                     },
                     {
@@ -512,12 +992,59 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_transform_entry'
+                        id: '07ee276636104208b32a933b48d1dc77'
+                        key: {
+                            map: '30e508b5e5264f86b6c9f6e671dbe6bd'
+                            target_field: 'descriptors'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '08d58cf40b8f40c6a79957e3eb8fb89a'
                         key: {
                             name: 'x_2086130_aict_restricted_entity'
                             element: 'semantic_profile'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '08dff48983f745a5a9b4e80599e6283f'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c1418c6e50324c73ae4752b62bf00be9'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'matched_entity'
+                            position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: '08f40ad06a6940849db076eb3fbaffeb'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'match_method'
+                        }
+                    },
+                    {
+                        table: 'sys_element_mapping'
+                        id: '090f5fe2adeb4962a7822de7204b740e'
+                        key: {
+                            id: 'f0ffcba29ecf4f4b9a88b5d42723072a'
+                            table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
+                            field: 'script'
                         }
                     },
                     {
@@ -544,11 +1071,31 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: '0989ec2a72bc46208889a9d278b2c852'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'compliance_approval'
+                            value: 'cancelled'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '0a0d00c3f9304817bdf2a59b7b189116'
                         key: {
                             name: 'x_2086130_aict_agent'
                             element: 'quarantined_at'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '0a1b1881378843799f7b9d6747d45cf8'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'user'
+                            language: 'en'
                         }
                     },
                     {
@@ -579,6 +1126,34 @@ declare global {
                             }
                             element: '.begin_split'
                             position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '0acd1276e5d344ff8a971b20d44b06a5'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'triage_outcome'
+                            value: 'pending'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '0ad7435c58334bb0b7cb5186feb56412'
+                        key: {
+                            name: 'x_2086130_aict_restricted_entity'
+                            element: 'external_id'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '0ba77df4bc90439aa002984e91f91d98'
+                        key: {
+                            document_key: '5436490501ea4c3885a00deaa8e3fae0'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
                         }
                     },
                     {
@@ -633,11 +1208,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '0eb297a42ff74ca3b7216f9dfa59c09d'
+                        key: {
+                            document_key: '1d5cf83ecee14096a0055dad3b26d4c9'
+                            variable: '1778a7480f20101091d0f00c97767e03'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '103c1963a926475a9479958a29c52d42'
                         key: {
                             name: 'x_2086130_aict_audit_log'
                             element: 'semantic_checked'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '111e75eda5ed4e22871b1cf4602b46ed'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'deal_lead'
                             language: 'en'
                         }
                     },
@@ -682,6 +1274,15 @@ declare global {
                                     name: 'x_2086130_aict.compliance_officer'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '12442524c28a451c85a4b8a84eb4a434'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'duration_days'
+                            language: 'en'
                         }
                     },
                     {
@@ -732,11 +1333,43 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: '13b2f38f393e4ae08c1524f4b8f80395'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'state'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '14065da49f1a44fc8741a99a1fbf0e11'
+                        key: {
+                            document_key: 'a43ecb423cca40eda9f9c6c685aba28e'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '146d9538b31c42818850693f0ff7249c'
                         key: {
                             name: 'x_2086130_aict_restricted_entity'
                             element: 'notes'
+                        }
+                    },
+                    {
+                        table: 'ua_table_licensing_config'
+                        id: '147addd2ba2542f5bbdb4847cc2ee30f'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '149c975dbbe849bc8bce599adacf0177'
+                        key: {
+                            document_key: '1d5cf83ecee14096a0055dad3b26d4c9'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
                         }
                     },
                     {
@@ -760,6 +1393,72 @@ declare global {
                                 }
                             }
                             element: 'user'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '1619e63ce94c4eb39f3929f6e8aa2b01'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'first_breach'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: '1650dd5de18345d9bd334fc7caf45c66'
+                        key: {
+                            ui_policy: {
+                                id: 'b0655ac4da6a4b139b3c082bf8805107'
+                                key: {
+                                    table: 'x_2086130_aict_breach_case'
+                                    short_description: 'Closed cases are read-only'
+                                }
+                            }
+                            field: 'close_notes'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '16e7965f960b4cb5ab728dc4e62edd3e'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'deal_lead_approval'
+                            value: 'approved'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'par_dashboard_permission'
+                        id: '16f564ea10164a88af460b800bd9f56a'
+                        key: {
+                            dashboard: '656b4fce8d9945f19187a4fbc5fa55af'
+                            user: 'NULL'
+                            group: 'NULL'
+                            role: '1ba7372894804ec5a6a2e8132ed2c0f3'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: '16f57953b4354c86bd892a6efef4894e'
+                        key: {
+                            ui_policy: {
+                                id: '1bdd5c2d6ae248ebb05c64804c8c1bee'
+                                key: {
+                                    table: 'x_2086130_aict_wall_crossing'
+                                    short_description: 'Hide workflow fields on a new request'
+                                }
+                            }
+                            field: 'expires'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '16fd2eda10fa45df988489f4c1ffb313'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'requested_deal_code'
+                            language: 'en'
                         }
                     },
                     {
@@ -817,6 +1516,7 @@ declare global {
                     {
                         table: 'sys_ui_list_element'
                         id: '18e0260274ab4751a455883945cbfa50'
+                        deleted: true
                         key: {
                             list_id: {
                                 id: '6305de5953aa49459963c0f22b0bfae4'
@@ -849,6 +1549,7 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: '197c5fbdc560474897b66f152b658414'
+                        deleted: true
                         key: {
                             name: 'x_2086130_aict_wall_clearance'
                             element: 'wall_cross_expires'
@@ -876,11 +1577,57 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '1a49fc61e58140859193b8f1e23269c5'
+                        key: {
+                            sys_security_acl: '430f71f7e2be484aa7d0c1d6c1b9ad65'
+                            sys_user_role: {
+                                id: '1ba7372894804ec5a6a2e8132ed2c0f3'
+                                key: {
+                                    name: 'x_2086130_aict.compliance_officer'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '1a52ea7153ae4b35867a18d46bb4ab90'
                         key: {
                             document_key: 'bd6d324af09048b089f441ebcd4f0d61'
                             variable: '989d9e235324220002c6435723dc3484'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '1aae4c74dbe34652b93eea9faab3d83f'
+                        key: {
+                            sys_ui_section: {
+                                id: '64b1288c6bfe4261990c6bb6372dbb19'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Triage'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '1ab79910014b4200ac6933d065924fea'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'match_method'
+                            value: 'normalised'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -904,6 +1651,85 @@ declare global {
                                 }
                             }
                             element: 'status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '1afbf61a1f0244c49369946936e679fa'
+                        key: {
+                            list_id: {
+                                id: '97b1e0c0657a4c199a0902e74f567784'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'last_breach'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '1b12331d69ae4721806b9d128ea9ba82'
+                        key: {
+                            list_id: {
+                                id: '40bba9ec6277447ea8c4945fb2e68249'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'sys_created_on'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '1b2021941d464c56b10f27a918248a9a'
+                        key: {
+                            name: 'x_2086130_aict_restricted_entity'
+                            element: 'source'
+                            value: 'manual'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '1b226ac35c984e18b2f86e973632fe1d'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f29658b74b884e7995c1d6a64a2bc2c8'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Detection'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
                         }
                     },
                     {
@@ -932,10 +1758,40 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_form'
+                        id: '1b90830ebafc40b0bb152a58505e76c6'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
                         table: 'sys_user_role'
                         id: '1ba7372894804ec5a6a2e8132ed2c0f3'
                         key: {
                             name: 'x_2086130_aict.compliance_officer'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '1bb469f72fa9495da8157c6b74cedb8e'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'triage_outcome'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy'
+                        id: '1bdd5c2d6ae248ebb05c64804c8c1bee'
+                        key: {
+                            table: 'x_2086130_aict_wall_crossing'
+                            short_description: 'Hide workflow fields on a new request'
                         }
                     },
                     {
@@ -977,6 +1833,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '1d0cc7b872de4b9c810b55021aa48f7b'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'deal'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '1d17c65b91d449b5b1424ebd48c51bf4'
                         key: {
@@ -988,10 +1852,47 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '1d1a2aeb9b4d416a963268c4cb1188cc'
+                        key: {
+                            list_id: {
+                                id: '6490cd7701dc49f994681e3265218e32'
+                                key: {
+                                    name: 'x_2086130_aict_audit_log'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'x_2086130_aict_breach_case'
+                                }
+                            }
+                            element: 'match_confidence'
+                        }
+                    },
+                    {
                         table: 'ua_table_licensing_config'
                         id: '1d254ec7b4dd47ea9037f66d8198bd6c'
                         key: {
                             name: 'x_2086130_aict_agent'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: '1d68817ad952446dbdee933396b72585'
+                        key: {
+                            ui_policy: {
+                                id: '1bdd5c2d6ae248ebb05c64804c8c1bee'
+                                key: {
+                                    table: 'x_2086130_aict_wall_crossing'
+                                    short_description: 'Hide workflow fields on a new request'
+                                }
+                            }
+                            field: 'state'
                         }
                     },
                     {
@@ -1014,6 +1915,39 @@ declare global {
                             }
                             element: 'user_wall_side'
                             position: '10'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '1dd6a5e56cc94c528373d09f0f288380'
+                        key: {
+                            sys_ui_form: {
+                                id: '1b90830ebafc40b0bb152a58505e76c6'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: 'c1418c6e50324c73ae4752b62bf00be9'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
                         }
                     },
                     {
@@ -1122,11 +2056,55 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: '221082f9925144449b6795abc1d93d2b'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'match_method'
+                            value: 'descriptor'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_atf_test_suite_test'
                         id: '22dc12878bf341c1b8a8d5072abb9a89'
                         key: {
                             test_suite: 'e074f8d25f944972b1a1331ce32b9ce1'
                             test: '2e73afdce6e5431aa8b451d7f81efd79'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '230169b8215e4df09aed7190646d67d1'
+                        key: {
+                            sys_ui_form: {
+                                id: '6004fc3f54b243fd82299c2ec2a2fc0d'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: 'bcbd7f2f271c434881a6b297e0273697'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Approval'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
                         }
                     },
                     {
@@ -1136,6 +2114,36 @@ declare global {
                             name: 'x_2086130_aict_audit_log'
                             element: 'matched_entity'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '239563e2789a4fcda840bb92feebe134'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'deal_lead_approval'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '23b0402fa918476bbacc941aa0bc19b2'
+                        key: {
+                            sys_ui_section: {
+                                id: '704a2aef49ab433c8608078d877e0e05'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'expires'
+                            position: '9'
                         }
                     },
                     {
@@ -1171,6 +2179,22 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '244e29afbfd24adfa3efe118a8eb5086'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_aliases'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '25040a422a6849e3b1556e9d56ec572f'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'expires'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '25155f9f3a444e6daa971b7890bab6d4'
                         key: {
@@ -1184,8 +2208,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '2623c319e0934476a5d376ab970b8943'
+                        key: {
+                            document_key: 'e22a6da0a2bc48aa91cbdeb2b06e41b5'
+                            variable: '42f2564b73031300440211d8faf6a777'
+                        }
+                    },
+                    {
                         table: 'sys_ui_form_section'
                         id: '26760f05e37d41a8889e8bf308bbbffc'
+                        deleted: true
                         key: {
                             sys_ui_form: {
                                 id: 'c5405d159383468a96afcbd23e6be389'
@@ -1230,6 +2263,29 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '2764bb68bd7b44be99ed29dfdb59ebd4'
+                        key: {
+                            list_id: {
+                                id: '6490cd7701dc49f994681e3265218e32'
+                                key: {
+                                    name: 'x_2086130_aict_audit_log'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'x_2086130_aict_breach_case'
+                                }
+                            }
+                            element: 'decision'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '27b6f94e61ac41c395481ee8e764f4e1'
                         key: {
@@ -1263,6 +2319,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '28798910f1f24689ab1a22dd21033ea9'
+                        key: {
+                            document_key: '895233326c274abcbc6ea424fad98f75'
+                            variable: '989d9e235324220002c6435723dc3484'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '2889129f592b4e71a30ce39d244d119a'
                         key: {
@@ -1285,6 +2349,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '2979a4a3fa8b4366a1c550f38e2e9879'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'requested_deal_code'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '29bf90c041644080af9f3020d57787e9'
                         key: {
@@ -1304,6 +2376,17 @@ declare global {
                             }
                             element: 'effective_to'
                             position: '9'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '2a1811937edc4efaaeb5d0dfea020d6a'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'triage_outcome'
+                            value: 'false_positive'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -1340,11 +2423,65 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '2ad24e8680774a59ba2ce078d8ba038a'
+                        key: {
+                            list_id: {
+                                id: '40bba9ec6277447ea8c4945fb2e68249'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'number'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '2b0cd012f2c3448080b50895ef313c50'
+                        key: {
+                            sys_ui_section: {
+                                id: '704a2aef49ab433c8608078d877e0e05'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '10'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '2b64a3e8e49b464dba97c2a73fc91c44'
                         key: {
                             document_key: '32e59778e9c84fdb8e0de61397bb362f'
                             variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '2b90386603f049478c22d60ab6ce9c46'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'expires'
+                            language: 'en'
                         }
                     },
                     {
@@ -1375,6 +2512,36 @@ declare global {
                         key: {
                             name: 'x_2086130_aict_wall_clearance'
                             element: 'wall_side'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '2bad1c16b5ce4c6baee57027e2733ec4'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c1418c6e50324c73ae4752b62bf00be9'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'breach_count'
+                            position: '5'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '2bce5003eb894927b575d73538bf4884'
+                        key: {
+                            document_key: 'a43ecb423cca40eda9f9c6c685aba28e'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
                         }
                     },
                     {
@@ -1424,6 +2591,39 @@ declare global {
                     },
                     {
                         table: 'sys_ui_list_element'
+                        id: '2cd4073db41647378428cb95e947bed0'
+                        key: {
+                            list_id: {
+                                id: '6490cd7701dc49f994681e3265218e32'
+                                key: {
+                                    name: 'x_2086130_aict_audit_log'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'x_2086130_aict_breach_case'
+                                }
+                            }
+                            element: 'direction'
+                        }
+                    },
+                    {
+                        table: 'par_dashboard_permission'
+                        id: '2d0c5bbc099745149e9742645a8c0504'
+                        key: {
+                            dashboard: '656b4fce8d9945f19187a4fbc5fa55af'
+                            user: 'NULL'
+                            group: 'NULL'
+                            role: '126ad28d2c2f410497f1e1a05940113a'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
                         id: '2d32baa2b34e422981acece82f85a60a'
                         key: {
                             list_id: {
@@ -1443,6 +2643,36 @@ declare global {
                                 }
                             }
                             element: 'total_tokens'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '2d756678f8f44e14b5b847dfc3c1413d'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '2df727b02c4f4961901eda4f1e9f461f'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f29658b74b884e7995c1d6a64a2bc2c8'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Detection'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'first_breach'
+                            position: '4'
                         }
                     },
                     {
@@ -1488,6 +2718,58 @@ declare global {
                                 }
                             }
                             element: 'deal_code_name'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: '2e9c5b6ec3d54b96874390c9c37bf2e1'
+                        key: {
+                            ui_policy: {
+                                id: 'b0655ac4da6a4b139b3c082bf8805107'
+                                key: {
+                                    table: 'x_2086130_aict_breach_case'
+                                    short_description: 'Closed cases are read-only'
+                                }
+                            }
+                            field: 'assigned_to'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '2eea111f24af472d976dd9a73a49f843'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c1418c6e50324c73ae4752b62bf00be9'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'state'
+                            position: '7'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: '2f27d0bb6a3f4057875e6deb516e571c'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'state'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '2f9953abde2f46e4bd1a98eacaea9047'
+                        key: {
+                            document_key: '3662c3fac446489fbd04f7c4d884182e'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
                         }
                     },
                     {
@@ -1555,6 +2837,28 @@ declare global {
                     },
                     {
                         table: 'sys_ui_element'
+                        id: '31d5884020f645a5b1779e546688d3c3'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f29658b74b884e7995c1d6a64a2bc2c8'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Detection'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'last_breach'
+                            position: '5'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
                         id: '32185d495dc34f00b5ff2ad83e5393a2'
                         key: {
                             sys_ui_section: {
@@ -1573,6 +2877,29 @@ declare global {
                             }
                             element: 'number'
                             position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '32a5e73403aa4c45be2cfc820aa77149'
+                        key: {
+                            list_id: {
+                                id: '97b1e0c0657a4c199a0902e74f567784'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'assigned_to'
                         }
                     },
                     {
@@ -1606,12 +2933,50 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '34702bc995b34889a717cbf90e1f5c76'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f29658b74b884e7995c1d6a64a2bc2c8'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Detection'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'match_method'
+                            position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '34abc54723a44d2ebe2e10832c6a41d6'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'duration_days'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '3621e14f78154583a16c18551a5fc79e'
                         key: {
                             name: 'x_2086130_aict_agent'
                             element: 'llm_model'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '3664c9ffab8c482d84d28dcde4c31ada'
+                        key: {
+                            document_key: 'f0ffcba29ecf4f4b9a88b5d42723072a'
+                            variable: '989d9e235324220002c6435723dc3484'
                         }
                     },
                     {
@@ -1622,8 +2987,31 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: '36da2ebe125845148e0c4006a04e1ea4'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'triage_outcome'
+                            value: 'confirmed'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '373c596e1d514bb593d59a7923a6a5af'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'violation_type'
+                            value: 'mnpi_wall_breach'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_ui_list_element'
                         id: '3751cac0f6b047428d66b1fd892b2413'
+                        deleted: true
                         key: {
                             list_id: {
                                 id: '6305de5953aa49459963c0f22b0bfae4'
@@ -1681,12 +3069,31 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '3879cdd93bab452a82b43d5d1b3165ff'
+                        key: {
+                            name: 'x_2086130_aict_restricted_entity'
+                            element: 'source'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '39342963d0ca48eb812c90337fdc7398'
                         key: {
                             name: 'x_2086130_aict_restricted_entity'
                             element: 'deal_type'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '3939673873f749b388843c2a4db2e5d2'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'match_method'
+                            value: 'semantic'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -1697,12 +3104,40 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: '398e9b6aacdd43f2abdde40c38c3841f'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'match_confidence'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '39eecdd044024163ada735e0145ccc9e'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'deal_lead'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '39f56ffb348d4f7e80c19336a0d2b8e9'
                         key: {
                             name: 'x_2086130_aict_audit_log'
                             element: 'match_method'
                             value: 'descriptor'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '3a30ddfa26ef4c10928bb00c763f0b2f'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'match_method'
+                            value: 'fuzzy'
                             language: 'en'
                             dependent_value: 'NULL'
                         }
@@ -1723,6 +3158,17 @@ declare global {
                             name: 'x_2086130_aict_agent'
                             element: 'llm_provider'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '3b44b37261844bb3a4b4113ad8614cf2'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'deal_lead_approval'
+                            value: 'not_required'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -1789,6 +3235,31 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: '3c16ff50780844b7853d3dd518156182'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'last_breach'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '3c5b2dedf0664dcaacf4a550c0a2c36e'
+                        key: {
+                            document_key: 'a11ca34cc5894f25895627ef2cda78c0'
+                            variable: '989d9e235324220002c6435723dc3484'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '3c86cba726eb44baa6b0c31645b79e21'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'state'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '3d071ee5c0904b2388d99334ae248bda'
                         key: {
@@ -1805,6 +3276,161 @@ declare global {
                         key: {
                             name: 'x_2086130_aict_wall_clearance'
                             element: 'justification'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '3e81eff2664145f2bcbd12b9e90631c3'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c1418c6e50324c73ae4752b62bf00be9'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'description'
+                            position: '14'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '3e86af54689445b6b6c6154c40ed3d2d'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'last_breach'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '401c2517beee4fcca5ca4fbe3a5ac382'
+                        key: {
+                            sys_ui_form: {
+                                id: '1b90830ebafc40b0bb152a58505e76c6'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: 'f29658b74b884e7995c1d6a64a2bc2c8'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Detection'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '4086770ac47b4fb8a265f0cba9259121'
+                        key: {
+                            sys_security_acl: 'ce0c1f3b355e44c5a191382d7cf28809'
+                            sys_user_role: {
+                                id: '1ba7372894804ec5a6a2e8132ed2c0f3'
+                                key: {
+                                    name: 'x_2086130_aict.compliance_officer'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '408f66949f5f40cca8945c717cef9e65'
+                        key: {
+                            document_key: 'a344b3e8eaa44f6eb1b39c76fe4f7099'
+                            variable: '989d9e235324220002c6435723dc3484'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list'
+                        id: '40bba9ec6277447ea8c4945fb2e68249'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '4108a346f84749b8b210082ace87047a'
+                        key: {
+                            list_id: {
+                                id: '6490cd7701dc49f994681e3265218e32'
+                                key: {
+                                    name: 'x_2086130_aict_audit_log'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'x_2086130_aict_breach_case'
+                                }
+                            }
+                            element: 'matched_terms'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '41a14715fa64467eb50245d6dc95832c'
+                        key: {
+                            list_id: {
+                                id: '6490cd7701dc49f994681e3265218e32'
+                                key: {
+                                    name: 'x_2086130_aict_audit_log'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'x_2086130_aict_breach_case'
+                                }
+                            }
+                            element: 'number'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '41c93b8b21c2491ead326435648d54f8'
+                        key: {
+                            document_key: 'ccbc605cd4c944a4b63535cae4de23ae'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
                         }
                     },
                     {
@@ -1874,6 +3500,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: '433ccdd4feed431680fe05fae2065647'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'state'
+                            value: 'pending_deal_lead'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '434c0f3c6f3a42ad97f62348ac0ebcac'
                         key: {
@@ -1883,11 +3520,97 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: '437320f655db4b9ebf53863d11de4d00'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'justification'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '4395d13d209846b6940ad5acb4fa4f91'
+                        key: {
+                            document_key: '5436490501ea4c3885a00deaa8e3fae0'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
+                        }
+                    },
+                    {
+                        table: 'sys_number'
+                        id: '439bba15bf4f4cd29b263b1274c7ed30'
+                        key: {
+                            category: 'x_2086130_aict_breach_case'
+                            prefix: 'SWC'
+                        }
+                    },
+                    {
                         table: 'sys_ui_policy'
                         id: '43cbea2d562543ed88c6f0996e0b4dfa'
+                        deleted: true
                         key: {
                             table: 'x_2086130_aict_wall_clearance'
                             short_description: 'Wall-crossing applies to public-side users only'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '43cf15e876e94ab4ba769762876fa2a1'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bcbd7f2f271c434881a6b297e0273697'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Approval'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'closed_reason'
+                            position: '7'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '44049869f09b45d6a16f77328c25ca55'
+                        key: {
+                            document_key: 'a43ecb423cca40eda9f9c6c685aba28e'
+                            variable: '1778a7480f20101091d0f00c97767e03'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '44086c2b4b85450ca2dd411f307c02d9'
+                        key: {
+                            document_key: '3662c3fac446489fbd04f7c4d884182e'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '449c84de079c4212becfd1ed3e4b24d1'
+                        key: {
+                            sys_ui_section: {
+                                id: '64b1288c6bfe4261990c6bb6372dbb19'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Triage'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'activity.xml'
+                            position: '9'
                         }
                     },
                     {
@@ -1895,6 +3618,36 @@ declare global {
                         id: '4508828f860a4617a3c9f5bf82392b7c'
                         key: {
                             name: 'x_2086130_aict_wall_clearance'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '45135ae03cf04f3eb95e4f8a8dded307'
+                        key: {
+                            document_key: '1d5cf83ecee14096a0055dad3b26d4c9'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '45266b01f054435b814de91fbfbacd16'
+                        key: {
+                            document_key: 'ccbc605cd4c944a4b63535cae4de23ae'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: '45688908e2224b79a5c4204c107d4a3b'
+                        key: {
+                            ui_policy: {
+                                id: '1bdd5c2d6ae248ebb05c64804c8c1bee'
+                                key: {
+                                    table: 'x_2086130_aict_wall_crossing'
+                                    short_description: 'Hide workflow fields on a new request'
+                                }
+                            }
+                            field: 'deal'
                         }
                     },
                     {
@@ -1917,6 +3670,15 @@ declare global {
                             }
                             element: '.end_split'
                             position: '11'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '46ac4980a22c4d538bad1a39ddaa8279'
+                        key: {
+                            name: 'x_2086130_aict_restricted_entity'
+                            element: 'last_synced'
+                            language: 'en'
                         }
                     },
                     {
@@ -2058,6 +3820,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: '4c66b629369b4938b5a3c3ecec4e290f'
+                        key: {
+                            sys_ui_action: '34f0412feb764eca9930f2b1f0965fed'
+                            sys_user_role: {
+                                id: '1ba7372894804ec5a6a2e8132ed2c0f3'
+                                key: {
+                                    name: 'x_2086130_aict.compliance_officer'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_index'
                         id: '4df18010db864c6fb8c4ee11b4751593'
                         key: {
@@ -2158,6 +3933,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_element_mapping'
+                        id: '502bd0e9ec25422597fef7f590793bd4'
+                        key: {
+                            id: 'a344b3e8eaa44f6eb1b39c76fe4f7099'
+                            table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
+                            field: 'script'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '5039e662ee8046ea99f9f37a280e62ff'
                         key: {
@@ -2197,6 +3981,17 @@ declare global {
                         key: {
                             document_key: 'b476dadb3a3c464e913e9886955c5dce'
                             variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '51500589c873422e88c2f2b76ff9b8b7'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'state'
+                            value: 'rejected'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -2284,6 +4079,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_db_object'
+                        id: '5310272ededd454889a8456ef64e81cf'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '532d458d10fb40e68f78e1913105dad4'
                         key: {
@@ -2300,6 +4102,38 @@ declare global {
                         key: {
                             name: 'x_2086130_aict_restricted_entity'
                             element: 'ticker'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '5368cd6e11334cd393009263b4c256df'
+                        key: {
+                            list_id: {
+                                id: '6490cd7701dc49f994681e3265218e32'
+                                key: {
+                                    name: 'x_2086130_aict_audit_log'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'x_2086130_aict_breach_case'
+                                }
+                            }
+                            element: 'user'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '53a9b71b6edb44ab802487764e6746ba'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_list_type'
+                            language: 'en'
                         }
                     },
                     {
@@ -2364,6 +4198,28 @@ declare global {
                     },
                     {
                         table: 'sys_ui_element'
+                        id: '55eebddbdc1f4ceaa90a94443a390f8d'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c1418c6e50324c73ae4752b62bf00be9'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '12'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
                         id: '57e56f1f1f82412a9bd92d81118b5951'
                         key: {
                             sys_ui_section: {
@@ -2382,6 +4238,14 @@ declare global {
                             }
                             element: '.begin_split'
                             position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '5860d9de498a439a88a100b4c57a575d'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'user'
                         }
                     },
                     {
@@ -2404,6 +4268,32 @@ declare global {
                             }
                             element: 'user'
                             position: '9'
+                        }
+                    },
+                    {
+                        table: 'sys_element_mapping'
+                        id: '593a0e6809e74b0186893c37a3b28249'
+                        key: {
+                            id: 'a11ca34cc5894f25895627ef2cda78c0'
+                            table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
+                            field: 'script'
+                        }
+                    },
+                    {
+                        table: 'sys_index'
+                        id: '5a73b43719384892bea44f606e021b76'
+                        key: {
+                            logical_table_name: 'x_2086130_aict_wall_crossing'
+                            col_name_string: 'user,state'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '5a7df2bab74e4becaee005359f0b88f8'
+                        key: {
+                            name: 'x_2086130_aict_audit_log'
+                            element: 'breach_case'
+                            language: 'en'
                         }
                     },
                     {
@@ -2481,6 +4371,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '5d247d92997d487586c4c22a0a48a192'
+                        key: {
+                            document_key: '5436490501ea4c3885a00deaa8e3fae0'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
+                        }
+                    },
+                    {
                         table: 'sys_ui_form'
                         id: '5da8333f159f4530ab4bca9521b5baec'
                         key: {
@@ -2492,6 +4390,37 @@ declare global {
                                 }
                             }
                             sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_element_mapping'
+                        id: '5dbbb4a97007473f9466df3066021bc1'
+                        key: {
+                            id: 'e22a6da0a2bc48aa91cbdeb2b06e41b5'
+                            table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
+                            field: 'script'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '5de7c8a6cba04ab881a98acda6b39a86'
+                        key: {
+                            sys_ui_section: {
+                                id: '704a2aef49ab433c8608078d877e0e05'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'requested_deal_code'
+                            position: '4'
                         }
                     },
                     {
@@ -2514,6 +4443,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '5f5ac89fa02143f88ff4bd2ea6bf6cf9'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: 'f437f664e5b740208741181731570998'
@@ -2534,11 +4464,59 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: '5f74277fa12e4e5fbaafe59aff029644'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'compliance_approval'
+                            value: 'not_requested'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '5f8639796de8462ea36320426e2c9c6f'
                         key: {
                             document_key: '1ddf5e46e2e640a399fcca8d25bbcb9d'
                             variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '5f9320cb0daf4727bdc34c458f67adfe'
+                        key: {
+                            list_id: {
+                                id: '40bba9ec6277447ea8c4945fb2e68249'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'requested_deal_code'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form'
+                        id: '6004fc3f54b243fd82299c2ec2a2fc0d'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
                         }
                     },
                     {
@@ -2558,10 +4536,54 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy_action'
+                        id: '61488847e64648faa97735640decf19e'
+                        key: {
+                            ui_policy: {
+                                id: '8376d5a801e64b4a863da722e8e2964a'
+                                key: {
+                                    table: 'x_2086130_aict_wall_crossing'
+                                    short_description: 'Submitted requests are read-only'
+                                }
+                            }
+                            field: 'duration_days'
+                        }
+                    },
+                    {
                         table: 'sys_db_object'
                         id: '618cd4b8fdf24718b5862109d1b0f1bb'
                         key: {
                             name: 'x_2086130_aict_wall_clearance'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '61b8ef4ed45a4105ac1691017c424fe6'
+                        key: {
+                            document_key: '1d5cf83ecee14096a0055dad3b26d4c9'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '61fa6a986f5a492c9fc6375293ab483e'
+                        key: {
+                            sys_ui_section: {
+                                id: '64b1288c6bfe4261990c6bb6372dbb19'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Triage'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'triaged_at'
+                            position: '5'
                         }
                     },
                     {
@@ -2587,6 +4609,71 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: '6216c892c393464d92910293cf784436'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_ticker'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '6218cd07fa8348a0a3b69eeb383f876c'
+                        key: {
+                            list_id: {
+                                id: '6490cd7701dc49f994681e3265218e32'
+                                key: {
+                                    name: 'x_2086130_aict_audit_log'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'x_2086130_aict_breach_case'
+                                }
+                            }
+                            element: 'match_method'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '622eae4ce34e42a8a966aaa428a8bd68'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'deal_lead_approval'
+                            value: 'rejected'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '626f58ce35de4d39a1904c60b6266362'
+                        key: {
+                            sys_security_acl: '904979762b6d4a208b42f1d39162f94e'
+                            sys_user_role: {
+                                id: '1ba7372894804ec5a6a2e8132ed2c0f3'
+                                key: {
+                                    name: 'x_2086130_aict.compliance_officer'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '627ef3a5a21c4670854fe28302105db2'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'number'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_ui_list'
                         id: '6305de5953aa49459963c0f22b0bfae4'
                         key: {
@@ -2604,11 +4691,41 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '6367cc7908b04ce2a1e1be65f333d9ce'
+                        key: {
+                            sys_ui_section: {
+                                id: '64b1288c6bfe4261990c6bb6372dbb19'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Triage'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '6'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '638787c768294e7284e173430aed4652'
                         key: {
                             document_key: '8b65c12e31054a4fb6b6d7ec25f494f2'
                             variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '63b593d8257e469e9423b8081aab78bd'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_list_type'
                         }
                     },
                     {
@@ -2631,6 +4748,38 @@ declare global {
                             }
                             element: 'estimated_cost'
                             position: '6'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list'
+                        id: '6490cd7701dc49f994681e3265218e32'
+                        key: {
+                            name: 'x_2086130_aict_audit_log'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'x_2086130_aict_breach_case'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: '64b1288c6bfe4261990c6bb6372dbb19'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            caption: 'Triage'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
                         }
                     },
                     {
@@ -2677,6 +4826,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy_action'
+                        id: '668d2b02e10f4e86a4cbbbaf2f9a1813'
+                        key: {
+                            ui_policy: {
+                                id: '1bdd5c2d6ae248ebb05c64804c8c1bee'
+                                key: {
+                                    table: 'x_2086130_aict_wall_crossing'
+                                    short_description: 'Hide workflow fields on a new request'
+                                }
+                            }
+                            field: 'deal_lead'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '67139f06f2bf42d0abcbb6abf36ba431'
                         key: {
@@ -2702,8 +4865,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: '68bb85c3b4044e66916381bfeda98fc3'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'compliance_approval'
+                            value: 'rejected'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_ui_policy_action'
                         id: '690e8b9ff2ff43b48af3a6ef1cc35002'
+                        deleted: true
                         key: {
                             ui_policy: {
                                 id: 'a45e9d2b73ee46c0bf9827a103696aa3'
@@ -2716,12 +4891,51 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '691fdc6c8e69425fb459bbcc44d2bfdc'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'triaged_by'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '692b6c90732b42de8baad7c3cc6936b9'
                         key: {
                             name: 'x_2086130_aict_wall_clearance'
                             element: 'NULL'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '694b5abd6a6d4091b5bbfe91e15b8356'
+                        key: {
+                            document_key: '1d5cf83ecee14096a0055dad3b26d4c9'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '699cc48fb89a478fb2c13e022243900f'
+                        key: {
+                            list_id: {
+                                id: '6305de5953aa49459963c0f22b0bfae4'
+                                key: {
+                                    name: 'x_2086130_aict_wall_clearance'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'justification'
                         }
                     },
                     {
@@ -2737,6 +4951,14 @@ declare global {
                                 }
                             }
                             sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '69faa82bc74a481b939819ddda50e73d'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_effective_to'
                         }
                     },
                     {
@@ -2800,6 +5022,58 @@ declare global {
                     },
                     {
                         table: 'sys_ui_element'
+                        id: '6afa2d0548a04b7ea3a1cb2b79c0032b'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c1418c6e50324c73ae4752b62bf00be9'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '6b1a085826dc43f2bf7eee5ef21ca5a8'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_deal_type'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '6b308f3e2e244da6881cd8641f206a0b'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f29658b74b884e7995c1d6a64a2bc2c8'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Detection'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '6'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
                         id: '6b424781d8b1405faf929f2f0381c475'
                         key: {
                             sys_ui_section: {
@@ -2837,6 +5111,19 @@ declare global {
                         key: {
                             name: 'x_2086130_aict_restricted_entity'
                             element: 'effective_from'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: '6cbf7c1640c84415b8687e8de3bff73e'
+                        key: {
+                            sys_ui_action: 'd3a262fef5be4d888e2483d35a594c6d'
+                            sys_user_role: {
+                                id: '1ba7372894804ec5a6a2e8132ed2c0f3'
+                                key: {
+                                    name: 'x_2086130_aict.compliance_officer'
+                                }
+                            }
                         }
                     },
                     {
@@ -2882,6 +5169,28 @@ declare global {
                             }
                             element: 'semantic_checked'
                             position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '6dbd475ebb4a425b847b230c1616e3be'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'state'
+                            value: 'pending_compliance'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '6dc60a05bca64f12af947ec574a9729c'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'compliance_approval'
+                            value: 'not_required'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -2939,6 +5248,42 @@ declare global {
                     },
                     {
                         table: 'sys_ui_list_element'
+                        id: '6e69ebceeb12419da355404e14eb020d'
+                        key: {
+                            list_id: {
+                                id: '97b1e0c0657a4c199a0902e74f567784'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'match_method'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '6e8bcc3b98f34a5bb8f373b5f5aaa450'
+                        key: {
+                            sys_security_acl: '00c3d7f942614caf9e26a5f73db19fad'
+                            sys_user_role: {
+                                id: '1ba7372894804ec5a6a2e8132ed2c0f3'
+                                key: {
+                                    name: 'x_2086130_aict.compliance_officer'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
                         id: '6e8f63496d514e6788c0a910edd008e3'
                         key: {
                             list_id: {
@@ -2958,6 +5303,14 @@ declare global {
                                 }
                             }
                             element: 'name'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '6e92bdef854343de954b35e8905c9982'
+                        key: {
+                            document_key: '5436490501ea4c3885a00deaa8e3fae0'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
                         }
                     },
                     {
@@ -3010,6 +5363,53 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_atf_test_suite_test'
+                        id: '6fae59def15145548a3c6bd7adb45693'
+                        key: {
+                            test_suite: 'e074f8d25f944972b1a1331ce32b9ce1'
+                            test: 'f9d2f07b668743d688cc671850c64579'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '6fd8189720a842038d3436609e4bf9aa'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_descriptors'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '6fd9194bd6234be49e5746683b5996c2'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '6fda0f7c80204107ad550feaf843631f'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c1418c6e50324c73ae4752b62bf00be9'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'violation_type'
+                            position: '4'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '6ffaf6f2d4d8421c9000e47f39df607a'
                         key: {
@@ -3029,6 +5429,21 @@ declare global {
                             }
                             element: 'sys_created_on'
                             position: '6'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: '704a2aef49ab433c8608078d877e0e05'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            caption: 'Request'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
                         }
                     },
                     {
@@ -3054,6 +5469,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '70a39be40ac847afaa23a72828a9511f'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'compliance_approval'
+                        }
+                    },
+                    {
                         table: 'sys_ui_list_element'
                         id: '70c915b4f6d847a381204bcc5c506668'
                         key: {
@@ -3074,6 +5497,38 @@ declare global {
                                 }
                             }
                             element: 'deal_type'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '70e039e9cf2444de9dab0040ccb04dfd'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'match_method'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '71146107175f4ba3b51e4eaf96b56670'
+                        key: {
+                            list_id: {
+                                id: '97b1e0c0657a4c199a0902e74f567784'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'number'
                         }
                     },
                     {
@@ -3103,6 +5558,15 @@ declare global {
                         id: '7194f67cbe4a45ba848a0ff7beb387b4'
                         key: {
                             name: 'x_2086130_aict_restricted_entity'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '71b936f34fd54dab8d3026118bb3234a'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'deal'
+                            language: 'en'
                         }
                     },
                     {
@@ -3167,6 +5631,36 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice_set'
+                        id: '73bdcd3b21b04f458e5457363c22f2fe'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'dismissal_reason'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '73de9c03d2b14e44a191d42080f33042'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bcbd7f2f271c434881a6b297e0273697'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Approval'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'compliance_approval'
+                            position: '5'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '7426d0782ef941c692b18e02ec7bdf2a'
                         key: {
@@ -3210,6 +5704,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '747ada9d9ae144e89d8aec3c8e0be0d0'
+                        key: {
+                            sys_ui_section: {
+                                id: '704a2aef49ab433c8608078d877e0e05'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'user'
+                            position: '3'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '74a8a91b3ac74dbc8bb67a7801271f68'
                         key: {
@@ -3232,12 +5748,73 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '75db65075e564171bfa18e0f01da7cb2'
+                        key: {
+                            list_id: {
+                                id: '97b1e0c0657a4c199a0902e74f567784'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'breach_count'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '76199d6b78724b5fadd5ba85da34e314'
                         key: {
                             name: 'x_2086130_aict_audit_log'
                             element: 'completion_tokens'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '761e6a66f4f54f678e416309ea7b5999'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c1418c6e50324c73ae4752b62bf00be9'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'priority'
+                            position: '8'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '76871fc65c5249b78d63cf0d020d1895'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'par_dashboard_canvas'
+                        id: '76aed66ec2104e02810e8ecaa9df1071'
+                        key: {
+                            dashboard: '656b4fce8d9945f19187a4fbc5fa55af'
+                            dashboard_tab: 'a0592135e82a4fe0aa61cd1207193081'
                         }
                     },
                     {
@@ -3282,6 +5859,7 @@ declare global {
                     {
                         table: 'sys_ui_element'
                         id: '77f993458000400e83868852fac17886'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: 'f437f664e5b740208741181731570998'
@@ -3330,6 +5908,17 @@ declare global {
                                 }
                             }
                             element: 'direction'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '795547088a3b4d1083c1fb7ae9a9dd8a'
+                        key: {
+                            name: 'x_2086130_aict_restricted_entity'
+                            element: 'source'
+                            value: 'feed'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -3382,7 +5971,94 @@ declare global {
                     },
                     {
                         table: 'sys_ui_element'
+                        id: '7b72c549bea24e0782bd0e32f99512dc'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c1418c6e50324c73ae4752b62bf00be9'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '7b8ad373a35c4169a6cb710810ce2b28'
+                        key: {
+                            sys_ui_section: {
+                                id: '64b1288c6bfe4261990c6bb6372dbb19'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Triage'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '819b71c634674a20a1b526292f5962a7'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '7b8d8fdb46454a9fbc561933be6c9b8e'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'triaged_by'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '7cd67f4620c3497f9d03afcd2fb3c3dc'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c1418c6e50324c73ae4752b62bf00be9'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'short_description'
+                            position: '13'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '7ce124bb61f545eabf929353c80af9ef'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'deal_lead_approval'
+                            value: 'requested'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
                         id: '7d6c1ac2c5a24b62a2db8051566229c7'
+                        deleted: true
                         key: {
                             sys_ui_section: {
                                 id: 'f437f664e5b740208741181731570998'
@@ -3411,11 +6087,55 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '7e72234c350e461c8d6dc54efe2cf954'
+                        key: {
+                            sys_ui_section: {
+                                id: '704a2aef49ab433c8608078d877e0e05'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '2'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '7ed377c30a8543c9aceef3d7a03481ca'
                         key: {
                             document_key: '30e106c881284c83a80c99f94b1ad002'
                             variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '7ef6cfde689d4a9692ede3940571e415'
+                        key: {
+                            sys_ui_section: {
+                                id: '64b1288c6bfe4261990c6bb6372dbb19'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Triage'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '1'
                         }
                     },
                     {
@@ -3441,6 +6161,31 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice_set'
+                        id: '7f4b23baa5bf4823a6e1220e563e4d91'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'triage_outcome'
+                        }
+                    },
+                    {
+                        table: 'sys_element_mapping'
+                        id: '7f6c95e8771a442ca8d462d573b22882'
+                        key: {
+                            id: '895233326c274abcbc6ea424fad98f75'
+                            table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
+                            field: 'script'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '801f3c4625904ef0b3aab4e1b3461f12'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_effective_from'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '80887972d7594c6ca4cb84d56e2034c8'
                         key: {
@@ -3451,6 +6196,29 @@ declare global {
                                     name: 'x_2086130_aict.compliance_officer'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '80e0f34c26bd44738161843e5aa3795c'
+                        key: {
+                            list_id: {
+                                id: '40bba9ec6277447ea8c4945fb2e68249'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'expires'
                         }
                     },
                     {
@@ -3515,11 +6283,27 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '82baee595a5a41d6b465472a94ef8cac'
+                        key: {
+                            name: 'x_2086130_aict_audit_log'
+                            element: 'breach_case'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '82dc91cbee75452da60b419c29110e6d'
                         key: {
                             document_key: '32e59778e9c84fdb8e0de61397bb362f'
                             variable: '98c44875ffa033008d3f5d9ad53bf1fa'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '831998ca409f44e993fab2977d5287b7'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'closed_reason'
                         }
                     },
                     {
@@ -3534,6 +6318,14 @@ declare global {
                                 }
                             }
                             field: 'matched_terms'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy'
+                        id: '8376d5a801e64b4a863da722e8e2964a'
+                        key: {
+                            table: 'x_2086130_aict_wall_crossing'
+                            short_description: 'Submitted requests are read-only'
                         }
                     },
                     {
@@ -3585,6 +6377,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '85059d250ca6499f88fdb5a2155a4834'
+                        key: {
+                            document_key: '3662c3fac446489fbd04f7c4d884182e'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
+                        }
+                    },
+                    {
                         table: 'sys_ui_list_element'
                         id: '8538d48a49ac4c268f449b4c00bbb17e'
                         key: {
@@ -3612,6 +6412,60 @@ declare global {
                         id: '85a2bc3db966412eb9b1e77ab9f19a11'
                         key: {
                             name: 'x_2086130_aict_audit_log'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '86528085e9ff46f69bae82622f98b8b7'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'agent'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_index'
+                        id: '86d614145bc44caeb3e90892fdcc04e7'
+                        key: {
+                            logical_table_name: 'x_2086130_aict_wall_crossing'
+                            col_name_string: 'state,expires'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: '871e5e3eab104a0485bcaa461463ead3'
+                        key: {
+                            ui_policy: {
+                                id: '8376d5a801e64b4a863da722e8e2964a'
+                                key: {
+                                    table: 'x_2086130_aict_wall_crossing'
+                                    short_description: 'Submitted requests are read-only'
+                                }
+                            }
+                            field: 'requested_deal_code'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '8749c250a64e4969b2b63700b45940f7'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_deal_type'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: '87791bf0d6664aefaa2a549c353d6102'
+                        key: {
+                            ui_policy: {
+                                id: '1bdd5c2d6ae248ebb05c64804c8c1bee'
+                                key: {
+                                    table: 'x_2086130_aict_wall_crossing'
+                                    short_description: 'Hide workflow fields on a new request'
+                                }
+                            }
+                            field: 'compliance_approval'
                         }
                     },
                     {
@@ -3648,11 +6502,73 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_section'
+                        id: '87978c32d8f64902817d25ad2f201710'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            caption: 'Audit entries'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '87eee16f0c694e9689a88e09c570b1b7'
+                        key: {
+                            name: 'x_2086130_aict_restricted_entity'
+                            element: 'source'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '88b285a519444a159b9b51434328face'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bcbd7f2f271c434881a6b297e0273697'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Approval'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'par_dashboard_canvas'
+                        id: '89a905f06a924850a394ac2daa335a08'
+                        key: {
+                            dashboard: '656b4fce8d9945f19187a4fbc5fa55af'
+                            dashboard_tab: 'dd5f1a04978e4be4a8b6c107db8ffbcd'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '89fc31eee0e3417c87e1aee67a4d0029'
                         key: {
                             name: 'x_2086130_aict_audit_log'
                             element: 'completion_tokens'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '8a4fa97319af47c9a1a715c63684b3f5'
+                        key: {
+                            document_key: '1d5cf83ecee14096a0055dad3b26d4c9'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
                         }
                     },
                     {
@@ -3706,6 +6622,19 @@ declare global {
                                 }
                             }
                             element: 'active'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: '8ae69781dcc546a1a78b27d726d6e3e9'
+                        key: {
+                            sys_ui_action: 'dfa6c3fea73a4258b03e2250631bceaa'
+                            sys_user_role: {
+                                id: '1ba7372894804ec5a6a2e8132ed2c0f3'
+                                key: {
+                                    name: 'x_2086130_aict.compliance_officer'
+                                }
+                            }
                         }
                     },
                     {
@@ -3794,6 +6723,14 @@ declare global {
                     },
                     {
                         table: 'sys_dictionary'
+                        id: '8c1825f085364b28bca138a5d27e6803'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'triaged_at'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
                         id: '8c3bf47eebc741618de0705e059c8563'
                         key: {
                             name: 'x_2086130_aict_restricted_entity'
@@ -3803,6 +6740,7 @@ declare global {
                     {
                         table: 'sys_security_acl_role'
                         id: '8c40612e8a2749a0bd502a286130c3af'
+                        deleted: true
                         key: {
                             sys_security_acl: 'f7bac5b2992c4fc8ae1c6d09fa18a3cd'
                             sys_user_role: {
@@ -3811,6 +6749,28 @@ declare global {
                                     name: 'x_2086130_aict.compliance_officer'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '8c5e6ac4d116466abde6d8241e22776c'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c1418c6e50324c73ae4752b62bf00be9'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'assigned_to'
+                            position: '10'
                         }
                     },
                     {
@@ -3835,6 +6795,7 @@ declare global {
                     {
                         table: 'sys_ui_policy_action'
                         id: '8d9032011a144f37a2f4ca1b8da4e47e'
+                        deleted: true
                         key: {
                             ui_policy: {
                                 id: '43cbea2d562543ed88c6f0996e0b4dfa'
@@ -3844,6 +6805,17 @@ declare global {
                                 }
                             }
                             field: 'wall_cross_deal'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '8dbbaec4d9724b63ae6d3bc13b58d14a'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'triage_outcome'
+                            value: 'escalated'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -3861,11 +6833,61 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice_set'
+                        id: '8e0cb0ec01944ca480a46e929a65f842'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'violation_type'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '8e391159ab034ccfa6b204b4d479bfd6'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'dismissal_reason'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '8e3f2317c96a428dbc90c0b931b5e704'
                         key: {
                             document_key: 'b476dadb3a3c464e913e9886955c5dce'
                             variable: '1778a7480f20101091d0f00c97767e03'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '8e7e9b3646aa41ea89257c2c1ca2e782'
+                        key: {
+                            sys_ui_form: {
+                                id: '1b90830ebafc40b0bb152a58505e76c6'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '87978c32d8f64902817d25ad2f201710'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Audit entries'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
                         }
                     },
                     {
@@ -3901,6 +6923,51 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '8f411a80e13648d88739f83bdb802e1c'
+                        key: {
+                            document_key: '895233326c274abcbc6ea424fad98f75'
+                            variable: '42f2564b73031300440211d8faf6a777'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '8f79e36dfe0e4da29baeda3bb241d2ca'
+                        key: {
+                            document_key: 'ccbc605cd4c944a4b63535cae4de23ae'
+                            variable: '1778a7480f20101091d0f00c97767e03'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: '8fad6c9099d84affbbe237bdecfe4adf'
+                        key: {
+                            ui_policy: {
+                                id: 'b0655ac4da6a4b139b3c082bf8805107'
+                                key: {
+                                    table: 'x_2086130_aict_breach_case'
+                                    short_description: 'Closed cases are read-only'
+                                }
+                            }
+                            field: 'assignment_group'
+                        }
+                    },
+                    {
+                        table: 'sys_db_object'
+                        id: '8ffad3a6a0964492b5137b37689fa29f'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '905ab9ae79674ebfb9ff153603c25bb7'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'match_method'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '90d57dbb852447d2ba63f89c9aed6ef4'
                         key: {
@@ -3918,12 +6985,27 @@ declare global {
                         }
                     },
                     {
+                        table: 'ua_table_licensing_config'
+                        id: '9156182cfd9c45d7b9918bd7cf228cfd'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '916e5563fbab4d39a0a786934bae1b34'
                         key: {
                             name: 'x_2086130_aict_audit_log'
                             element: 'agent_identifier'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '9230567c3f614cfabbf9c2f9f40eaa53'
+                        key: {
+                            document_key: 'a43ecb423cca40eda9f9c6c685aba28e'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
                         }
                     },
                     {
@@ -3941,6 +7023,14 @@ declare global {
                         key: {
                             name: 'x_2086130_aict_agent'
                             element: 'daily_token_budget'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '9266891cc38a4b7e8f2c56510861551b'
+                        key: {
+                            document_key: 'a344b3e8eaa44f6eb1b39c76fe4f7099'
+                            variable: '42f2564b73031300440211d8faf6a777'
                         }
                     },
                     {
@@ -3963,6 +7053,46 @@ declare global {
                             }
                             element: 'agent_identifier'
                             position: '8'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '930d00b0dd8f42fc9a524b66dcf2a3cf'
+                        key: {
+                            list_id: {
+                                id: '40bba9ec6277447ea8c4945fb2e68249'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'user'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '93138457579d4482b3bb32270b12d670'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'match_confidence'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '93767f69171b4db8a43f635d6090aea7'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'matched_entity'
+                            language: 'en'
                         }
                     },
                     {
@@ -4008,6 +7138,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: '94c92b090b6e4edabd18eeeea2b5be31'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'match_method'
+                            value: 'literal'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '95f57f05bf244ea896013a55a2e0e1d4'
                         key: {
@@ -4041,6 +7182,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: '968358537cd248cf9a5dad321fc5e54d'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'deal_lead_approval'
+                            value: 'cancelled'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '97140e42795a468583c4bb1035c6562c'
                         key: {
@@ -4049,11 +7201,103 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '975987f582cf464d8b75a8482d6eaad5'
+                        key: {
+                            sys_ui_section: {
+                                id: '704a2aef49ab433c8608078d877e0e05'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'duration_days'
+                            position: '5'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list'
+                        id: '97b1e0c0657a4c199a0902e74f567784'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '97d3b104ff164e9a9005488cb69b0d24'
                         key: {
                             name: 'x_2086130_aict_wall_clearance'
                             element: 'approved_by'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '9a12ad39cf544a60bc883eb934517840'
+                        key: {
+                            sys_ui_section: {
+                                id: '64b1288c6bfe4261990c6bb6372dbb19'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Triage'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'close_notes'
+                            position: '7'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '9a9be72671da45519e20a20979775791'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_issuer_name'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '9aa0dccdedde46e79606a5383e97fa11'
+                        key: {
+                            list_id: {
+                                id: '97b1e0c0657a4c199a0902e74f567784'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'triage_outcome'
                         }
                     },
                     {
@@ -4109,6 +7353,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: '9bdd4f76691c490c8d734f0027d91475'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'compliance_approval'
+                            value: 'skipped'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '9c6220ca00a540f097283863a103ca34'
                         key: {
@@ -4128,6 +7383,17 @@ declare global {
                             }
                             element: '.end_split'
                             position: '6'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '9c7ab76e96644006a8fe5cf0eabec2aa'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'state'
+                            value: 'expired'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -4184,6 +7450,32 @@ declare global {
                     },
                     {
                         table: 'sys_documentation'
+                        id: '9e26a05ef294493b98600314aa56d847'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_effective_to'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '9e36f58e9ccc48748782eb27774aae03'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'compliance_approval'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '9fb07a770b0d44ad8fa246c8a0925a4d'
+                        key: {
+                            document_key: '5436490501ea4c3885a00deaa8e3fae0'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
                         id: '9fc0462dfd814ecfbf26f004d50fdc9d'
                         key: {
                             name: 'x_2086130_aict_restricted_entity'
@@ -4201,11 +7493,37 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'a04904cfafa94ed7a017d9d5c54d7656'
+                        key: {
+                            document_key: '3662c3fac446489fbd04f7c4d884182e'
+                            variable: '1778a7480f20101091d0f00c97767e03'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'a0cdb66b8c1c4870997fa4c46e9d12d8'
                         key: {
                             name: 'x_2086130_aict_audit_log'
                             element: 'agent'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'a156367aa892456b822cc3fbf94da588'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_external_id'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'a1715a7eb1e54b9696fc32f8a38f3af2'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'triaged_at'
                             language: 'en'
                         }
                     },
@@ -4234,6 +7552,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy_action'
+                        id: 'a249cbc67cf347a8801a4f45dcd44915'
+                        key: {
+                            ui_policy: {
+                                id: 'e75cd550f0f74f4fa8c9709231d11c31'
+                                key: {
+                                    table: 'x_2086130_aict_breach_case'
+                                    short_description: 'Show the dismissal reason while a case is open or once it was dismissed'
+                                }
+                            }
+                            field: 'dismissal_reason'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'a2b66317bcaf4cf9add7904a25eef657'
                         key: {
@@ -4242,11 +7574,42 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'a350b028131544d1910ba5a142d5a0ed'
+                        key: {
+                            document_key: 'ccbc605cd4c944a4b63535cae4de23ae'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
+                        }
+                    },
+                    {
                         table: 'sys_ui_policy'
                         id: 'a45e9d2b73ee46c0bf9827a103696aa3'
+                        deleted: true
                         key: {
                             table: 'x_2086130_aict_wall_clearance'
                             short_description: 'Hide the expiry until a deal is selected'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'a5492c5f10df4912a93ff37df5489a8e'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f29658b74b884e7995c1d6a64a2bc2c8'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Detection'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'match_confidence'
+                            position: '2'
                         }
                     },
                     {
@@ -4269,6 +7632,14 @@ declare global {
                             }
                             element: 'violation_type'
                             position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'a5d73bead1fa48ef812ef28a147762a0'
+                        key: {
+                            document_key: '3662c3fac446489fbd04f7c4d884182e'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
                         }
                     },
                     {
@@ -4305,6 +7676,28 @@ declare global {
                     },
                     {
                         table: 'sys_ui_element'
+                        id: 'a7ea6d6614aa47e992e527e11d236080'
+                        key: {
+                            sys_ui_section: {
+                                id: '87978c32d8f64902817d25ad2f201710'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Audit entries'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '12M.x_2086130_aict_breach_case.x_2086130_aict_audit_log.breach_case'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
                         id: 'a86d996ed88c4e7199e11f375dcbfd66'
                         key: {
                             sys_ui_section: {
@@ -4323,6 +7716,60 @@ declare global {
                             }
                             element: '.begin_split'
                             position: '1'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'a890f866947b424bba970522462748f3'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'valid_from'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'a8b3c231784d4af79b16de094971695b'
+                        key: {
+                            list_id: {
+                                id: '97b1e0c0657a4c199a0902e74f567784'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'state'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'a9272c326e5d48dc9d80c4d2b5a6fc52'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bcbd7f2f271c434881a6b297e0273697'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Approval'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '6'
                         }
                     },
                     {
@@ -4353,14 +7800,66 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: 'aa5be28de3704caf8139e1c732e09b39'
+                        deleted: true
                         key: {
                             name: 'x_2086130_aict_wall_clearance'
                             element: 'wall_cross_expires'
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'ab0c59a3b3e34e0583a72cf62dd50491'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c1418c6e50324c73ae4752b62bf00be9'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'triage_outcome'
+                            position: '11'
+                        }
+                    },
+                    {
+                        table: 'ua_table_licensing_config'
+                        id: 'aba74b45d5574a9eb6a7cdaca4251c29'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                        }
+                    },
+                    {
+                        table: 'sys_transform_entry'
+                        id: 'ac3e97aeab12482cba55234f23972ab0'
+                        key: {
+                            map: '30e508b5e5264f86b6c9f6e671dbe6bd'
+                            target_field: 'aliases'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_action_role'
+                        id: 'ad94d6f92eee4ffa840cc27d0e7710b5'
+                        key: {
+                            sys_ui_action: '123ba8ec9e7b4e6d9388a205a6087e25'
+                            sys_user_role: {
+                                id: '1ba7372894804ec5a6a2e8132ed2c0f3'
+                                key: {
+                                    name: 'x_2086130_aict.compliance_officer'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_ui_policy_action'
                         id: 'add7483088b546a797b62263a6d68a35'
+                        deleted: true
                         key: {
                             ui_policy: {
                                 id: '43cbea2d562543ed88c6f0996e0b4dfa'
@@ -4383,6 +7882,15 @@ declare global {
                                     name: 'x_2086130_aict.admin'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'aeb12307e26344baa75f4c8b417a0178'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_issuer_name'
+                            language: 'en'
                         }
                     },
                     {
@@ -4447,6 +7955,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy'
+                        id: 'b0655ac4da6a4b139b3c082bf8805107'
+                        key: {
+                            table: 'x_2086130_aict_breach_case'
+                            short_description: 'Closed cases are read-only'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: 'b0bff16c43674f38adebb5ef2ff19713'
                         key: {
@@ -4465,6 +7981,33 @@ declare global {
                         key: {
                             name: 'x_2086130_aict_audit_log'
                             element: 'redacted_excerpt'
+                        }
+                    },
+                    {
+                        table: 'sys_transform_entry'
+                        id: 'b1447d0d5aaf4de4ae5f183b367c897d'
+                        key: {
+                            map: '30e508b5e5264f86b6c9f6e671dbe6bd'
+                            target_field: 'ticker'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'b148dc608a044f98939a5b8fd683aba4'
+                        key: {
+                            name: 'x_2086130_aict_restricted_entity'
+                            element: 'external_id'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'b1b1c7e9abba4f2e9a0ab83649e84813'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'dismissal_reason'
+                            value: 'other'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -4507,6 +8050,28 @@ declare global {
                             name: 'x_2086130_aict_agent'
                             element: 'description'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'b3abf0a108e0404f9e88b7b151db6adc'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bcbd7f2f271c434881a6b297e0273697'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Approval'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'deal_lead_approval'
+                            position: '4'
                         }
                     },
                     {
@@ -4585,11 +8150,56 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: 'b69abea003a142a081f64a2949ea63dd'
+                        key: {
+                            list_id: {
+                                id: '97b1e0c0657a4c199a0902e74f567784'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'priority'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: 'b6a183b058b34a0eb303caf54e802d00'
                         key: {
                             document_key: 'b476dadb3a3c464e913e9886955c5dce'
                             variable: 'ff06ab840f20101091d0f00c97767e6d'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'b72a8bb9165e4683a30c75ce4879fb8f'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c1418c6e50324c73ae4752b62bf00be9'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'agent'
+                            position: '2'
                         }
                     },
                     {
@@ -4604,6 +8214,7 @@ declare global {
                     {
                         table: 'sys_ui_policy_action'
                         id: 'b7455d758638438daecf77a21f0df45d'
+                        deleted: true
                         key: {
                             ui_policy: {
                                 id: 'da03ac90ad6246fea27a5ffab6eb4c08'
@@ -4613,6 +8224,20 @@ declare global {
                                 }
                             }
                             field: 'wall_cross_expires'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: 'b7dbe2c4459147c4ac786fbf37857e51'
+                        key: {
+                            ui_policy: {
+                                id: '8376d5a801e64b4a863da722e8e2964a'
+                                key: {
+                                    table: 'x_2086130_aict_wall_crossing'
+                                    short_description: 'Submitted requests are read-only'
+                                }
+                            }
+                            field: 'justification'
                         }
                     },
                     {
@@ -4685,6 +8310,43 @@ declare global {
                     },
                     {
                         table: 'sys_ui_list_element'
+                        id: 'ba38e91c379641ba8509d18e1279d68d'
+                        key: {
+                            list_id: {
+                                id: '97b1e0c0657a4c199a0902e74f567784'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'violation_type'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: 'ba76b191917c40708848871507b26420'
+                        key: {
+                            ui_policy: {
+                                id: '1bdd5c2d6ae248ebb05c64804c8c1bee'
+                                key: {
+                                    table: 'x_2086130_aict_wall_crossing'
+                                    short_description: 'Hide workflow fields on a new request'
+                                }
+                            }
+                            field: 'valid_from'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
                         id: 'baaa173688a949c5a9c179a4da3be207'
                         key: {
                             list_id: {
@@ -4740,6 +8402,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: 'bb4f69b1b87c47f6b5a26e75e8ea89d1'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'match_method'
+                            value: 'none'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'bbe72d6528fb4b5a9cea614d2911537e'
                         key: {
@@ -4780,6 +8453,21 @@ declare global {
                     },
                     {
                         table: 'sys_ui_section'
+                        id: 'bcbd7f2f271c434881a6b297e0273697'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            caption: 'Approval'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
                         id: 'bcd673fb9a4a4a17b6f2ce123d970e98'
                         key: {
                             name: 'x_2086130_aict_restricted_entity'
@@ -4800,6 +8488,20 @@ declare global {
                             name: 'x_2086130_aict_restricted_entity'
                             element: 'effective_from'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: 'be0717b068094248bf47609d7006ea17'
+                        key: {
+                            ui_policy: {
+                                id: 'b0655ac4da6a4b139b3c082bf8805107'
+                                key: {
+                                    table: 'x_2086130_aict_breach_case'
+                                    short_description: 'Closed cases are read-only'
+                                }
+                            }
+                            field: 'dismissal_reason'
                         }
                     },
                     {
@@ -4827,6 +8529,28 @@ declare global {
                             id: '82b67f7e24844378ab0f001d14391127'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
                             field: 'script'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'bf603e32a02849d290e386214a397a76'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c1418c6e50324c73ae4752b62bf00be9'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'assignment_group'
+                            position: '9'
                         }
                     },
                     {
@@ -4887,11 +8611,35 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: 'c083cbab7a2a4abab1bed0bf28a4f441'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'violation_type'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: 'c13969dd97104cc9a2aaf4126bf7a0a6'
                         key: {
                             document_key: '1fd9c545c9bd46588fd45ad89b9a4fee'
                             variable: '42f2564b73031300440211d8faf6a777'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: 'c1418c6e50324c73ae4752b62bf00be9'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            caption: 'Case'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
                         }
                     },
                     {
@@ -4948,6 +8696,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_transform_entry'
+                        id: 'c23ab95c9a044d3597ab62bf326782d9'
+                        key: {
+                            map: '30e508b5e5264f86b6c9f6e671dbe6bd'
+                            target_field: 'deal_code_name'
+                        }
+                    },
+                    {
                         table: 'sys_ui_list_element'
                         id: 'c2a3c2eddad247368123f7666f220c40'
                         key: {
@@ -4968,6 +8724,59 @@ declare global {
                                 }
                             }
                             element: 'violation_type'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'c36acbd7fbaf4b548bb8f08b763d77dc'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'closed_reason'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'c39d31e9b08648a286db02eaa557aa2e'
+                        key: {
+                            sys_ui_section: {
+                                id: '704a2aef49ab433c8608078d877e0e05'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '6'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: 'c3a05145d3394427b971ae59ff26e5ec'
+                        key: {
+                            ui_policy: {
+                                id: '1bdd5c2d6ae248ebb05c64804c8c1bee'
+                                key: {
+                                    table: 'x_2086130_aict_wall_crossing'
+                                    short_description: 'Hide workflow fields on a new request'
+                                }
+                            }
+                            field: 'closed_reason'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'c415b6e23af1411bb0faca87c7b840ce'
+                        key: {
+                            document_key: '1d5cf83ecee14096a0055dad3b26d4c9'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
                         }
                     },
                     {
@@ -4998,6 +8807,22 @@ declare global {
                                 }
                             }
                             sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'c546f513c9634f7d975ab49de37e867e'
+                        key: {
+                            document_key: '5436490501ea4c3885a00deaa8e3fae0'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'c57424ff0ed4457c98d7d4ee32f54d29'
+                        key: {
+                            document_key: 'a43ecb423cca40eda9f9c6c685aba28e'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
                         }
                     },
                     {
@@ -5046,12 +8871,64 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'c70f409dc8f24f7cb4e037fc654107a7'
+                        key: {
+                            sys_ui_section: {
+                                id: '704a2aef49ab433c8608078d877e0e05'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'justification'
+                            position: '11'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'c728369ff93e45a1887f043f4be5e11e'
+                        key: {
+                            name: 'x_2086130_aict_restricted_entity'
+                            element: 'last_synced'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'c7320a08d3c94b158c5db072553abe9e'
                         key: {
                             name: 'x_2086130_aict_restricted_entity'
                             element: 'active'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'c7a765304898474eb49a8f56a8983626'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bcbd7f2f271c434881a6b297e0273697'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Approval'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'deal'
+                            position: '1'
                         }
                     },
                     {
@@ -5096,11 +8973,55 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_form_section'
+                        id: 'c8b03f7d2a8442b7a798095bcf1ed644'
+                        key: {
+                            sys_ui_form: {
+                                id: '1b90830ebafc40b0bb152a58505e76c6'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '64b1288c6bfe4261990c6bb6372dbb19'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Triage'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'c8bd4e7154fb45149dfead34f732f731'
                         key: {
                             name: 'x_2086130_aict_audit_log'
                             element: 'decision'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'c9463264fa524881bc6255d63318d0fb'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'violation_type'
+                            value: 'restricted_ticker'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -5110,6 +9031,14 @@ declare global {
                             name: 'x_2086130_aict_agent'
                             element: 'status'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'c9cd19beff3040b1a5cca132e2996109'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'valid_from'
                         }
                     },
                     {
@@ -5144,6 +9073,22 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice_set'
+                        id: 'ca2e35dbda494dfc8053cf3cc93c0ff7'
+                        key: {
+                            name: 'x_2086130_aict_restricted_entity'
+                            element: 'source'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'ca75cc5fc6ca4eb983672e6fc29adef2'
+                        key: {
+                            document_key: 'e22a6da0a2bc48aa91cbdeb2b06e41b5'
+                            variable: '989d9e235324220002c6435723dc3484'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'caa22e1db78440149bef000019876231'
                         key: {
@@ -5159,6 +9104,14 @@ declare global {
                             id: 'bd6d324af09048b089f441ebcd4f0d61'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
                             field: 'script'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'cab5fadeeb574df4b1c4c56dff4cf1ab'
+                        key: {
+                            document_key: 'a11ca34cc5894f25895627ef2cda78c0'
+                            variable: '42f2564b73031300440211d8faf6a777'
                         }
                     },
                     {
@@ -5192,6 +9145,58 @@ declare global {
                             }
                             element: 'description'
                             position: '10'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'cb6c7e43ee3a4765ae518b8a0980a446'
+                        key: {
+                            sys_ui_section: {
+                                id: '64b1288c6bfe4261990c6bb6372dbb19'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Triage'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'triaged_by'
+                            position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_transform_entry'
+                        id: 'cb9cb8a5a8b04281957c488b9acffcb6'
+                        key: {
+                            map: '30e508b5e5264f86b6c9f6e671dbe6bd'
+                            target_field: 'issuer_name'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'cbf9c76ebf0442a3886a1042958aed49'
+                        key: {
+                            sys_ui_section: {
+                                id: '704a2aef49ab433c8608078d877e0e05'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'valid_from'
+                            position: '8'
                         }
                     },
                     {
@@ -5283,6 +9288,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: 'cfbeabfcad944dbabd58b91d9a87777d'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_aliases'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: 'cfe57ca8435f4dfeb5b783b5fbae59e0'
                         key: {
@@ -5296,6 +9310,27 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: 'cff518f64b914995ad1eec29fd47ad2c'
+                        key: {
+                            sys_ui_action: '4d69f6a4de094246830c3bfdfa82fbfb'
+                            sys_user_role: {
+                                id: '1ba7372894804ec5a6a2e8132ed2c0f3'
+                                key: {
+                                    name: 'x_2086130_aict.compliance_officer'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'd01e43a668a049a184de1c7c8893fbc7'
+                        key: {
+                            document_key: 'a43ecb423cca40eda9f9c6c685aba28e'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: 'd148f4723a514dd7aeb3ba0ded838059'
                         key: {
@@ -5306,6 +9341,14 @@ declare global {
                                     name: 'x_2086130_aict.compliance_officer'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'd1932f0fa1944349af2ff4022dfeeb7b'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'agent'
                         }
                     },
                     {
@@ -5370,6 +9413,100 @@ declare global {
                                 }
                             }
                             element: 'active'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'd31c597086074e73a4f58807453bf3ff'
+                        key: {
+                            list_id: {
+                                id: '40bba9ec6277447ea8c4945fb2e68249'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'valid_from'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'd3252b9cecb34813b53dfdea8af262e9'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'match_method'
+                            value: 'descriptor_context'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: 'd3670d7ac10a4bb8a8efcde1b685d276'
+                        key: {
+                            sys_ui_form: {
+                                id: '6004fc3f54b243fd82299c2ec2a2fc0d'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '704a2aef49ab433c8608078d877e0e05'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: 'd40e36396ada46b686f80938d50c8c66'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'compliance_approval'
+                        }
+                    },
+                    {
+                        table: 'sys_transform_entry'
+                        id: 'd4106c8e800141b5b1a1820c390f28a6'
+                        key: {
+                            map: '30e508b5e5264f86b6c9f6e671dbe6bd'
+                            target_field: 'effective_to'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'd4940dc52de24a3899968ffa56c7cae6'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'compliance_approval'
+                            value: 'approved'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -5476,6 +9613,25 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: 'd88700076343403d8086c6a35fe29e6d'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'deal_lead_approval'
+                            value: 'skipped'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'd891c1d290fa4bfeb11ccaffa2411a02'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'breach_count'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: 'd8a06a1d8e5b4efc90c23961f2a005ed'
                         key: {
@@ -5511,6 +9667,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'd8e2b12ffa364017ae2dc1d40cd58e34'
+                        key: {
+                            document_key: 'ccbc605cd4c944a4b63535cae4de23ae'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: 'd9dc6d47cc0e4a6ebf16c6f99261e071'
                         key: {
@@ -5535,9 +9699,18 @@ declare global {
                     {
                         table: 'sys_ui_policy'
                         id: 'da03ac90ad6246fea27a5ffab6eb4c08'
+                        deleted: true
                         key: {
                             table: 'x_2086130_aict_wall_clearance'
                             short_description: 'A wall-crossing must have an expiry'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'da6253bcdc7e48519c2620decd4e2ac2'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_deal_code_name'
                         }
                     },
                     {
@@ -5663,6 +9836,58 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'dc8de94c0f3c429e87317fc5807927ed'
+                        key: {
+                            sys_ui_section: {
+                                id: '704a2aef49ab433c8608078d877e0e05'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '89ee19f7550240dfb77e219fb6200e37'
+                            position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'dc9150da9ed1430597d3bc9e0acec65d'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bcbd7f2f271c434881a6b297e0273697'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Approval'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'deal_lead'
+                            position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'dcc8660480014c51bd3eb64f866d1443'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'matched_entity'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'dd1137a551b140fda3690b57f21dcf0b'
                         key: {
@@ -5731,6 +9956,25 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_index'
+                        id: 'de3db2ce4b424285b2970db0f8f2458b'
+                        key: {
+                            logical_table_name: 'x_2086130_aict_breach_case'
+                            col_name_string: 'agent,matched_entity'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'de47112331a14c52b1ff22929ff3bdd7'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'dismissal_reason'
+                            value: 'benign_context'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: 'de506e6c1d5744099057143154311881'
                         key: {
@@ -5764,6 +10008,52 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'e05623f42b3f44f494cdf0227b1b7a0e'
+                        key: {
+                            document_key: 'a43ecb423cca40eda9f9c6c685aba28e'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
+                        }
+                    },
+                    {
+                        table: 'sys_atf_test_suite_test'
+                        id: 'e08679fa1a8d4790b7f7c3f1e1f88250'
+                        key: {
+                            test_suite: 'e074f8d25f944972b1a1331ce32b9ce1'
+                            test: '3cf8986efe124379a68b35faf8a13554'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'e0df185eaa744722a321ad3da8c04cca'
+                        key: {
+                            sys_ui_section: {
+                                id: '704a2aef49ab433c8608078d877e0e05'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'state'
+                            position: '7'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'e142fa9becf144dead82b7359b2063d0'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'violation_type'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: 'e152cd02afed47a6b4aeff175b68e2c1'
                         key: {
@@ -5782,6 +10072,30 @@ declare global {
                         key: {
                             document_key: '32e59778e9c84fdb8e0de61397bb362f'
                             variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
+                        }
+                    },
+                    {
+                        table: 'sys_transform_entry'
+                        id: 'e1b5c3a32da44ff79b74db829b046295'
+                        key: {
+                            map: '30e508b5e5264f86b6c9f6e671dbe6bd'
+                            target_field: 'effective_from'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'e1d7480413db446e99fa3ecc5796ab36'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_external_id'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'e2294323c5b5422b941f35c1e923f15f'
+                        key: {
+                            document_key: '3662c3fac446489fbd04f7c4d884182e'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
                         }
                     },
                     {
@@ -5804,6 +10118,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy_action'
+                        id: 'e33840c2989c4ecd8e748c184c74c0f4'
+                        key: {
+                            ui_policy: {
+                                id: '8376d5a801e64b4a863da722e8e2964a'
+                                key: {
+                                    table: 'x_2086130_aict_wall_crossing'
+                                    short_description: 'Submitted requests are read-only'
+                                }
+                            }
+                            field: 'user'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: 'e3cd7d45599640bc92b95550f85c264e'
                         key: {
@@ -5823,6 +10151,51 @@ declare global {
                             }
                             element: 'effective_from'
                             position: '8'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'e3d5aa2d4d664c949d75a4b373b4b575'
+                        key: {
+                            sys_ui_section: {
+                                id: 'c1418c6e50324c73ae4752b62bf00be9'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '6'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'e4b7ae0d56a041f2bfcc7717ec12dc3c'
+                        key: {
+                            list_id: {
+                                id: '6490cd7701dc49f994681e3265218e32'
+                                key: {
+                                    name: 'x_2086130_aict_audit_log'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'x_2086130_aict_breach_case'
+                                }
+                            }
+                            element: 'sys_created_on'
                         }
                     },
                     {
@@ -5887,11 +10260,73 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'e71ba35920fd44f5874a628957f51687'
+                        key: {
+                            sys_ui_section: {
+                                id: 'f29658b74b884e7995c1d6a64a2bc2c8'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Detection'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy'
+                        id: 'e75cd550f0f74f4fa8c9709231d11c31'
+                        key: {
+                            table: 'x_2086130_aict_breach_case'
+                            short_description: 'Show the dismissal reason while a case is open or once it was dismissed'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: 'e7af2857b1e4474398c0e9b9325a83e4'
                         key: {
                             document_key: '30e106c881284c83a80c99f94b1ad002'
                             variable: 'ff06ab840f20101091d0f00c97767e6d'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'e82f9d5128bf4a31b2f83532fdef6dbf'
+                        key: {
+                            list_id: {
+                                id: '97b1e0c0657a4c199a0902e74f567784'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'agent'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'e832559c50084be29efb8bc4d5a0ec7e'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'breach_count'
+                            language: 'en'
                         }
                     },
                     {
@@ -5912,6 +10347,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'par_dashboard_visibility'
+                        id: 'e967d2dba4eb4352ab225a91330dbc79'
+                        key: {
+                            dashboard: '656b4fce8d9945f19187a4fbc5fa55af'
+                            experience: '08c73d60537101100834ddeeff7b1287'
+                        }
+                    },
+                    {
                         table: 'sys_index'
                         id: 'e9d1ec60ae2c40719e3ca5fda03c6deb'
                         key: {
@@ -5925,6 +10368,37 @@ declare global {
                         key: {
                             document_key: 'b476dadb3a3c464e913e9886955c5dce'
                             variable: '98c44875ffa033008d3f5d9ad53bf1fa'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'ea7ce5ba11394c43af326c852c66d311'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'deal_lead_approval'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_atf_test_suite_test'
+                        id: 'eb1c5e6cd04146b1abbf01ded98141df'
+                        key: {
+                            test_suite: 'e074f8d25f944972b1a1331ce32b9ce1'
+                            test: 'ec9bb18fd99e46e6beb0d4ad5cc05766'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: 'ebb6ef7b4f604a59888f4eea6baa4c1a'
+                        key: {
+                            ui_policy: {
+                                id: 'b0655ac4da6a4b139b3c082bf8805107'
+                                key: {
+                                    table: 'x_2086130_aict_breach_case'
+                                    short_description: 'Closed cases are read-only'
+                                }
+                            }
+                            field: 'priority'
                         }
                     },
                     {
@@ -5972,11 +10446,49 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'ec2024b55a0046a393a0833cf4fa12cd'
+                        key: {
+                            sys_ui_section: {
+                                id: '704a2aef49ab433c8608078d877e0e05'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Request'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '1'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'ec35f4628db4429ca2ccb841aa55f55c'
                         key: {
                             name: 'x_2086130_aict_restricted_entity'
                             element: 'list_type'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: 'ec4570203f2d42ef9f2d8d9e4f716fe8'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'deal_lead_approval'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'ec583bcb01ef475090d70a3640d7c1c4'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'number'
                         }
                     },
                     {
@@ -5988,11 +10500,29 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: 'ed9d3a68f0d2469c80eb7f64adcdd5f6'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'first_breach'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'edc79fb75c58417284ed9101516abeba'
                         key: {
                             name: 'x_2086130_aict_audit_log'
                             element: 'content_hash'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'ede16ef367a349788b48e221c55745b5'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_deal_code_name'
+                            language: 'en'
                         }
                     },
                     {
@@ -6002,6 +10532,17 @@ declare global {
                             name: 'x_2086130_aict_agent'
                             element: 'wall_side'
                             value: 'public'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'ef4d78c579d14ba7aba259a2c43bbcd4'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'state'
+                            value: 'revoked'
                             language: 'en'
                             dependent_value: 'NULL'
                         }
@@ -6023,11 +10564,72 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: 'efd9c61cfdb0438cbdef000bcb11b6f8'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'deal_lead_approval'
+                            value: 'not_requested'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'eff3604644cd47689de32ddce3f5c6db'
+                        key: {
+                            sys_ui_section: {
+                                id: '64b1288c6bfe4261990c6bb6372dbb19'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Triage'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'work_notes'
+                            position: '8'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'f02f3cfb8c794f6d9afbc89f3025b26f'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'state'
+                            value: 'active'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'f032bcbbdc344c4fb383edfc92ef46fb'
+                        key: {
+                            document_key: 'ccbc605cd4c944a4b63535cae4de23ae'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: 'f040d4e9f0c24b7a904208999d2d62ea'
                         key: {
                             document_key: '32e59778e9c84fdb8e0de61397bb362f'
                             variable: '1778a7480f20101091d0f00c97767e03'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'f055822405ad49d7bc440dfa4e64f90b'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'NULL'
+                            language: 'en'
                         }
                     },
                     {
@@ -6051,6 +10653,17 @@ declare global {
                                 }
                             }
                             element: 'deal_lead'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'f0dcec87e7cd4e4a98ed64948f641015'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'dismissal_reason'
+                            value: 'wrong_entity'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -6108,9 +10721,33 @@ declare global {
                     {
                         table: 'sys_dictionary'
                         id: 'f1f2f3ba708941c5b9c2778040b6435d'
+                        deleted: true
                         key: {
                             name: 'x_2086130_aict_wall_clearance'
                             element: 'wall_cross_deal'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'f2820e213b72488781d47c6ac5e2d4b2'
+                        key: {
+                            document_key: 'ccbc605cd4c944a4b63535cae4de23ae'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: 'f29658b74b884e7995c1d6a64a2bc2c8'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            caption: 'Detection'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
                         }
                     },
                     {
@@ -6152,8 +10789,31 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'f3dfcb39bc0c44fbb42ae903dcfcec30'
+                        key: {
+                            sys_ui_section: {
+                                id: '64b1288c6bfe4261990c6bb6372dbb19'
+                                key: {
+                                    name: 'x_2086130_aict_breach_case'
+                                    caption: 'Triage'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'dismissal_reason'
+                            position: '2'
+                        }
+                    },
+                    {
                         table: 'sys_ui_section'
                         id: 'f437f664e5b740208741181731570998'
+                        deleted: true
                         key: {
                             name: 'x_2086130_aict_wall_clearance'
                             caption: 'Wall-crossing'
@@ -6228,6 +10888,17 @@ declare global {
                     },
                     {
                         table: 'sys_choice'
+                        id: 'f5e3ba45d0664a24a910767a4d861d66'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'state'
+                            value: 'requested'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
                         id: 'f62ca25e2c514044b768cf04279d57ef'
                         key: {
                             name: 'x_2086130_aict_audit_log'
@@ -6235,6 +10906,15 @@ declare global {
                             value: 'fuzzy'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'f660d1bf1c6846398d4aae1d64235aa4'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_effective_from'
+                            language: 'en'
                         }
                     },
                     {
@@ -6291,6 +10971,44 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_number'
+                        id: 'f809228a0ae4481e90d47a31e8eb96da'
+                        key: {
+                            category: 'x_2086130_aict_wall_crossing'
+                            prefix: 'SWX'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'f830cf6752314ddfa3d849e1afb28803'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'dismissal_reason'
+                            value: 'public_information'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'f8b0bf4220cd490dac6ac92c63053fb8'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'compliance_approval'
+                            value: 'requested'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'f8c00ae2127d4b14a71eb40ccf1c42cc'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_descriptors'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'f90a58f723b64032baa6f144af953deb'
                         key: {
@@ -6337,10 +11055,19 @@ declare global {
                     {
                         table: 'sys_documentation'
                         id: 'fa435a4eb5824790b579d71e3754c62a'
+                        deleted: true
                         key: {
                             name: 'x_2086130_aict_wall_clearance'
                             element: 'wall_cross_deal'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'fa5ba6a76dc84c5f92facd03103d02b6'
+                        key: {
+                            document_key: '5436490501ea4c3885a00deaa8e3fae0'
+                            variable: '1778a7480f20101091d0f00c97767e03'
                         }
                     },
                     {
@@ -6380,11 +11107,58 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: 'fcb7bd3d95ae498daf74f10ab03ad6c8'
+                        key: {
+                            name: 'x_2086130_aict_restricted_import'
+                            element: 'u_ticker'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: 'fcc7dd11cf18449399ace6a37bd708dc'
                         key: {
                             document_key: '32e59778e9c84fdb8e0de61397bb362f'
                             variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'fd346627ab10402e8503002042af01f1'
+                        key: {
+                            name: 'x_2086130_aict_wall_crossing'
+                            element: 'NULL'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'fd45f340c86046bdb2d9a34e36d4a5f6'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'dismissal_reason'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'fd569fa081574036a1be3df309875873'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bcbd7f2f271c434881a6b297e0273697'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Approval'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '3'
                         }
                     },
                     {
@@ -6418,6 +11192,36 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'fe79fdb690b4450e80df81ad90f47c35'
+                        key: {
+                            document_key: '3662c3fac446489fbd04f7c4d884182e'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'fe828e4258a04d2695cdde74e765b1ce'
+                        key: {
+                            sys_ui_section: {
+                                id: 'bcbd7f2f271c434881a6b297e0273697'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    caption: 'Approval'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '12M.x_2086130_aict_wall_crossing.sysapproval_approver.document_id'
+                            position: '8'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'feca7ca9896b42a5b79762e88ba20f0c'
                         key: {
@@ -6432,6 +11236,29 @@ declare global {
                             name: 'x_2086130_aict_audit_log'
                             element: 'user'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'ff21e3c4320549da979ed714c16140af'
+                        key: {
+                            list_id: {
+                                id: '40bba9ec6277447ea8c4945fb2e68249'
+                                key: {
+                                    name: 'x_2086130_aict_wall_crossing'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'state'
                         }
                     },
                     {
@@ -6464,6 +11291,17 @@ declare global {
                             name: 'x_2086130_aict_audit_log'
                             element: 'match_method'
                             value: 'none'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'ffe64dcc7ed548399c26a28757f61d0f'
+                        key: {
+                            name: 'x_2086130_aict_breach_case'
+                            element: 'dismissal_reason'
+                            value: 'test_traffic'
                             language: 'en'
                             dependent_value: 'NULL'
                         }

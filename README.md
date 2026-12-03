@@ -10,7 +10,7 @@ immutable audit trail, meters token spend and quarantines misbehaving agents.
 | Path | Contents |
 |---|---|
 | `src/fluent/roles.now.ts` | `admin`, `compliance_officer`, `agent_executor` (no role contains another) |
-| `src/fluent/tables.now.ts` | AI Agent, Restricted List Entity, Wall Clearance, AI Audit Log |
+| `src/fluent/tables.now.ts` | AI Agent, Restricted List Entity, Wall Clearance, AI Audit Log, Wall-Crossing, Breach Case (extends task), import staging table |
 | `src/fluent/acls.now.ts` | 23 table and field ACLs |
 | `src/fluent/notifications.now.ts` | Two recipient groups and four event-driven email notifications (bodies in `src/email/*.html`) |
 | `src/fluent/integrations.now.ts` | REST Message for the semantic classifier endpoint |
@@ -18,10 +18,15 @@ immutable audit trail, meters token spend and quarantines misbehaving agents.
 | `src/fluent/business-rules.now.ts` | Audit immutability, breach breaker (sync), token budget monitor (async), agent status guard/events, restricted list normalisation |
 | `src/fluent/navigation.now.ts` | "Sentinel-Wall" application menu and its modules, role-gated to match the table ACLs |
 | `src/fluent/forms.now.ts` | Form and list layouts for all four tables, plus UI policies (wall-crossing fields, quarantine details, detection fields) |
-| `src/fluent/tests.now.ts` | ATF regression suite "Sentinel-Wall Regression" (5 server-side tests) |
+| `src/fluent/tests.now.ts` | ATF regression suite "Sentinel-Wall Regression" (9 server-side tests) |
+| `src/fluent/wall-crossing.now.ts` | Wall-crossing approval flow, its business rules, hourly expiry job, revoke / cancel buttons |
+| `src/fluent/breach-cases.now.ts` | Breach case triage buttons (start review, confirm, dismiss as false positive, escalate) |
+| `src/fluent/dashboard.now.ts` | "Sentinel-Wall Control Room" Platform Analytics dashboard |
+| `src/fluent/restricted-list-import.now.ts` | Restricted-list feed: data sources, transform map, daily scheduled import |
 | `src/fluent/script-includes.now.ts` | Script include bindings, system properties, cross-scope privilege, seed fix script |
 | `src/fluent/generated/keys.ts` | Now.ID to sys_id registry. Generated, **must stay committed** |
-| `src/server/*.js` | `AIControlTowerBroker`, `MNPIWallValidator`, `MNPISemanticClassifier`, `SeedDemoData` |
+| `src/server/*.js` | `AIControlTowerBroker`, `MNPIWallValidator`, `MNPISemanticClassifier`, `BreachCaseManager`, `WallCrossingService`, `RestrictedListSync`, `SeedDemoData` |
+| `samples/restricted-list-sample.csv` | Fictional feed file for trying the import |
 | `.github/workflows/servicenow-cicd.yml` | Build, deploy to TEST, optional ATF gate, App Repo publish |
 
 ## Getting started
@@ -35,7 +40,7 @@ npm run deploy       # installs on the authenticated instance
 
 Then, on a non-production instance, run the fix script **Sentinel-Wall - Seed Demo Data**
 (System Definition > Fix Scripts) to load fictional deals, agents and clearances and
-replay 16 sample interactions through the broker.
+replay 17 sample interactions through the broker (which opens breach cases) and triage a few of the cases.
 
 ## Calling the broker
 
@@ -63,7 +68,7 @@ access request, because the script include uses caller restriction.
 |---|---|---|
 | Public | any | Block (redact on responses) |
 | Private | Private / Above the wall | Allow |
-| Private | Public, wall-crossed for that deal, not expired | Allow |
+| Private | Public, with an active, unexpired wall-crossing for that deal (one person can hold several) | Allow |
 | Private | Public otherwise, or no clearance on file | Block |
 
 A not-permitted hit blocks only when its match confidence reaches
@@ -118,6 +123,80 @@ To enable on an instance:
 A semantic hit has no span to redact, so a matching model response is blocked whole
 rather than redacted. The audit log records `semantic_checked` on every row the model saw.
 
+## Compliance workflow
+
+### Breach cases
+
+Every barrier violation (`mnpi_wall_breach`, `restricted_ticker`) lands on a **Breach Case**
+(extends `task`, prefix `SWC`) assigned to *Sentinel-Wall Control Room*. Repeat breaches by
+the same agent on the same restricted entity are added to the open case (`breach_count`,
+strongest match kept) instead of opening new ones. The audit row carries the case
+reference from the moment it is written, so the audit log stays write-once.
+
+Triage buttons on the case (compliance officers only):
+
+| Button | Result |
+|---|---|
+| Start review | Work in Progress, assigned to you |
+| Confirm breach | Close notes required. Outcome *confirmed*, Closed Complete |
+| Dismiss as false positive | Dismissal reason and close notes required. Outcome *false_positive*, Closed Skipped |
+| Escalate | Priority 1, reassigned to *Sentinel-Wall Compliance Escalations*, who are emailed |
+
+Dismissals keep the case's match method and confidence. The dashboard's *Triage and tuning*
+tab plots outcome by match method, which is the evidence for raising
+`x_2086130_aict.match.block_threshold` or tightening a deal's descriptors.
+
+### Wall-crossings
+
+Crossings are their own table (`SWX` numbers): one row per person per deal, so a person can
+be over the wall for several deals at once. The validator honours a crossing only while it is
+`active` and before `expires`.
+
+1. **Request** (Sentinel-Wall > Request a Wall-Crossing, open to everyone signed in): the
+   requester types the code name they were given, a justification and the days needed
+   (capped by `x_2086130_aict.crossing.max_days`, default 30). The restricted list is never
+   browsable; the code name is resolved in system context and an unknown name is accepted
+   exactly like a real one, so the form cannot be used to probe the list.
+2. **Flow "Sentinel-Wall - Wall-crossing approval"**: the deal lead approves first (skipped if
+   the name matched nothing or the deal has no lead), then the Control Room group. Each step
+   auto-rejects after 3 days.
+3. **Activation**: on final approval the crossing becomes active with `valid_from` / `expires`
+   stamped. A request that never matched a deal cannot be activated.
+4. **End**: an hourly job marks lapsed crossings expired; Compliance can revoke early;
+   the requester can cancel while pending. Closed crossings can never be reopened.
+
+The person on the request is emailed when it becomes active, is rejected, revoked or expires.
+
+### Restricted-list import
+
+| Component | Name |
+|---|---|
+| Staging table | `x_2086130_aict_restricted_import` |
+| Data sources | *Sentinel-Wall Restricted List Feed (HTTPS)* (scheduled), *... Upload (CSV)* (manual) |
+| Transform map | *Sentinel-Wall Restricted List Import*, coalesce on `deal_code_name` |
+| Schedule | *Sentinel-Wall Restricted List - daily sync*, 05:00, **inactive** until configured |
+
+CSV columns: `external_id, deal_code_name, issuer_name, ticker, aliases, descriptors,
+list_type, deal_type, effective_from, effective_to` (see `samples/restricted-list-sample.csv`).
+Rows from the feed are marked `source = feed`. After each run, feed entries missing from the
+file are deactivated, with two safeguards because a shrinking list fails open: an import with
+no valid rows removes nothing, and a run that would remove more than
+`x_2086130_aict.import.max_removal_pct` (default 20%) of feed entries removes nothing and
+emails the Control Room. Manual entries are never touched.
+
+To go live: set the feed URL (and credentials) on the HTTPS data source, then activate the
+scheduled import. To try it: attach the sample CSV to the Upload data source and use
+*Load All Records*, then *Run Transform*.
+
+### Control Room dashboard
+
+*Sentinel-Wall Control Room* (Platform Analytics) has two tabs:
+
+- **Control Room**: open cases, quarantined agents, violations in the last 7 days, tokens
+  today, violations per day, detection-method mix, top offending agents, token spend per agent.
+- **Triage and tuning**: cases awaiting triage, escalated, confirmed and false positives;
+  outcome by match method; dismissal reasons; wall-crossings by state.
+
 ## Notifications
 
 | Event | Recipients |
@@ -126,8 +205,11 @@ rather than redacted. The audit log records `semantic_checked` on every row the 
 | `agent.quarantined` | Control Room, AI Operations, agent owner |
 | `agent.released` | Control Room, AI Operations, agent owner |
 | `budget.exceeded` | AI Operations, agent owner |
+| `case.escalated` | Compliance Escalations |
+| `list.sync_anomaly` | Control Room |
+| Wall-crossing active / rejected / revoked / expired | The person on the request |
 
-Both groups ship empty: add members after install. Emails carry the audit number,
+The three groups (Control Room, AI Operations, Compliance Escalations) ship empty: add members after install. Emails carry the audit number,
 agent and detection metadata plus a link, never matched terms or excerpts.
 
 ## Navigation
@@ -138,7 +220,7 @@ Restricted and Watch List (compliance only) and Wall Clearances.
 
 ## Automated tests
 
-The ATF suite **Sentinel-Wall Regression** runs five server-side tests. Each test creates
+The ATF suite **Sentinel-Wall Regression** runs nine server-side tests. Each test creates
 its own user with the relevant role, inserts its own fictional fixtures and is rolled back
 by ATF, so it does not depend on the demo seed data:
 
@@ -149,6 +231,13 @@ by ATF, so it does not depend on the demo seed data:
 | Fail-closed gates and circuit breakers | Unregistered agent, barrier breaker at threshold, quarantined agent rejected, budget gate, budget breaker |
 | Audit trail integrity | SHA-256 stored, raw prompt not stored, redacted excerpt, update and delete aborted |
 | Only Compliance can release | App admin cannot release; compliance officer can and is recorded |
+| Wall-crossings | Several deals per person; pending, revoked, expired ignored; request resolution with no oracle; time-boxed activation; closed crossings stay closed |
+| Breach cases | Case per agent and deal, repeats grouped, flags open none, no deal names in case text, Control Room assignment |
+| Breach case triage | Compliance only; reason and notes enforced; escalation; closed cases final |
+| Restricted-list feed sync | Row validation; missing feed entries deactivated; manual entries untouched; empty or oversized removals held |
+
+The approval flow itself (waiting on real approvers) is not covered by ATF; test it by
+submitting a request and approving it as the deal lead and a Control Room member.
 
 Run it from **Automated Test Framework > Test Suites**, or from the command line:
 

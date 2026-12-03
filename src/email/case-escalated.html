@@ -1,0 +1,10 @@
+<p>Breach case <b>${number}</b> has been escalated to senior Compliance.</p>
+<table cellpadding="4">
+<tr><td>Case</td><td>${number} - ${short_description}</td></tr>
+<tr><td>AI agent</td><td>${agent.name}</td></tr>
+<tr><td>Violation</td><td>${violation_type}</td></tr>
+<tr><td>Strongest detection</td><td>${match_method}, confidence ${match_confidence}</td></tr>
+<tr><td>Breaches on the case</td><td>${breach_count}</td></tr>
+<tr><td>Escalated by</td><td>${triaged_by.name}</td></tr>
+</table>
+<p>The restricted entity and matched terms are not included in this email. Review the case and its audit entries on the record: ${URI_REF}</p>
