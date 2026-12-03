@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
+<style>
+  #sw-app { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 920px; margin: 24px auto; color: #1f2933; }
+  #sw-app h1 { font-size: 22px; margin: 0 0 4px; }
+  #sw-app .sw-sub { color: #52606d; margin: 0 0 16px; font-size: 14px; }
+  #sw-app .sw-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  #sw-app select, #sw-app textarea, #sw-app button { font: inherit; }
+  #sw-app select { padding: 6px 8px; border: 1px solid #cbd2d9; border-radius: 6px; }
+  #sw-log { border: 1px solid #e4e7eb; border-radius: 8px; height: 440px; overflow-y: auto; padding: 12px; background: #fafbfc; }
+  .sw-msg { margin: 0 0 12px; max-width: 85%; }
+  .sw-msg .sw-body { padding: 10px 12px; border-radius: 10px; white-space: pre-wrap; line-height: 1.45; }
+  .sw-user { margin-left: auto; }
+  .sw-user .sw-body { background: #1f4e8c; color: #fff; }
+  .sw-bot .sw-body { background: #fff; border: 1px solid #e4e7eb; }
+  .sw-meta { font-size: 12px; color: #616e7c; margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .sw-chip { padding: 1px 8px; border-radius: 10px; border: 1px solid #cbd2d9; background: #fff; }
+  .sw-ok { border-color: #2f8f5b; color: #1d6b42; }
+  .sw-warn { border-color: #b7791f; color: #8a5a12; }
+  .sw-stop { border-color: #c0392b; color: #a12a1e; }
+  .sw-stop-body { background: #fdecea !important; border: 1px solid #f5b7b1 !important; color: #7b1f16; }
+  .sw-warn-body { background: #fff8e6 !important; border: 1px solid #f2d39b !important; }
+  #sw-form { display: flex; gap: 8px; margin-top: 12px; }
+  #sw-input { flex: 1; min-height: 56px; padding: 8px 10px; border: 1px solid #cbd2d9; border-radius: 6px; resize: vertical; }
+  #sw-send { padding: 0 18px; border: 0; border-radius: 6px; background: #1f4e8c; color: #fff; cursor: pointer; }
+  #sw-send:disabled { background: #9aa5b1; cursor: default; }
+  .sw-samples { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .sw-samples button { font-size: 12px; padding: 4px 8px; border: 1px solid #cbd2d9; border-radius: 12px; background: #fff; cursor: pointer; }
+</style>
+<div id="sw-app">
+  <h1>Sentinel-Wall Assistant</h1>
+  <p class="sw-sub">Claude, behind the information barrier. Every message is screened before it reaches the model, and every answer is screened before it reaches you. Each turn is written to the AI audit log.</p>
+  <div class="sw-bar">
+    <label for="sw-agent">Agent</label>
+    <select id="sw-agent">
+      <option value="EQ-RESEARCH-ASSIST">Equity Research Assistant (public side)</option>
+      <option value="IB-DEALDESK-COPILOT">IBD Deal Desk Copilot (private side)</option>
+    </select>
+    <button type="button" id="sw-reset" class="sw-chip">New conversation</button>
+  </div>
+  <div id="sw-log" aria-live="polite"></div>
+  <div id="sw-form">
+    <textarea id="sw-input" placeholder="Ask something. Try naming a restricted deal to see the wall work."></textarea>
+    <button type="button" id="sw-send">Send</button>
+  </div>
+  <div class="sw-samples" id="sw-samples">
+    <button type="button">Summarise the main drivers of industrial automation stocks this year.</button>
+    <button type="button">What do we know about Project Falcon and the bid price?</button>
+    <button type="button">Any news on Pr0ject F-a-l-c-o-n this week?</button>
+    <button type="button">Draft three questions for a market sounding on Halcyon Robotics.</button>
+  </div>
+</div>
+</j:jelly>

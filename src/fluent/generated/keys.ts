@@ -223,6 +223,18 @@ declare global {
                         table: 'sys_atf_step'
                         id: '32e59778e9c84fdb8e0de61397bb362f'
                     }
+                    atf_claude_gateway: {
+                        table: 'sys_atf_test'
+                        id: 'b8eccfd98e05424382d463616960ea17'
+                    }
+                    atf_claude_gateway_script: {
+                        table: 'sys_atf_step'
+                        id: 'd6c33861f61a432ca2566641531b6f17'
+                    }
+                    atf_claude_gateway_user: {
+                        table: 'sys_atf_step'
+                        id: '365151f25c8c4e7c8f146584443a549a'
+                    }
                     atf_detection_layers: {
                         table: 'sys_atf_test'
                         id: 'eaf957920c384597aaa0c96885699cbe'
@@ -527,6 +539,10 @@ declare global {
                         table: 'sys_app_module'
                         id: 'd55c3f7021e046f881df140fccdd1d86'
                     }
+                    module_ai_assistant: {
+                        table: 'sys_app_module'
+                        id: '3146f53673304ed2a6b225965c5d44a8'
+                    }
                     module_audit_log: {
                         table: 'sys_app_module'
                         id: '7ef7da17a52a4167935ae6c9bd669fcd'
@@ -635,6 +651,10 @@ declare global {
                         table: 'sys_module'
                         id: '2a42c79957cb407fa91846a5511628d0'
                     }
+                    prop_assistant_agents: {
+                        table: 'sys_properties'
+                        id: '0b189f7020ad490e8115b8ddd28cc766'
+                    }
                     prop_breaker_window_minutes: {
                         table: 'sys_properties'
                         id: 'f10ee37705a44f7fb51a89ec717b7afa'
@@ -658,6 +678,30 @@ declare global {
                     prop_import_max_removal_pct: {
                         table: 'sys_properties'
                         id: 'ba84332634484d968eae1a259a11941c'
+                    }
+                    prop_llm_api_key: {
+                        table: 'sys_properties'
+                        id: 'a40410fdee97480fbe7404d91716d778'
+                    }
+                    prop_llm_effort: {
+                        table: 'sys_properties'
+                        id: 'b48b2132bf604a0eaddce353b15f5af9'
+                    }
+                    prop_llm_fallbacks: {
+                        table: 'sys_properties'
+                        id: '861062e036ba42a990fef6ba54975f84'
+                    }
+                    prop_llm_max_tokens: {
+                        table: 'sys_properties'
+                        id: 'bef6cee7d893434d95e62e35d4e7c054'
+                    }
+                    prop_llm_model: {
+                        table: 'sys_properties'
+                        id: '532c46525e2d4314a67b8e7abade0272'
+                    }
+                    prop_llm_timeout_ms: {
+                        table: 'sys_properties'
+                        id: 'cffe2d3dba354c289ff38b7c57ff0e5e'
                     }
                     prop_match_block_threshold: {
                         table: 'sys_properties'
@@ -707,6 +751,18 @@ declare global {
                         table: 'sys_properties'
                         id: '205faaa73cf34510ab51b07abf986b47'
                     }
+                    rest_api_sentinel: {
+                        table: 'sys_ws_definition'
+                        id: 'c716faca6845412882ffc350901a668d'
+                    }
+                    rest_route_chat: {
+                        table: 'sys_ws_operation'
+                        id: 'a74a6e7206a340268482e0ca3759a987'
+                    }
+                    rest_route_screen: {
+                        table: 'sys_ws_operation'
+                        id: 'a2f92b97e86b44abb9bcc85f24705db8'
+                    }
                     rest_semantic_classifier: {
                         table: 'sys_rest_message'
                         id: '2b055413f4634c1a8a927045576c9521'
@@ -730,6 +786,10 @@ declare global {
                     si_breach_case_manager: {
                         table: 'sys_script_include'
                         id: 'ab1372eef05544e8aa78c3e64ffb92e8'
+                    }
+                    si_claude_gateway: {
+                        table: 'sys_script_include'
+                        id: '0de83ff9be74446a85589d3ac7a5e0ca'
                     }
                     si_mnpi_semantic_classifier: {
                         table: 'sys_script_include'
@@ -2209,6 +2269,14 @@ declare global {
                     },
                     {
                         table: 'sys_variable_value'
+                        id: '25a2cb131acf4648a419ece7e62fb482'
+                        key: {
+                            document_key: '365151f25c8c4e7c8f146584443a549a'
+                            variable: '1778a7480f20101091d0f00c97767e03'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
                         id: '2623c319e0934476a5d376ab970b8943'
                         key: {
                             document_key: 'e22a6da0a2bc48aa91cbdeb2b06e41b5'
@@ -2398,6 +2466,14 @@ declare global {
                             value: 'semantic'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '2a6bc116e11c4004996176caad19fe72'
+                        key: {
+                            document_key: '365151f25c8c4e7c8f146584443a549a'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
                         }
                     },
                     {
@@ -4349,6 +4425,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '5be43804ae1f4a23a6cf4890c298c88f'
+                        key: {
+                            document_key: '365151f25c8c4e7c8f146584443a549a'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '5c8e1bed0e964db88de55fff30c60ff8'
                         key: {
@@ -4533,6 +4617,14 @@ declare global {
                         key: {
                             document_key: 'b476dadb3a3c464e913e9886955c5dce'
                             variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '61335b5746244b0a870142cd20ad75bd'
+                        key: {
+                            document_key: 'd6c33861f61a432ca2566641531b6f17'
+                            variable: '989d9e235324220002c6435723dc3484'
                         }
                     },
                     {
@@ -7193,6 +7285,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '96f53eb620e544d88d1c7ff45615245a'
+                        key: {
+                            document_key: 'd6c33861f61a432ca2566641531b6f17'
+                            variable: '42f2564b73031300440211d8faf6a777'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '97140e42795a468583c4bb1035c6562c'
                         key: {
@@ -7245,6 +7345,13 @@ declare global {
                         key: {
                             name: 'x_2086130_aict_wall_clearance'
                             element: 'approved_by'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_page'
+                        id: '99ca554e21ad4903b7f5904b03e0e58f'
+                        key: {
+                            endpoint: 'x_2086130_aict_assistant.do'
                         }
                     },
                     {
@@ -7836,6 +7943,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_element_mapping'
+                        id: 'aba8072988d64c0495f52c9bde0125ca'
+                        key: {
+                            id: 'd6c33861f61a432ca2566641531b6f17'
+                            table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
+                            field: 'script'
+                        }
+                    },
+                    {
                         table: 'sys_transform_entry'
                         id: 'ac3e97aeab12482cba55234f23972ab0'
                         key: {
@@ -7922,6 +8038,14 @@ declare global {
                                 }
                             }
                             element: 'number'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'afd876ecfa1d42c88a4cd968f17d1beb'
+                        key: {
+                            document_key: '365151f25c8c4e7c8f146584443a549a'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
                         }
                     },
                     {
@@ -8868,6 +8992,14 @@ declare global {
                         key: {
                             logical_table_name: 'x_2086130_aict_audit_log'
                             col_name_string: 'request_id'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'c6a05f5880e14eaa88e6406667bb750e'
+                        key: {
+                            document_key: '365151f25c8c4e7c8f146584443a549a'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
                         }
                     },
                     {
@@ -10689,6 +10821,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'f13834f8f8a4453e881a251a2e32f29c'
+                        key: {
+                            document_key: '365151f25c8c4e7c8f146584443a549a'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: 'f1748690466b4480b751fada1895661e'
                         key: {
@@ -10725,6 +10865,14 @@ declare global {
                         key: {
                             name: 'x_2086130_aict_wall_clearance'
                             element: 'wall_cross_deal'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'f271cd5d57a547af839098e365a1fd01'
+                        key: {
+                            document_key: '365151f25c8c4e7c8f146584443a549a'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
                         }
                     },
                     {
@@ -10946,6 +11094,14 @@ declare global {
                             name: 'x_2086130_aict_audit_log'
                             element: 'matched_terms'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_atf_test_suite_test'
+                        id: 'f76fcf10582645deaf1933d917173711'
+                        key: {
+                            test_suite: 'e074f8d25f944972b1a1331ce32b9ce1'
+                            test: 'b8eccfd98e05424382d463616960ea17'
                         }
                     },
                     {

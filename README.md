@@ -21,11 +21,13 @@ immutable audit trail, meters token spend and quarantines misbehaving agents.
 | `src/fluent/tests.now.ts` | ATF regression suite "Sentinel-Wall Regression" (9 server-side tests) |
 | `src/fluent/wall-crossing.now.ts` | Wall-crossing approval flow, its business rules, hourly expiry job, revoke / cancel buttons |
 | `src/fluent/breach-cases.now.ts` | Breach case triage buttons (start review, confirm, dismiss as false positive, escalate) |
+| `src/fluent/ai-gateway.now.ts` | Claude gateway: script include, LLM properties, Sentinel-Wall REST API (`/chat`, `/screen`), chat page and menu item |
+| `src/ui/assistant.*` | Chat page markup and client script |
 | `src/fluent/dashboard.now.ts` | "Sentinel-Wall Control Room" Platform Analytics dashboard |
 | `src/fluent/restricted-list-import.now.ts` | Restricted-list feed: data sources, transform map, daily scheduled import |
 | `src/fluent/script-includes.now.ts` | Script include bindings, system properties, cross-scope privilege, seed fix script |
 | `src/fluent/generated/keys.ts` | Now.ID to sys_id registry. Generated, **must stay committed** |
-| `src/server/*.js` | `AIControlTowerBroker`, `MNPIWallValidator`, `MNPISemanticClassifier`, `BreachCaseManager`, `WallCrossingService`, `RestrictedListSync`, `SeedDemoData` |
+| `src/server/*.js` | `ClaudeGateway`, `AIControlTowerBroker`, `MNPIWallValidator`, `MNPISemanticClassifier`, `BreachCaseManager`, `WallCrossingService`, `RestrictedListSync`, `SeedDemoData` |
 | `samples/restricted-list-sample.csv` | Fictional feed file for trying the import |
 | `.github/workflows/servicenow-cicd.yml` | Build, deploy to TEST, optional ATF gate, App Repo publish |
 
@@ -197,6 +199,45 @@ scheduled import. To try it: attach the sample CSV to the Upload data source and
 - **Triage and tuning**: cases awaiting triage, escalated, confirmed and false positives;
   outcome by match method; dismissal reasons; wall-crossings by state.
 
+## Real AI traffic: Claude through the barrier
+
+`ClaudeGateway` is the only path from ServiceNow to Claude (Anthropic Messages API,
+`POST https://api.anthropic.com/v1/messages`). Each chat turn:
+
+1. The whole outgoing conversation is screened by the broker (direction `prompt`). If it is
+   blocked, Claude is never called. Screening the full transcript, not just the newest
+   message, stops a caller from planting MNPI in a doctored history.
+2. Claude is called with `model` `claude-opus-5-5`, `output_config.effort` `low`, and the
+   server-side refusal fallback (`fallbacks: "default"`, beta `server-side-fallback-2026-07-01`).
+3. The answer is screened (direction `response`) and metered with the real token usage.
+   Redacted answers come back with `[REDACTED-MNPI]`; blocked answers are withheld.
+
+No key, HTTP errors, timeouts and refusals all return nothing from the model.
+
+| Surface | Use |
+|---|---|
+| Sentinel-Wall > AI Assistant (Claude) | Chat page. Pick the public-side research agent or the private-side deal desk agent and watch the wall work. Each turn shows the prompt and answer decisions and their audit numbers. |
+| `POST /api/x_2086130_aict/sentinel/chat` | `{ agentId, messages: [{role, content}] }`. One guarded turn as the signed-in user (a caller cannot borrow another user's clearance). Agents allowed: `x_2086130_aict.assistant.agents`. |
+| `POST /api/x_2086130_aict/sentinel/screen` | `{ agentId, userId, direction, text, promptTokens, completionTokens }`. The broker as a service for AI apps outside ServiceNow (any LLM): call it before sending a prompt or retrieved chunk and before showing a response. Requires `agent_executor`. |
+
+### Setup
+
+1. Set `x_2086130_aict.llm.api_key` (type password2, stored encrypted) to an Anthropic API key:
+   System Properties, filter on the name. Never commit it.
+2. Optional: `x_2086130_aict.llm.model`, `.effort`, `.max_tokens`, `.fallbacks`, `.timeout_ms`.
+3. Open Sentinel-Wall > AI Assistant (Claude).
+
+Data leaving the instance: allowed prompts and the agent's description go to Anthropic. Blocked
+prompts never leave. Treat the endpoint like any LLM vendor under your firm's data policy.
+
+### AI Agent Studio
+
+This PDI has no AI Agent Studio (`sn_aia_*` tables absent), so no native agent is shipped.
+Where it is installed, wrap any agent the same way: give it a script tool that calls
+`new x_2086130_aict.AIControlTowerBroker().evaluate({...})` on the user's request and on each
+retrieved record, and stop or redact on `allowed: false`, or point the tool at the `/screen`
+endpoint. The broker, audit trail, cases and breakers then apply unchanged.
+
 ## Notifications
 
 | Event | Recipients |
@@ -220,7 +261,7 @@ Restricted and Watch List (compliance only) and Wall Clearances.
 
 ## Automated tests
 
-The ATF suite **Sentinel-Wall Regression** runs nine server-side tests. Each test creates
+The ATF suite **Sentinel-Wall Regression** runs ten server-side tests. Each test creates
 its own user with the relevant role, inserts its own fictional fixtures and is rolled back
 by ATF, so it does not depend on the demo seed data:
 
@@ -235,6 +276,7 @@ by ATF, so it does not depend on the demo seed data:
 | Breach cases | Case per agent and deal, repeats grouped, flags open none, no deal names in case text, Control Room assignment |
 | Breach case triage | Compliance only; reason and notes enforced; escalation; closed cases final |
 | Restricted-list feed sync | Row validation; missing feed entries deactivated; manual entries untouched; empty or oversized removals held |
+| Claude gateway guard | Model call stubbed (no tokens spent): blocked prompts never sent, request shape, usage metering, answer redaction, refusal, HTTP error, doctored history, malformed conversation |
 
 The approval flow itself (waiting on real approvers) is not covered by ATF; test it by
 submitting a request and approving it as the deal lead and a Control Room member.

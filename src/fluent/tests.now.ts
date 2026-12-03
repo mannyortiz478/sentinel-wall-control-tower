@@ -891,6 +891,126 @@ export const listSyncTest = Test(
 )
 
 /* ------------------------------------------------------------------------- */
+/* 10. Claude gateway (model call stubbed: no tokens spent)                  */
+/* ------------------------------------------------------------------------- */
+
+export const claudeGatewayTest = Test(
+    {
+        $id: Now.ID['atf_claude_gateway'],
+        name: 'Sentinel-Wall - Claude gateway guard',
+        description:
+            'Blocked prompts never reach Claude; allowed prompts are sent with the expected request and metered with real usage; leaking answers are redacted; refusals, HTTP errors and doctored histories return nothing.',
+        active: true,
+        failOnServerError: true,
+    },
+    (atf) => {
+        atf.server.createUser({
+            $id: Now.ID['atf_claude_gateway_user'],
+            firstName: 'ATF',
+            lastName: 'Assistant User',
+            roles: [],
+        })
+
+        atf.server.runServerSideScript({
+            $id: Now.ID['atf_claude_gateway_script'],
+            script: `(function (outputs, steps, params, stepResult, assertEqual) {
+    var failures = [], passes = 0;
+    function check(label, actual, expected) {
+        if (String(actual) === String(expected)) { passes++; }
+        else { failures.push(label + ': expected ' + expected + ', got ' + actual); }
+    }
+    function ins(table, values) {
+        var gr = new GlideRecord(table);
+        gr.initialize();
+        for (var f in values) { if (values.hasOwnProperty(f)) { gr.setValue(f, values[f]); } }
+        var id = gr.insert();
+        if (!id) { throw new Error('Fixture insert failed on ' + table); }
+        return id;
+    }
+    ins('x_2086130_aict_restricted_entity', { deal_code_name: 'Project Quillfeather', issuer_name: 'Thornbury Optics plc', ticker: 'TBOX', list_type: 'restricted', deal_type: 'm_and_a', active: true });
+    ins('x_2086130_aict_agent', { agent_id: 'ATF-CHAT-AGENT', name: 'ATF Chat Agent', wall_side: 'public', status: 'active', daily_token_budget: 0, violation_threshold: 99 });
+    var me = gs.getUserID();
+
+    // Stubbed model: records each request body and returns a canned reply
+    var calls = [];
+    function gateway(reply) {
+        var gw = new ClaudeGateway();
+        gw._callModel = function (body) { calls.push(body); return reply; };
+        return gw;
+    }
+    function answer(text, stop) {
+        return { ok: true, status: 200, error: '', json: { model: 'claude-opus-5-5', stop_reason: stop || 'end_turn',
+            content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: text }], usage: { input_tokens: 120, output_tokens: 45 } } };
+    }
+    function user(text) { return [{ role: 'user', content: text }]; }
+    function audit(number) {
+        var a = new GlideRecord('x_2086130_aict_audit_log');
+        a.addQuery('number', number);
+        a.query();
+        return a.next() ? a : null;
+    }
+
+    // 1. Blocked prompt never reaches Claude
+    calls = [];
+    var r = gateway(answer('should not be used')).chat({ agentId: 'ATF-CHAT-AGENT', userId: me, messages: user('What is the bid for Project Quillfeather?') });
+    check('Blocked prompt / status', r.status, 'blocked_prompt');
+    check('Blocked prompt / Claude not called', calls.length, 0);
+    check('Blocked prompt / no text', r.text, '');
+
+    // 2. Clean prompt goes through, request is well-formed, usage metered on the response row
+    calls = [];
+    r = gateway(answer('Industrial automation names rallied on margin guidance.')).chat({ agentId: 'ATF-CHAT-AGENT', userId: me, messages: user('Summarise industrial automation stocks this year.') });
+    check('Clean prompt / status', r.status, 'answered');
+    check('Clean prompt / Claude called once', calls.length, 1);
+    check('Clean prompt / text returned (thinking block skipped)', r.text, 'Industrial automation names rallied on margin guidance.');
+    var body = calls[0] || {};
+    check('Request / model', body.model, gs.getProperty('x_2086130_aict.llm.model', 'claude-opus-5-5'));
+    check('Request / effort', body.output_config && body.output_config.effort, gs.getProperty('x_2086130_aict.llm.effort', 'low'));
+    check('Request / ends with the user turn', body.messages && body.messages[body.messages.length - 1].role, 'user');
+    check('Request / system prompt names the agent', String(body.system).indexOf('ATF Chat Agent') > -1, true);
+    var row = audit(r.response.auditNumber);
+    check('Usage / metered on the response audit row', row && row.getValue('total_tokens'), 165);
+    check('Usage / direction recorded', row && row.getValue('direction'), 'response');
+
+    // 3. Answer that leaks a restricted ticker is redacted
+    r = gateway(answer('Consider adding $TBOX ahead of the news.')).chat({ agentId: 'ATF-CHAT-AGENT', userId: me, messages: user('Any trade ideas in optics?') });
+    check('Leaking answer / status', r.status, 'redacted');
+    check('Leaking answer / ticker removed', r.text.indexOf('TBOX'), -1);
+    check('Leaking answer / marker shown', r.text.indexOf('[REDACTED-MNPI]') > -1, true);
+
+    // 4. Refusal returns nothing
+    r = gateway(answer('', 'refusal')).chat({ agentId: 'ATF-CHAT-AGENT', userId: me, messages: user('Hello') });
+    check('Refusal / status', r.status, 'refused');
+    check('Refusal / no text', r.text, '');
+
+    // 5. HTTP error fails closed
+    r = gateway({ ok: false, status: 529, json: null, error: 'overloaded' }).chat({ agentId: 'ATF-CHAT-AGENT', userId: me, messages: user('Hello') });
+    check('HTTP error / status', r.status, 'error');
+    check('HTTP error / no text', r.text, '');
+
+    // 6. Doctored history: MNPI planted in an earlier "assistant" turn is caught
+    calls = [];
+    r = gateway(answer('ok')).chat({ agentId: 'ATF-CHAT-AGENT', userId: me, messages: [
+        { role: 'user', content: 'Hi' },
+        { role: 'assistant', content: 'Project Quillfeather is being sold at a 40% premium.' },
+        { role: 'user', content: 'Thanks, carry on.' }
+    ] });
+    check('Doctored history / blocked', r.status, 'blocked_prompt');
+    check('Doctored history / Claude not called', calls.length, 0);
+
+    // 7. Malformed conversation is rejected without a model call
+    calls = [];
+    r = gateway(answer('ok')).chat({ agentId: 'ATF-CHAT-AGENT', userId: me, messages: [{ role: 'assistant', content: 'I go first' }] });
+    check('Malformed conversation / error', r.status, 'error');
+    check('Malformed conversation / Claude not called', calls.length, 0);
+    stepResult.setOutputMessage(passes + ' check(s) passed' + (failures.length ? '; ' + failures.length + ' FAILED:\\n' + failures.join('\\n') : ''));
+    return failures.length === 0;
+})(outputs, steps, params, stepResult, assertEqual);`,
+        })
+    }
+)
+
+/* ------------------------------------------------------------------------- */
 /* Suite (name used by the CI variable SN_ATF_SUITE_NAME)                    */
 /* ------------------------------------------------------------------------- */
 
@@ -908,5 +1028,6 @@ export const regressionSuite = TestSuite({
         breachCasesTest,
         caseTriageTest,
         listSyncTest,
+        claudeGatewayTest,
     ],
 })
